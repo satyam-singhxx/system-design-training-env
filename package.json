@@ -1,0 +1,36 @@
+{
+  "name": "system-design-training-env",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "audit": "python3 scripts/audit_source.py",
+    "extract": "python3 scripts/extract_content.py",
+    "test:audit": "python3 scripts/validate_manifest.py",
+    "test:content": "python3 scripts/validate_content.py",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.1.0",
+    "dompurify": "^3.5.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "rehype-raw": "^7.0.0",
+    "rehype-sanitize": "^6.0.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/dompurify": "^3.0.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.2.0",
+    "vitest": "^5.1.2"
+  }
+}

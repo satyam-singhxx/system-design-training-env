@@ -1,0 +1,12 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.local
+
+# Upstream read-only clone (cloned separately from GitHub; never modified)
+source/
+
+# OS / editor artifacts
+.DS_Store
+__pycache__/
+*.pyc

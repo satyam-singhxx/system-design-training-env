@@ -1,0 +1,3961 @@
+{
+  "schemaVersion": "1.0.0",
+  "milestone": "1A",
+  "generatedAt": "2026-12-26T21:03:52.027846+00:00",
+  "source": {
+    "name": "The System Design Primer",
+    "author": "Donne Martin",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "localPath": "source/",
+    "git": {
+      "remoteUrl": "https://github.com/donnemartin/system-design-primer.git",
+      "commitSha": "ae9bbd7b02d90b9866215de185217d33f39ab733",
+      "commitDate": "2026-03-20T04:52:18+03:00",
+      "commitSubject": "Fix link for UDP vs TCP (#1153)",
+      "workingTreeClean": true
+    }
+  },
+  "changesNotice": "Milestone 1A extracted all 92 included source files verbatim into src/content/ and public/source-images/ with SHA-256 verification. Hotlinked imgur URLs were matched to local files (31 exact filename matches + 12 visually verified solution matches). Two images (k0t1e.png and p7xHS4Z.png) are absent from source/ and replaced with explicit missing-asset notices. No files inside source/ were modified.",
+  "summary": {
+    "totalFiles": 139,
+    "totalBytes": 13584837,
+    "includedFiles": 92,
+    "excludedFiles": 47,
+    "byType": {
+      "anki_deck": 3,
+      "image_resource": 1,
+      "image_solution": 22,
+      "image_topic": 36,
+      "jupyter_notebook": 6,
+      "license": 1,
+      "markdown_primary": 1,
+      "markdown_solution": 8,
+      "markdown_translation": 11,
+      "omnigraffle_source": 17,
+      "python_ood_code": 6,
+      "python_package_init": 12,
+      "python_solution_code": 8,
+      "repo_config": 1,
+      "repo_docs": 3,
+      "repo_meta": 2,
+      "repo_script": 1
+    },
+    "byConversionStatus": {
+      "excluded": 47,
+      "extracted": 67,
+      "extracted_with_missing_asset": 2,
+      "verified_local_match": 23
+    },
+    "readmeTopLevelSections": 29,
+    "systemDesignSolutions": 8,
+    "oodNotebooks": 6,
+    "ankiDecks": 3,
+    "ankiTotalNotes": 56,
+    "ankiTotalCards": 56,
+    "uniqueHotlinkedImages": 45,
+    "hotlinkedImageStatus": {
+      "exact_name_match": 31,
+      "missing_locally": 2,
+      "verified_local_match": 12
+    },
+    "duplicateImageBinaries": 0
+  },
+  "readmeSections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "startLine": 12,
+      "endLine": 45,
+      "lineCount": 34,
+      "subheadingCount": 3,
+      "subheadings": [
+        "Learn how to design large-scale systems",
+        "Learn from the open source community",
+        "Prep for the system design interview"
+      ],
+      "imageRefs": [],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "anki-flashcards",
+      "title": "Anki flashcards",
+      "startLine": 46,
+      "endLine": 73,
+      "lineCount": 28,
+      "subheadingCount": 1,
+      "subheadings": [
+        "Coding Resource: Interactive Coding Challenges"
+      ],
+      "imageRefs": [
+        "images/zdCAkB3.png",
+        "images/b4YtAEN.png"
+      ],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "contributing",
+      "title": "Contributing",
+      "startLine": 74,
+      "endLine": 88,
+      "lineCount": 15,
+      "subheadingCount": 0,
+      "subheadings": [],
+      "imageRefs": [],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "index-of-system-design-topics",
+      "title": "Index of system design topics",
+      "startLine": 89,
+      "endLine": 181,
+      "lineCount": 93,
+      "subheadingCount": 0,
+      "subheadings": [],
+      "imageRefs": [
+        "images/jrUBAF7.png"
+      ],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "study-guide",
+      "title": "Study guide",
+      "startLine": 182,
+      "endLine": 217,
+      "lineCount": 36,
+      "subheadingCount": 0,
+      "subheadings": [],
+      "imageRefs": [
+        "images/OfVllex.png"
+      ],
+      "codeBlockCount": 0,
+      "tableRowCount": 9
+    },
+    {
+      "id": "how-to-approach-a-system-design-interview-question",
+      "title": "How to approach a system design interview question",
+      "startLine": 218,
+      "endLine": 286,
+      "lineCount": 69,
+      "subheadingCount": 6,
+      "subheadings": [
+        "Step 1: Outline use cases, constraints, and assumptions",
+        "Step 2: Create a high level design",
+        "Step 3: Design core components",
+        "Step 4: Scale the design",
+        "Back-of-the-envelope calculations",
+        "Source(s) and further reading"
+      ],
+      "imageRefs": [],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "system-design-interview-questions-with-solutions",
+      "title": "System design interview questions with solutions",
+      "startLine": 287,
+      "endLine": 352,
+      "lineCount": 66,
+      "subheadingCount": 8,
+      "subheadings": [
+        "Design Pastebin.com (or Bit.ly)",
+        "Design the Twitter timeline and search (or Facebook feed and search)",
+        "Design a web crawler",
+        "Design Mint.com",
+        "Design the data structures for a social network",
+        "Design a key-value store for a search engine",
+        "Design Amazon's sales ranking by category feature",
+        "Design a system that scales to millions of users on AWS"
+      ],
+      "imageRefs": [
+        "images/4edXG0T.png",
+        "images/jrUBAF7.png",
+        "images/bWxPtQA.png",
+        "images/V5q57vU.png",
+        "images/cdCv5g7.png",
+        "images/4j99mhe.png",
+        "images/MzExP06.png",
+        "images/jj3A5N8.png"
+      ],
+      "codeBlockCount": 0,
+      "tableRowCount": 11
+    },
+    {
+      "id": "object-oriented-design-interview-questions-with-solutions",
+      "title": "Object-oriented design interview questions with solutions",
+      "startLine": 353,
+      "endLine": 371,
+      "lineCount": 19,
+      "subheadingCount": 0,
+      "subheadings": [],
+      "imageRefs": [],
+      "codeBlockCount": 0,
+      "tableRowCount": 10
+    },
+    {
+      "id": "system-design-topics-start-here",
+      "title": "System design topics: start here",
+      "startLine": 372,
+      "endLine": 411,
+      "lineCount": 40,
+      "subheadingCount": 3,
+      "subheadings": [
+        "Step 1: Review the scalability video lecture",
+        "Step 2: Review the scalability article",
+        "Next steps"
+      ],
+      "imageRefs": [],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "performance-vs-scalability",
+      "title": "Performance vs scalability",
+      "startLine": 412,
+      "endLine": 425,
+      "lineCount": 14,
+      "subheadingCount": 1,
+      "subheadings": [
+        "Source(s) and further reading"
+      ],
+      "imageRefs": [],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "latency-vs-throughput",
+      "title": "Latency vs throughput",
+      "startLine": 426,
+      "endLine": 437,
+      "lineCount": 12,
+      "subheadingCount": 1,
+      "subheadings": [
+        "Source(s) and further reading"
+      ],
+      "imageRefs": [],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "availability-vs-consistency",
+      "title": "Availability vs consistency",
+      "startLine": 438,
+      "endLine": 472,
+      "lineCount": 35,
+      "subheadingCount": 2,
+      "subheadings": [
+        "CAP theorem",
+        "Source(s) and further reading"
+      ],
+      "imageRefs": [
+        "images/bgLMI2u.png"
+      ],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "consistency-patterns",
+      "title": "Consistency patterns",
+      "startLine": 473,
+      "endLine": 498,
+      "lineCount": 26,
+      "subheadingCount": 4,
+      "subheadings": [
+        "Weak consistency",
+        "Eventual consistency",
+        "Strong consistency",
+        "Source(s) and further reading"
+      ],
+      "imageRefs": [],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "availability-patterns",
+      "title": "Availability patterns",
+      "startLine": 499,
+      "endLine": 580,
+      "lineCount": 82,
+      "subheadingCount": 4,
+      "subheadings": [
+        "Fail-over",
+        "Disadvantage(s): failover",
+        "Replication",
+        "Availability in numbers"
+      ],
+      "imageRefs": [],
+      "codeBlockCount": 2,
+      "tableRowCount": 12
+    },
+    {
+      "id": "domain-name-system",
+      "title": "Domain name system",
+      "startLine": 581,
+      "endLine": 618,
+      "lineCount": 38,
+      "subheadingCount": 2,
+      "subheadings": [
+        "Disadvantage(s): DNS",
+        "Source(s) and further reading"
+      ],
+      "imageRefs": [
+        "images/IOyLj4i.jpg"
+      ],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "content-delivery-network",
+      "title": "Content delivery network",
+      "startLine": 619,
+      "endLine": 659,
+      "lineCount": 41,
+      "subheadingCount": 4,
+      "subheadings": [
+        "Push CDNs",
+        "Pull CDNs",
+        "Disadvantage(s): CDN",
+        "Source(s) and further reading"
+      ],
+      "imageRefs": [
+        "images/h9TAuGI.jpg"
+      ],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "load-balancer",
+      "title": "Load balancer",
+      "startLine": 660,
+      "endLine": 729,
+      "lineCount": 70,
+      "subheadingCount": 5,
+      "subheadings": [
+        "Layer 4 load balancing",
+        "Layer 7 load balancing",
+        "Horizontal scaling",
+        "Disadvantage(s): load balancer",
+        "Source(s) and further reading"
+      ],
+      "imageRefs": [
+        "images/h81n9iK.png"
+      ],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "reverse-proxy-web-server",
+      "title": "Reverse proxy (web server)",
+      "startLine": 730,
+      "endLine": 772,
+      "lineCount": 43,
+      "subheadingCount": 3,
+      "subheadings": [
+        "Load balancer vs reverse proxy",
+        "Disadvantage(s): reverse proxy",
+        "Source(s) and further reading"
+      ],
+      "imageRefs": [
+        "images/n41Azff.png"
+      ],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "application-layer",
+      "title": "Application layer",
+      "startLine": 773,
+      "endLine": 807,
+      "lineCount": 35,
+      "subheadingCount": 4,
+      "subheadings": [
+        "Microservices",
+        "Service Discovery",
+        "Disadvantage(s): application layer",
+        "Source(s) and further reading"
+      ],
+      "imageRefs": [
+        "images/yB5SYwm.png"
+      ],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "database",
+      "title": "Database",
+      "startLine": 808,
+      "endLine": 1131,
+      "lineCount": 324,
+      "subheadingCount": 3,
+      "subheadings": [
+        "Relational database management system (RDBMS)",
+        "NoSQL",
+        "SQL or NoSQL"
+      ],
+      "imageRefs": [
+        "images/Xkm5CXz.png",
+        "images/C9ioGtn.png",
+        "images/krAHLGg.png",
+        "images/U3qV33e.png",
+        "images/wU8x5Id.png",
+        "images/n16iOGk.png",
+        "images/fNcl65g.png",
+        "images/wXGqG5f.png"
+      ],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "cache",
+      "title": "Cache",
+      "startLine": 1132,
+      "endLine": 1323,
+      "lineCount": 192,
+      "subheadingCount": 10,
+      "subheadings": [
+        "Client caching",
+        "CDN caching",
+        "Web server caching",
+        "Database caching",
+        "Application caching",
+        "Caching at the database query level",
+        "Caching at the object level",
+        "When to update the cache",
+        "Disadvantage(s): cache",
+        "Source(s) and further reading"
+      ],
+      "imageRefs": [
+        "images/Q6z24La.png",
+        "images/ONjORqk.png",
+        "images/0vBc0hN.png",
+        "images/rgSrvjG.png",
+        "images/kxtjqgE.png"
+      ],
+      "codeBlockCount": 3,
+      "tableRowCount": 0
+    },
+    {
+      "id": "asynchronism",
+      "title": "Asynchronism",
+      "startLine": 1324,
+      "endLine": 1369,
+      "lineCount": 46,
+      "subheadingCount": 5,
+      "subheadings": [
+        "Message queues",
+        "Task queues",
+        "Back pressure",
+        "Disadvantage(s): asynchronism",
+        "Source(s) and further reading"
+      ],
+      "imageRefs": [
+        "images/54GYsSx.png"
+      ],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "communication",
+      "title": "Communication",
+      "startLine": 1370,
+      "endLine": 1559,
+      "lineCount": 190,
+      "subheadingCount": 6,
+      "subheadings": [
+        "Hypertext transfer protocol (HTTP)",
+        "Transmission control protocol (TCP)",
+        "User datagram protocol (UDP)",
+        "Remote procedure call (RPC)",
+        "Representational state transfer (REST)",
+        "RPC and REST calls comparison"
+      ],
+      "imageRefs": [
+        "images/5KeocQs.jpg",
+        "images/JdAsdvG.jpg",
+        "images/yzDrJtA.jpg",
+        "images/iF4Mkb5.png"
+      ],
+      "codeBlockCount": 2,
+      "tableRowCount": 16
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "startLine": 1560,
+      "endLine": 1576,
+      "lineCount": 17,
+      "subheadingCount": 1,
+      "subheadings": [
+        "Source(s) and further reading"
+      ],
+      "imageRefs": [],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "appendix",
+      "title": "Appendix",
+      "startLine": 1577,
+      "endLine": 1799,
+      "lineCount": 223,
+      "subheadingCount": 6,
+      "subheadings": [
+        "Powers of two table",
+        "Latency numbers every programmer should know",
+        "Additional system design interview questions",
+        "Real world architectures",
+        "Company architectures",
+        "Company engineering blogs"
+      ],
+      "imageRefs": [
+        "https://camo.githubusercontent.com/77f72259e1eb58596b564d1ad823af1853bc60a3/687474703a2f2f692e696d6775722e636f6d2f6b307431652e706e67",
+        "images/TcUo2fw.png"
+      ],
+      "codeBlockCount": 2,
+      "tableRowCount": 71
+    },
+    {
+      "id": "under-development",
+      "title": "Under development",
+      "startLine": 1800,
+      "endLine": 1808,
+      "lineCount": 9,
+      "subheadingCount": 0,
+      "subheadings": [],
+      "imageRefs": [],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "credits",
+      "title": "Credits",
+      "startLine": 1809,
+      "endLine": 1824,
+      "lineCount": 16,
+      "subheadingCount": 0,
+      "subheadings": [],
+      "imageRefs": [],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "contact-info",
+      "title": "Contact info",
+      "startLine": 1825,
+      "endLine": 1830,
+      "lineCount": 6,
+      "subheadingCount": 0,
+      "subheadings": [],
+      "imageRefs": [],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    },
+    {
+      "id": "license",
+      "title": "License",
+      "startLine": 1831,
+      "endLine": 1839,
+      "lineCount": 9,
+      "subheadingCount": 0,
+      "subheadings": [],
+      "imageRefs": [],
+      "codeBlockCount": 0,
+      "tableRowCount": 0
+    }
+  ],
+  "ankiDecks": [
+    {
+      "sourcePath": "resources/flash_cards/OO Design.apkg",
+      "fileSizeBytes": 18501,
+      "zipEntries": [
+        {
+          "name": "collection.anki2",
+          "sizeBytes": 290816
+        },
+        {
+          "name": "media",
+          "sizeBytes": 2
+        }
+      ],
+      "embeddedMediaCount": 0,
+      "sqliteTables": [
+        "col",
+        "notes",
+        "cards",
+        "revlog",
+        "graves",
+        "sqlite_stat1"
+      ],
+      "noteCount": 6,
+      "cardCount": 6,
+      "notesWithCodeMarkup": 6,
+      "decks": [
+        "OO Design"
+      ],
+      "models": [
+        "Basic"
+      ],
+      "cardTitles": [
+        "Design a deck of cards",
+        "Design a call center",
+        "Design a hash map",
+        "Design an LRU cache",
+        "Design an online chat",
+        "Design a parking lot"
+      ]
+    },
+    {
+      "sourcePath": "resources/flash_cards/System Design Exercises.apkg",
+      "fileSizeBytes": 64943,
+      "zipEntries": [
+        {
+          "name": "collection.anki2",
+          "sizeBytes": 757760
+        },
+        {
+          "name": "media",
+          "sizeBytes": 2
+        }
+      ],
+      "embeddedMediaCount": 0,
+      "sqliteTables": [
+        "col",
+        "notes",
+        "cards",
+        "revlog",
+        "graves",
+        "sqlite_stat1"
+      ],
+      "noteCount": 8,
+      "cardCount": 8,
+      "notesWithCodeMarkup": 7,
+      "decks": [
+        "System Design Exercises"
+      ],
+      "models": [
+        "Basic"
+      ],
+      "cardTitles": [
+        "Design Mint.com",
+        "Design Pastebin.com (or Bit.ly)",
+        "Design Amazon's sales rank by category feature",
+        "Design a web crawler",
+        "Design the data structures for a social network",
+        "Design the Twitter timeline and search",
+        "Design a key-value cache to save the results of the most recent web server queries",
+        "Design a system that scales to millions of users on AWS"
+      ]
+    },
+    {
+      "sourcePath": "resources/flash_cards/System Design.apkg",
+      "fileSizeBytes": 46227,
+      "zipEntries": [
+        {
+          "name": "collection.anki2",
+          "sizeBytes": 434176
+        },
+        {
+          "name": "media",
+          "sizeBytes": 2
+        }
+      ],
+      "embeddedMediaCount": 0,
+      "sqliteTables": [
+        "col",
+        "notes",
+        "cards",
+        "revlog",
+        "graves",
+        "sqlite_stat1"
+      ],
+      "noteCount": 42,
+      "cardCount": 42,
+      "notesWithCodeMarkup": 11,
+      "decks": [
+        "System Design"
+      ],
+      "models": [
+        "Basic"
+      ],
+      "cardTitles": [
+        "Performance vs scalability",
+        "Latency vs throughput",
+        "Consistency patterns",
+        "Availability patterns",
+        "Availability vs consistency",
+        "Domain name system",
+        "Content delivery network",
+        "Load balancer",
+        "Reverse proxy (web server)",
+        "Application layer",
+        "Database",
+        "Federation",
+        "Sharding",
+        "Denormalization",
+        "SQL tuning",
+        "NoSQL",
+        "Key-value store",
+        "Document store",
+        "Wide column store",
+        "Graph database",
+        "SQL or NoSQL",
+        "Cache",
+        "Cache locations",
+        "Database caching, what to cache",
+        "Cache-aside",
+        "Write-through",
+        "Write-behind (write-back)",
+        "Refresh-ahead",
+        "Asynchronism",
+        "Communication",
+        "Hypertext transfer protocol (HTTP)",
+        "Transmission control protocol (TCP)",
+        "User datagram protocol (UDP)",
+        "Remote procedure call (RPC)",
+        "Representational state transfer (REST)",
+        "Security",
+        "Powers of two table",
+        "Latency numbers every programmer should know",
+        "MD5",
+        "Base 62",
+        "What is HATEOAS?",
+        "RPC and REST calls comparison"
+      ]
+    }
+  ],
+  "notebooks": [
+    {
+      "sourcePath": "solutions/object_oriented_design/call_center/call_center.ipynb",
+      "cellCount": 5,
+      "markdownCells": 4,
+      "codeCells": 1,
+      "codeCellsWithOutputs": 1,
+      "totalOutputs": 1,
+      "outputTypes": [
+        "stream"
+      ],
+      "attachmentCount": 0
+    },
+    {
+      "sourcePath": "solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb",
+      "cellCount": 5,
+      "markdownCells": 4,
+      "codeCells": 1,
+      "codeCellsWithOutputs": 1,
+      "totalOutputs": 1,
+      "outputTypes": [
+        "stream"
+      ],
+      "attachmentCount": 0
+    },
+    {
+      "sourcePath": "solutions/object_oriented_design/hash_table/hash_map.ipynb",
+      "cellCount": 5,
+      "markdownCells": 4,
+      "codeCells": 1,
+      "codeCellsWithOutputs": 1,
+      "totalOutputs": 1,
+      "outputTypes": [
+        "stream"
+      ],
+      "attachmentCount": 0
+    },
+    {
+      "sourcePath": "solutions/object_oriented_design/lru_cache/lru_cache.ipynb",
+      "cellCount": 5,
+      "markdownCells": 4,
+      "codeCells": 1,
+      "codeCellsWithOutputs": 1,
+      "totalOutputs": 1,
+      "outputTypes": [
+        "stream"
+      ],
+      "attachmentCount": 0
+    },
+    {
+      "sourcePath": "solutions/object_oriented_design/online_chat/online_chat.ipynb",
+      "cellCount": 5,
+      "markdownCells": 4,
+      "codeCells": 1,
+      "codeCellsWithOutputs": 1,
+      "totalOutputs": 1,
+      "outputTypes": [
+        "stream"
+      ],
+      "attachmentCount": 0
+    },
+    {
+      "sourcePath": "solutions/object_oriented_design/parking_lot/parking_lot.ipynb",
+      "cellCount": 5,
+      "markdownCells": 4,
+      "codeCells": 1,
+      "codeCellsWithOutputs": 1,
+      "totalOutputs": 1,
+      "outputTypes": [
+        "stream"
+      ],
+      "attachmentCount": 0
+    }
+  ],
+  "hotlinkedImages": [
+    {
+      "decodedUrl": "http://i.imgur.com/0vBc0hN.png",
+      "filename": "0vBc0hN.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/56b870f4d199335ccdbc98b989ef6511ed14f0e2/687474703a2f2f692e696d6775722e636f6d2f3076426330684e2e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Write-through"
+        }
+      ],
+      "exactLocalMatch": "images/0vBc0hN.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/0vBc0hN.png",
+      "resolutionNote": "Matched local file images/0vBc0hN.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/4edXG0T.png",
+      "filename": "4edXG0T.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/4aee2d26ebedc20e7fa07a2c30780e332fa29f2c/687474703a2f2f692e696d6775722e636f6d2f346564584730542e706e67",
+        "http://i.imgur.com/4edXG0T.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design Pastebin.com (or Bit.ly)"
+        },
+        {
+          "sourceFile": "solutions/system_design/pastebin/README.md",
+          "context": "Line 238"
+        }
+      ],
+      "exactLocalMatch": "images/4edXG0T.png",
+      "candidateLocalMatches": [
+        "solutions/system_design/pastebin/pastebin.png",
+        "solutions/system_design/pastebin/pastebin_basic.png"
+      ],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/4edXG0T.png",
+      "resolutionNote": "Matched local file images/4edXG0T.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/4j99mhe.png",
+      "filename": "4j99mhe.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/b6439861687b9a0fc62d0149a364082643ebaf86/687474703a2f2f692e696d6775722e636f6d2f346a39396d68652e706e67",
+        "http://i.imgur.com/4j99mhe.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design a key-value cache to save the results of the most recent web server queries"
+        },
+        {
+          "sourceFile": "solutions/system_design/query_cache/README.md",
+          "context": "Line 215"
+        }
+      ],
+      "exactLocalMatch": "images/4j99mhe.png",
+      "candidateLocalMatches": [
+        "solutions/system_design/query_cache/query_cache.png",
+        "solutions/system_design/query_cache/query_cache_basic.png"
+      ],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/4j99mhe.png",
+      "resolutionNote": "Matched local file images/4j99mhe.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/54GYsSx.png",
+      "filename": "54GYsSx.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/c01ec137453216bbc188e3a8f16da39ec9131234/687474703a2f2f692e696d6775722e636f6d2f353447597353782e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Asynchronism"
+        }
+      ],
+      "exactLocalMatch": "images/54GYsSx.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/54GYsSx.png",
+      "resolutionNote": "Matched local file images/54GYsSx.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/5KeocQs.jpg",
+      "filename": "5KeocQs.jpg",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/1d761d5688d28ce1fb12a0f1c8191bca96eece4c/687474703a2f2f692e696d6775722e636f6d2f354b656f6351732e6a7067"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Communication"
+        }
+      ],
+      "exactLocalMatch": "images/5KeocQs.jpg",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/5KeocQs.jpg",
+      "resolutionNote": "Matched local file images/5KeocQs.jpg by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/C9ioGtn.png",
+      "filename": "C9ioGtn.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/6a097809b9690236258747d969b1d3e0d93bb8ca/687474703a2f2f692e696d6775722e636f6d2f4339696f47746e2e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Availability patterns"
+        }
+      ],
+      "exactLocalMatch": "images/C9ioGtn.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/C9ioGtn.png",
+      "resolutionNote": "Matched local file images/C9ioGtn.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/IOyLj4i.jpg",
+      "filename": "IOyLj4i.jpg",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/fae27d1291ed38dd120595d692eacd2505cd3a9c/687474703a2f2f692e696d6775722e636f6d2f494f794c6a34692e6a7067"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Domain name system"
+        }
+      ],
+      "exactLocalMatch": "images/IOyLj4i.jpg",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/IOyLj4i.jpg",
+      "resolutionNote": "Matched local file images/IOyLj4i.jpg by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/JdAsdvG.jpg",
+      "filename": "JdAsdvG.jpg",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/821620cf6aa83566f4def561e754e5991480ca8d/687474703a2f2f692e696d6775722e636f6d2f4a6441736476472e6a7067"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Transmission control protocol (TCP)"
+        }
+      ],
+      "exactLocalMatch": "images/JdAsdvG.jpg",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/JdAsdvG.jpg",
+      "resolutionNote": "Matched local file images/JdAsdvG.jpg by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/MzExP06.png",
+      "filename": "MzExP06.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/a56f5600f7ae29dc0c2e436b8e4e4b55c44d6894/687474703a2f2f692e696d6775722e636f6d2f4d7a45785030362e706e67",
+        "http://i.imgur.com/MzExP06.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design Amazon's sales rank by category feature"
+        },
+        {
+          "sourceFile": "solutions/system_design/sales_rank/README.md",
+          "context": "Line 242"
+        }
+      ],
+      "exactLocalMatch": "images/MzExP06.png",
+      "candidateLocalMatches": [
+        "solutions/system_design/sales_rank/sales_rank.png",
+        "solutions/system_design/sales_rank/sales_rank_basic.png"
+      ],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/MzExP06.png",
+      "resolutionNote": "Matched local file images/MzExP06.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/ONjORqk.png",
+      "filename": "ONjORqk.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/7f5934e49a678b67f65e5ed53134bc258b007ebb/687474703a2f2f692e696d6775722e636f6d2f4f4e6a4f52716b2e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Cache-aside"
+        }
+      ],
+      "exactLocalMatch": "images/ONjORqk.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/ONjORqk.png",
+      "resolutionNote": "Matched local file images/ONjORqk.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/Q6z24La.png",
+      "filename": "Q6z24La.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/7acedde6aa7853baf2eb4a53f88e2595ebe43756/687474703a2f2f692e696d6775722e636f6d2f51367a32344c612e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Cache"
+        }
+      ],
+      "exactLocalMatch": "images/Q6z24La.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/Q6z24La.png",
+      "resolutionNote": "Matched local file images/Q6z24La.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/U3qV33e.png",
+      "filename": "U3qV33e.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/6eb6570a8b6b4e1d52e3d7cc07e7959ea5dac75f/687474703a2f2f692e696d6775722e636f6d2f553371563333652e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Federation"
+        }
+      ],
+      "exactLocalMatch": "images/U3qV33e.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/U3qV33e.png",
+      "resolutionNote": "Matched local file images/U3qV33e.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/V5q57vU.png",
+      "filename": "V5q57vU.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/12fea5f9324f74189a9cd983b02239c68615b67e/687474703a2f2f692e696d6775722e636f6d2f563571353776552e706e67",
+        "http://i.imgur.com/V5q57vU.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design Mint.com"
+        },
+        {
+          "sourceFile": "solutions/system_design/mint/README.md",
+          "context": "Line 330"
+        }
+      ],
+      "exactLocalMatch": "images/V5q57vU.png",
+      "candidateLocalMatches": [
+        "solutions/system_design/mint/mint.png",
+        "solutions/system_design/mint/mint_basic.png"
+      ],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/V5q57vU.png",
+      "resolutionNote": "Matched local file images/V5q57vU.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/Xkm5CXz.png",
+      "filename": "Xkm5CXz.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/15a7553727e6da98d0de5e9ca3792f6d2b5e92d4/687474703a2f2f692e696d6775722e636f6d2f586b6d3543587a2e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Database"
+        }
+      ],
+      "exactLocalMatch": "images/Xkm5CXz.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/Xkm5CXz.png",
+      "resolutionNote": "Matched local file images/Xkm5CXz.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/bWxPtQA.png",
+      "filename": "bWxPtQA.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/ba21a95852d1cf7bb64c8c4622a79d1d5a20d344/687474703a2f2f692e696d6775722e636f6d2f625778507451412e706e67",
+        "http://i.imgur.com/bWxPtQA.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design a web crawler"
+        },
+        {
+          "sourceFile": "solutions/system_design/web_crawler/README.md",
+          "context": "Line 259"
+        }
+      ],
+      "exactLocalMatch": "images/bWxPtQA.png",
+      "candidateLocalMatches": [
+        "solutions/system_design/web_crawler/web_crawler.png",
+        "solutions/system_design/web_crawler/web_crawler_basic.png"
+      ],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/bWxPtQA.png",
+      "resolutionNote": "Matched local file images/bWxPtQA.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/bgLMI2u.png",
+      "filename": "bgLMI2u.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/13719354da7dcd34cd79ff5f8b6306a67bc18261/687474703a2f2f692e696d6775722e636f6d2f62674c4d4932752e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Availability vs consistency"
+        }
+      ],
+      "exactLocalMatch": "images/bgLMI2u.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/bgLMI2u.png",
+      "resolutionNote": "Matched local file images/bgLMI2u.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/cdCv5g7.png",
+      "filename": "cdCv5g7.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/16d78e51c2e2949e23122f4c26afe5886f82a96f/687474703a2f2f692e696d6775722e636f6d2f636443763567372e706e67",
+        "http://i.imgur.com/cdCv5g7.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design the data structures for a social network"
+        },
+        {
+          "sourceFile": "solutions/system_design/social_graph/README.md",
+          "context": "Line 253"
+        }
+      ],
+      "exactLocalMatch": "images/cdCv5g7.png",
+      "candidateLocalMatches": [
+        "solutions/system_design/social_graph/social_graph.png",
+        "solutions/system_design/social_graph/social_graph_basic.png"
+      ],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/cdCv5g7.png",
+      "resolutionNote": "Matched local file images/cdCv5g7.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/fNcl65g.png",
+      "filename": "fNcl65g.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/bf6508b65e98a7210d9861515833afa0d9434436/687474703a2f2f692e696d6775722e636f6d2f664e636c3635672e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Graph database"
+        }
+      ],
+      "exactLocalMatch": "images/fNcl65g.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/fNcl65g.png",
+      "resolutionNote": "Matched local file images/fNcl65g.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/h81n9iK.png",
+      "filename": "h81n9iK.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/21caea3d7f67f451630012f657ae59a56709365c/687474703a2f2f692e696d6775722e636f6d2f6838316e39694b2e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Load balancer"
+        }
+      ],
+      "exactLocalMatch": "images/h81n9iK.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/h81n9iK.png",
+      "resolutionNote": "Matched local file images/h81n9iK.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/h9TAuGI.jpg",
+      "filename": "h9TAuGI.jpg",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/853a8603651149c686bf3c504769fc594ff08849/687474703a2f2f692e696d6775722e636f6d2f683954417547492e6a7067"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Content delivery network"
+        }
+      ],
+      "exactLocalMatch": "images/h9TAuGI.jpg",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/h9TAuGI.jpg",
+      "resolutionNote": "Matched local file images/h9TAuGI.jpg by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/iF4Mkb5.png",
+      "filename": "iF4Mkb5.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/1a3d7771c0b0a7816d0533fffeb6eeeb442d9945/687474703a2f2f692e696d6775722e636f6d2f6946344d6b62352e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Remote procedure call (RPC)"
+        }
+      ],
+      "exactLocalMatch": "images/iF4Mkb5.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/iF4Mkb5.png",
+      "resolutionNote": "Matched local file images/iF4Mkb5.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/jj3A5N8.png",
+      "filename": "jj3A5N8.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/e45e39c36eebcc4c66e1aecd4e4145112d8e88e3/687474703a2f2f692e696d6775722e636f6d2f6a6a3341354e382e706e67",
+        "http://i.imgur.com/jj3A5N8.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design a system that scales to millions of users on AWS"
+        },
+        {
+          "sourceFile": "solutions/system_design/scaling_aws/README.md",
+          "context": "Line 300"
+        }
+      ],
+      "exactLocalMatch": "images/jj3A5N8.png",
+      "candidateLocalMatches": [
+        "solutions/system_design/scaling_aws/scaling_aws.png",
+        "solutions/system_design/scaling_aws/scaling_aws_1.png",
+        "solutions/system_design/scaling_aws/scaling_aws_2.png",
+        "solutions/system_design/scaling_aws/scaling_aws_3.png",
+        "solutions/system_design/scaling_aws/scaling_aws_4.png",
+        "solutions/system_design/scaling_aws/scaling_aws_5.png",
+        "solutions/system_design/scaling_aws/scaling_aws_6.png",
+        "solutions/system_design/scaling_aws/scaling_aws_7.png"
+      ],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/jj3A5N8.png",
+      "resolutionNote": "Matched local file images/jj3A5N8.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/jrUBAF7.png",
+      "filename": "jrUBAF7.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/14f76dab28dfbfa12ea6b02c6bd0ec726fc17306/687474703a2f2f692e696d6775722e636f6d2f6a7255424146372e706e67",
+        "http://i.imgur.com/jrUBAF7.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design the Twitter timeline and search"
+        },
+        {
+          "sourceFile": "solutions/system_design/twitter/README.md",
+          "context": "Line 226"
+        }
+      ],
+      "exactLocalMatch": "images/jrUBAF7.png",
+      "candidateLocalMatches": [
+        "solutions/system_design/twitter/twitter.png",
+        "solutions/system_design/twitter/twitter_basic.png"
+      ],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/jrUBAF7.png",
+      "resolutionNote": "Matched local file images/jrUBAF7.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/krAHLGg.png",
+      "filename": "krAHLGg.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/5862604b102ee97d85f86f89edda44bde85a5b7f/687474703a2f2f692e696d6775722e636f6d2f6b7241484c47672e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Availability patterns"
+        }
+      ],
+      "exactLocalMatch": "images/krAHLGg.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/krAHLGg.png",
+      "resolutionNote": "Matched local file images/krAHLGg.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/kxtjqgE.png",
+      "filename": "kxtjqgE.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/49dcb54307763b4f56d61a4a1369826e2e7d52e4/687474703a2f2f692e696d6775722e636f6d2f6b78746a7167452e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Refresh-ahead"
+        }
+      ],
+      "exactLocalMatch": "images/kxtjqgE.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/kxtjqgE.png",
+      "resolutionNote": "Matched local file images/kxtjqgE.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/n16iOGk.png",
+      "filename": "n16iOGk.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/823668b07b4bff50574e934273c9244e4e5017d6/687474703a2f2f692e696d6775722e636f6d2f6e3136694f476b2e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Wide column store"
+        }
+      ],
+      "exactLocalMatch": "images/n16iOGk.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/n16iOGk.png",
+      "resolutionNote": "Matched local file images/n16iOGk.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/rgSrvjG.png",
+      "filename": "rgSrvjG.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/8aa9f1a2f050c1422898bb5e82f1f01773334e22/687474703a2f2f692e696d6775722e636f6d2f72675372766a472e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Write-behind (write-back)"
+        }
+      ],
+      "exactLocalMatch": "images/rgSrvjG.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/rgSrvjG.png",
+      "resolutionNote": "Matched local file images/rgSrvjG.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/wU8x5Id.png",
+      "filename": "wU8x5Id.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/1df78be67b749171569a0e11a51aa76b3b678d4f/687474703a2f2f692e696d6775722e636f6d2f775538783549642e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Sharding"
+        }
+      ],
+      "exactLocalMatch": "images/wU8x5Id.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/wU8x5Id.png",
+      "resolutionNote": "Matched local file images/wU8x5Id.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/wXGqG5f.png",
+      "filename": "wXGqG5f.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/a6e2e844765c9d5382d9c9b64ef7693977981646/687474703a2f2f692e696d6775722e636f6d2f775847714735662e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: SQL or NoSQL"
+        }
+      ],
+      "exactLocalMatch": "images/wXGqG5f.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/wXGqG5f.png",
+      "resolutionNote": "Matched local file images/wXGqG5f.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/yB5SYwm.png",
+      "filename": "yB5SYwm.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/feeb549c5b6e94f65c613635f7166dc26e0c7de7/687474703a2f2f692e696d6775722e636f6d2f7942355359776d2e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Application layer"
+        }
+      ],
+      "exactLocalMatch": "images/yB5SYwm.png",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/yB5SYwm.png",
+      "resolutionNote": "Matched local file images/yB5SYwm.png by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/yzDrJtA.jpg",
+      "filename": "yzDrJtA.jpg",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/47eb14c0a2dff2166f8781a6ce8c7f33d4c33da8/687474703a2f2f692e696d6775722e636f6d2f797a44724a74412e6a7067"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: User datagram protocol (UDP)"
+        }
+      ],
+      "exactLocalMatch": "images/yzDrJtA.jpg",
+      "candidateLocalMatches": [],
+      "status": "exact_name_match",
+      "resolvedLocalPath": "images/yzDrJtA.jpg",
+      "resolutionNote": "Matched local file images/yzDrJtA.jpg by exact imgur ID filename.",
+      "resolutionMethod": "exact_filename"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/k0t1e.png",
+      "filename": "k0t1e.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/77f72259e1eb58596b564d1ad823af1853bc60a3/687474703a2f2f692e696d6775722e636f6d2f6b307431652e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "README.md",
+          "context": "Line 1639"
+        },
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Latency numbers every programmer should know"
+        }
+      ],
+      "exactLocalMatch": null,
+      "candidateLocalMatches": [],
+      "status": "missing_locally",
+      "resolvedLocalPath": null,
+      "resolutionNote": "Latency numbers visualized diagram from README.md (line 1639, camo URL) and System Design.apkg. Not present anywhere in source/. Kept as explicit missing-asset notice.",
+      "resolutionMethod": "absent_from_source"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/p7xHS4Z.png",
+      "filename": "p7xHS4Z.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/a66e9f885b04db69638825c6a98f42e5570a83f3/687474703a2f2f692e696d6775722e636f6d2f7037784853345a2e706e67"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design.apkg",
+          "context": "Anki card: Reverse proxy (web server)"
+        }
+      ],
+      "exactLocalMatch": null,
+      "candidateLocalMatches": [],
+      "status": "missing_locally",
+      "resolvedLocalPath": null,
+      "resolutionNote": "Reverse proxy diagram referenced only in System Design.apkg. Not present in source/. Note: README.md uses local images/n41Azff.png for the Reverse proxy topic.",
+      "resolutionMethod": "absent_from_source"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/3X8nmdL.png",
+      "filename": "3X8nmdL.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/2b12de3a8a5c67a6bccadee0061bdb3d2c02c9d0/687474703a2f2f692e696d6775722e636f6d2f3358386e6d644c2e706e67",
+        "http://i.imgur.com/3X8nmdL.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design a system that scales to millions of users on AWS"
+        },
+        {
+          "sourceFile": "solutions/system_design/scaling_aws/README.md",
+          "context": "Line 261"
+        }
+      ],
+      "exactLocalMatch": null,
+      "candidateLocalMatches": [
+        "solutions/system_design/scaling_aws/scaling_aws.png",
+        "solutions/system_design/scaling_aws/scaling_aws_1.png",
+        "solutions/system_design/scaling_aws/scaling_aws_2.png",
+        "solutions/system_design/scaling_aws/scaling_aws_3.png",
+        "solutions/system_design/scaling_aws/scaling_aws_4.png",
+        "solutions/system_design/scaling_aws/scaling_aws_5.png",
+        "solutions/system_design/scaling_aws/scaling_aws_6.png",
+        "solutions/system_design/scaling_aws/scaling_aws_7.png"
+      ],
+      "status": "verified_local_match",
+      "resolvedLocalPath": "solutions/system_design/scaling_aws/scaling_aws_5.png",
+      "resolutionNote": "Scaling AWS Users++++: adds dashed Autoscale groups around Web Server, Write API, Read API.",
+      "resolutionMethod": "visual_verification"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/48tEA2j.png",
+      "filename": "48tEA2j.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/f7f74718418c9b3d552d1f061cce920d2f50e81c/687474703a2f2f692e696d6775722e636f6d2f3438744541326a2e706e67",
+        "http://i.imgur.com/48tEA2j.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design the Twitter timeline and search"
+        },
+        {
+          "sourceFile": "solutions/system_design/twitter/README.md",
+          "context": "Line 96"
+        }
+      ],
+      "exactLocalMatch": null,
+      "candidateLocalMatches": [
+        "solutions/system_design/twitter/twitter.png",
+        "solutions/system_design/twitter/twitter_basic.png"
+      ],
+      "status": "verified_local_match",
+      "resolvedLocalPath": "solutions/system_design/twitter/twitter_basic.png",
+      "resolutionNote": "Twitter Step 2 basic design: Client -> Web Server -> Read/Write/Search API, single MySQL & Object Store (no LB/CDN).",
+      "resolutionMethod": "visual_verification"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/B8LDKD7.png",
+      "filename": "B8LDKD7.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/19e81d65d7ced13c58952f72fe1002e0f8c5798c/687474703a2f2f692e696d6775722e636f6d2f42384c444b44372e706e67",
+        "http://i.imgur.com/B8LDKD7.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design a system that scales to millions of users on AWS"
+        },
+        {
+          "sourceFile": "solutions/system_design/scaling_aws/README.md",
+          "context": "Line 67"
+        }
+      ],
+      "exactLocalMatch": null,
+      "candidateLocalMatches": [
+        "solutions/system_design/scaling_aws/scaling_aws.png",
+        "solutions/system_design/scaling_aws/scaling_aws_1.png",
+        "solutions/system_design/scaling_aws/scaling_aws_2.png",
+        "solutions/system_design/scaling_aws/scaling_aws_3.png",
+        "solutions/system_design/scaling_aws/scaling_aws_4.png",
+        "solutions/system_design/scaling_aws/scaling_aws_5.png",
+        "solutions/system_design/scaling_aws/scaling_aws_6.png",
+        "solutions/system_design/scaling_aws/scaling_aws_7.png"
+      ],
+      "status": "verified_local_match",
+      "resolvedLocalPath": "solutions/system_design/scaling_aws/scaling_aws_1.png",
+      "resolutionNote": "Scaling AWS Step 2: Client -> DNS and single Web Server box.",
+      "resolutionMethod": "visual_verification"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/BKsBnmG.png",
+      "filename": "BKsBnmG.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/2e0371e591b8311e36f5f5fa6ae18711f252b1f8/687474703a2f2f692e696d6775722e636f6d2f424b73426e6d472e706e67",
+        "http://i.imgur.com/BKsBnmG.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design Pastebin.com (or Bit.ly)"
+        },
+        {
+          "sourceFile": "solutions/system_design/pastebin/README.md",
+          "context": "Line 82"
+        }
+      ],
+      "exactLocalMatch": null,
+      "candidateLocalMatches": [
+        "solutions/system_design/pastebin/pastebin.png",
+        "solutions/system_design/pastebin/pastebin_basic.png"
+      ],
+      "status": "verified_local_match",
+      "resolvedLocalPath": "solutions/system_design/pastebin/pastebin_basic.png",
+      "resolutionNote": "Pastebin Step 2 basic design: Client -> Web Server -> Write/Read API + Analytics -> SQL/Object Store (no LB/CDN/Cache).",
+      "resolutionMethod": "visual_verification"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/E8klrBh.png",
+      "filename": "E8klrBh.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/a1129136225c67ce2a92f4b15a7a27653b6257b1/687474703a2f2f692e696d6775722e636f6d2f45386b6c7242682e706e67",
+        "http://i.imgur.com/E8klrBh.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design Mint.com"
+        },
+        {
+          "sourceFile": "solutions/system_design/mint/README.md",
+          "context": "Line 83"
+        }
+      ],
+      "exactLocalMatch": null,
+      "candidateLocalMatches": [
+        "solutions/system_design/mint/mint.png",
+        "solutions/system_design/mint/mint_basic.png"
+      ],
+      "status": "verified_local_match",
+      "resolvedLocalPath": "solutions/system_design/mint/mint_basic.png",
+      "resolutionNote": "Mint Step 2 basic design: Client -> Web Server -> Accounts API -> Queue -> Transaction Extraction -> SQL/Object Store (no LB/CDN/Cache).",
+      "resolutionMethod": "visual_verification"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/KqZ3dSx.png",
+      "filename": "KqZ3dSx.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/57223dafbceaf008d0fcec518ff40932f504b985/687474703a2f2f692e696d6775722e636f6d2f4b715a336453782e706e67",
+        "http://i.imgur.com/KqZ3dSx.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design a key-value cache to save the results of the most recent web server queries"
+        },
+        {
+          "sourceFile": "solutions/system_design/query_cache/README.md",
+          "context": "Line 61"
+        }
+      ],
+      "exactLocalMatch": null,
+      "candidateLocalMatches": [
+        "solutions/system_design/query_cache/query_cache.png",
+        "solutions/system_design/query_cache/query_cache_basic.png"
+      ],
+      "status": "verified_local_match",
+      "resolvedLocalPath": "solutions/system_design/query_cache/query_cache_basic.png",
+      "resolutionNote": "Query Cache Step 2 basic design: Client -> Web Server -> Query API -> Reverse Index / Document Service / Memory Cache (single instances).",
+      "resolutionMethod": "visual_verification"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/OZCxJr0.png",
+      "filename": "OZCxJr0.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/45ccce17b66f6089bc014a2c9ed538753df69ed9/687474703a2f2f692e696d6775722e636f6d2f4f5a43784a72302e706e67",
+        "http://i.imgur.com/OZCxJr0.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design a system that scales to millions of users on AWS"
+        },
+        {
+          "sourceFile": "solutions/system_design/scaling_aws/README.md",
+          "context": "Line 223"
+        }
+      ],
+      "exactLocalMatch": null,
+      "candidateLocalMatches": [
+        "solutions/system_design/scaling_aws/scaling_aws.png",
+        "solutions/system_design/scaling_aws/scaling_aws_1.png",
+        "solutions/system_design/scaling_aws/scaling_aws_2.png",
+        "solutions/system_design/scaling_aws/scaling_aws_3.png",
+        "solutions/system_design/scaling_aws/scaling_aws_4.png",
+        "solutions/system_design/scaling_aws/scaling_aws_5.png",
+        "solutions/system_design/scaling_aws/scaling_aws_6.png",
+        "solutions/system_design/scaling_aws/scaling_aws_7.png"
+      ],
+      "status": "verified_local_match",
+      "resolvedLocalPath": "solutions/system_design/scaling_aws/scaling_aws_4.png",
+      "resolutionNote": "Scaling AWS Users+++: adds Memory Cache and SQL Read Replicas.",
+      "resolutionMethod": "visual_verification"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/raoFTXM.png",
+      "filename": "raoFTXM.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/0a8044552aafe305f21804e136aa3d69e08e958a/687474703a2f2f692e696d6775722e636f6d2f72616f4654584d2e706e67",
+        "http://i.imgur.com/raoFTXM.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design a system that scales to millions of users on AWS"
+        },
+        {
+          "sourceFile": "solutions/system_design/scaling_aws/README.md",
+          "context": "Line 194"
+        }
+      ],
+      "exactLocalMatch": null,
+      "candidateLocalMatches": [
+        "solutions/system_design/scaling_aws/scaling_aws.png",
+        "solutions/system_design/scaling_aws/scaling_aws_1.png",
+        "solutions/system_design/scaling_aws/scaling_aws_2.png",
+        "solutions/system_design/scaling_aws/scaling_aws_3.png",
+        "solutions/system_design/scaling_aws/scaling_aws_4.png",
+        "solutions/system_design/scaling_aws/scaling_aws_5.png",
+        "solutions/system_design/scaling_aws/scaling_aws_6.png",
+        "solutions/system_design/scaling_aws/scaling_aws_7.png"
+      ],
+      "status": "verified_local_match",
+      "resolvedLocalPath": "solutions/system_design/scaling_aws/scaling_aws_3.png",
+      "resolutionNote": "Scaling AWS Users++: adds CDN, Load Balancer, Write/Read APIs, SQL Master-Slave.",
+      "resolutionMethod": "visual_verification"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/rrfjMXB.png",
+      "filename": "rrfjMXB.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/91df3093298a51bf3b70a2e24622f37d5ee19d0f/687474703a2f2f692e696d6775722e636f6d2f7272666a4d58422e706e67",
+        "http://i.imgur.com/rrfjMXB.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design a system that scales to millions of users on AWS"
+        },
+        {
+          "sourceFile": "solutions/system_design/scaling_aws/README.md",
+          "context": "Line 142"
+        }
+      ],
+      "exactLocalMatch": null,
+      "candidateLocalMatches": [
+        "solutions/system_design/scaling_aws/scaling_aws.png",
+        "solutions/system_design/scaling_aws/scaling_aws_1.png",
+        "solutions/system_design/scaling_aws/scaling_aws_2.png",
+        "solutions/system_design/scaling_aws/scaling_aws_3.png",
+        "solutions/system_design/scaling_aws/scaling_aws_4.png",
+        "solutions/system_design/scaling_aws/scaling_aws_5.png",
+        "solutions/system_design/scaling_aws/scaling_aws_6.png",
+        "solutions/system_design/scaling_aws/scaling_aws_7.png"
+      ],
+      "status": "verified_local_match",
+      "resolvedLocalPath": "solutions/system_design/scaling_aws/scaling_aws_2.png",
+      "resolutionNote": "Scaling AWS Users+: separates SQL and Object Store from Web Server.",
+      "resolutionMethod": "visual_verification"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/vwMa1Qu.png",
+      "filename": "vwMa1Qu.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/4dde26cbd75416ff93313d00ac6d7c1e4200064a/687474703a2f2f692e696d6775722e636f6d2f76774d613151752e706e67",
+        "http://i.imgur.com/vwMa1Qu.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design Amazon's sales rank by category feature"
+        },
+        {
+          "sourceFile": "solutions/system_design/sales_rank/README.md",
+          "context": "Line 73"
+        }
+      ],
+      "exactLocalMatch": null,
+      "candidateLocalMatches": [
+        "solutions/system_design/sales_rank/sales_rank.png",
+        "solutions/system_design/sales_rank/sales_rank_basic.png"
+      ],
+      "status": "verified_local_match",
+      "resolvedLocalPath": "solutions/system_design/sales_rank/sales_rank_basic.png",
+      "resolutionNote": "Sales Rank Step 2 basic design: Client -> Web Server -> Sales/Read API + Sales Rank Service -> SQL/Object Store (single instances).",
+      "resolutionMethod": "visual_verification"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/wxXyq2J.png",
+      "filename": "wxXyq2J.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/75bd95a4871663004787cfb1737704918886121b/687474703a2f2f692e696d6775722e636f6d2f7778587971324a2e706e67",
+        "http://i.imgur.com/wxXyq2J.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design the data structures for a social network"
+        },
+        {
+          "sourceFile": "solutions/system_design/social_graph/README.md",
+          "context": "Line 53"
+        }
+      ],
+      "exactLocalMatch": null,
+      "candidateLocalMatches": [
+        "solutions/system_design/social_graph/social_graph.png",
+        "solutions/system_design/social_graph/social_graph_basic.png"
+      ],
+      "status": "verified_local_match",
+      "resolvedLocalPath": "solutions/system_design/social_graph/social_graph_basic.png",
+      "resolutionNote": "Social Graph Step 2 basic design: Client -> Web Server -> Search API -> User Graph Service -> Lookup/Person Server.",
+      "resolutionMethod": "visual_verification"
+    },
+    {
+      "decodedUrl": "http://i.imgur.com/xjdAAUv.png",
+      "filename": "xjdAAUv.png",
+      "originalUrls": [
+        "https://camo.githubusercontent.com/379e7661ccfd4303985ca8b90f1ce7e9e664d3ab/687474703a2f2f692e696d6775722e636f6d2f786a64414155762e706e67",
+        "http://i.imgur.com/xjdAAUv.png"
+      ],
+      "references": [
+        {
+          "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+          "context": "Anki card: Design a web crawler"
+        },
+        {
+          "sourceFile": "solutions/system_design/web_crawler/README.md",
+          "context": "Line 72"
+        }
+      ],
+      "exactLocalMatch": null,
+      "candidateLocalMatches": [
+        "solutions/system_design/web_crawler/web_crawler.png",
+        "solutions/system_design/web_crawler/web_crawler_basic.png"
+      ],
+      "status": "verified_local_match",
+      "resolvedLocalPath": "solutions/system_design/web_crawler/web_crawler_basic.png",
+      "resolutionNote": "Web Crawler Step 2 basic design: single-instance Query API, Reverse Index/Document Service, Queues, Crawler Service, NoSQL.",
+      "resolutionMethod": "visual_verification"
+    }
+  ],
+  "duplicateImageBinaries": [],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "type": "repo_meta",
+      "sizeBytes": 33,
+      "sha256": "6e1ada7837c06f18723589b6336909458eaaa86a15375a78e502ec70637fbbab",
+      "decision": "exclude",
+      "reason": "Repository maintenance, translation status, or EPUB build metadata; not interview study content.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "type": "repo_docs",
+      "sizeBytes": 560,
+      "sha256": "585148a6283e5a16cb15398fd0278b59f1b93fa5b9ee46ae8fb36cb4791ed83b",
+      "decision": "exclude",
+      "reason": "Repository maintenance, translation status, or EPUB build metadata; not interview study content.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": ".gitignore",
+      "type": "repo_meta",
+      "sizeBytes": 800,
+      "sha256": "0134059ed1df5eb5edd8c4ddfe8385d86f34fb5613873c92c75816e26a80fdc9",
+      "decision": "exclude",
+      "reason": "Repository maintenance, translation status, or EPUB build metadata; not interview study content.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "type": "repo_docs",
+      "sizeBytes": 5377,
+      "sha256": "5791e968f4278f2d9a4ebe36e87c1d6de82e38f3810d52d1efd099612ff0cf29",
+      "decision": "exclude",
+      "reason": "Repository maintenance, translation status, or EPUB build metadata; not interview study content.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "LICENSE.txt",
+      "type": "license",
+      "sizeBytes": 365,
+      "sha256": "9a7492f956e845e14e04f42e3f6cdd971460a231eeb04317af9e6aace1470876",
+      "decision": "include",
+      "reason": "Required CC BY 4.0 license and copyright notice by Donne Martin.",
+      "destination": "src/content/meta/license.json",
+      "conversionStatus": "extracted",
+      "details": {}
+    },
+    {
+      "path": "README-ja.md",
+      "type": "markdown_translation",
+      "sizeBytes": 137561,
+      "sha256": "6d6a4c7e9575e92347fc8a43ed1dba4cc55dcd9da7c310fe821a9175ff3ec97b",
+      "decision": "exclude",
+      "reason": "Non-English translation; scope is English source content only.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "README-zh-Hans.md",
+      "type": "markdown_translation",
+      "sizeBytes": 101490,
+      "sha256": "8a58512b70b6c8680cea860bcfe15c3b92d2814e5f0004781a3b17b7ff078760",
+      "decision": "exclude",
+      "reason": "Non-English translation; scope is English source content only.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "README-zh-TW.md",
+      "type": "markdown_translation",
+      "sizeBytes": 126363,
+      "sha256": "3713adfbfa40ce49688ddc32a7834d92a7ab44af522654e12f02e6484eccaf57",
+      "decision": "exclude",
+      "reason": "Non-English translation; scope is English source content only.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "README.md",
+      "type": "markdown_primary",
+      "sizeBytes": 109830,
+      "sha256": "390a8cad315d703c10cfbdf6832c2f320882bd4c3feaf2cea78c820995903cf1",
+      "decision": "include",
+      "reason": "Primary English source: topics, study guide, approach framework, appendix, links, and credits.",
+      "destination": "src/content/primer/",
+      "conversionStatus": "extracted_with_missing_asset",
+      "details": {
+        "lineCount": 1839,
+        "wordCount": 12029,
+        "codeBlockCount": 9,
+        "tableRowCount": 129,
+        "localImageRefCount": 38,
+        "remoteImageRefCount": 1
+      }
+    },
+    {
+      "path": "TRANSLATIONS.md",
+      "type": "repo_docs",
+      "sizeBytes": 6700,
+      "sha256": "db4bd20f1dd299bd3b60744c35cb1e8e88ce89fe2bcf8db8549379797c79dadd",
+      "decision": "exclude",
+      "reason": "Repository maintenance, translation status, or EPUB build metadata; not interview study content.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "epub-metadata.yaml",
+      "type": "repo_config",
+      "sizeBytes": 60,
+      "sha256": "715b1669ee92b01d1236ffcf7627e70fce3318dd8d427c76b73623eb31559be6",
+      "decision": "exclude",
+      "reason": "Repository maintenance, translation status, or EPUB build metadata; not interview study content.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "generate-epub.sh",
+      "type": "repo_script",
+      "sizeBytes": 1192,
+      "sha256": "67b25eee97890b4c7e6b2f6c4908cf91b55457d039aab060a24636821ee0d3a5",
+      "decision": "exclude",
+      "reason": "Repository maintenance, translation status, or EPUB build metadata; not interview study content.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "images/0vBc0hN.png",
+      "type": "image_topic",
+      "sizeBytes": 102879,
+      "sha256": "7f42296d6c314a3c12fae2460d004970ff04a4427564ff06937a55a813a51705",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/0vBc0hN.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 514,
+          "height": 728
+        }
+      }
+    },
+    {
+      "path": "images/4edXG0T.png",
+      "type": "image_topic",
+      "sizeBytes": 215313,
+      "sha256": "a978d3792ad7088935f8fff137cc38392ee6f547b5e7c06f0bc4e99e0cd6fcc0",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/4edXG0T.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 936,
+          "height": 1360
+        }
+      }
+    },
+    {
+      "path": "images/4j99mhe.png",
+      "type": "image_topic",
+      "sizeBytes": 110567,
+      "sha256": "0add63466555e5b378d54b0a223b010dd35930a0b536b93ceb73dee80cb334e0",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/4j99mhe.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 542,
+          "height": 1096
+        }
+      }
+    },
+    {
+      "path": "images/54GYsSx.png",
+      "type": "image_topic",
+      "sizeBytes": 88910,
+      "sha256": "b975ef346a0935ca296e6efdb06b77f96b0499bab50e6d394105f340789e39fa",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/54GYsSx.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1000,
+          "height": 228
+        }
+      }
+    },
+    {
+      "path": "images/5KeocQs.jpg",
+      "type": "image_topic",
+      "sizeBytes": 171836,
+      "sha256": "fbd67a9febe6b55a01fc738e63766d24ffe219826804ec49e82d87f832c488d6",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/5KeocQs.jpg",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "JPEG",
+          "width": 710,
+          "height": 619
+        }
+      }
+    },
+    {
+      "path": "images/C9ioGtn.png",
+      "type": "image_topic",
+      "sizeBytes": 248408,
+      "sha256": "e2fab6ed9801ad600df87083e668f2f67817bd5fddb465234875f8c2ac82f538",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/C9ioGtn.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1246,
+          "height": 839
+        }
+      }
+    },
+    {
+      "path": "images/IOyLj4i.jpg",
+      "type": "image_topic",
+      "sizeBytes": 67239,
+      "sha256": "4376ed66c93b2261534f41394b0c51bab8a5287fd036160e011368df79b613a6",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/IOyLj4i.jpg",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "JPEG",
+          "width": 638,
+          "height": 449
+        }
+      }
+    },
+    {
+      "path": "images/JdAsdvG.jpg",
+      "type": "image_topic",
+      "sizeBytes": 21072,
+      "sha256": "dca499936e7eb6e8a153f29f54942a8738d6e6b562cc8a5935f8f017251fc447",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/JdAsdvG.jpg",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "JPEG",
+          "width": 495,
+          "height": 188
+        }
+      }
+    },
+    {
+      "path": "images/MzExP06.png",
+      "type": "image_topic",
+      "sizeBytes": 217417,
+      "sha256": "b8db8707b6e52e4b89aeb118c3dd3f8c2634d4be3bc0bc60a3d58e8b69146428",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/MzExP06.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 924,
+          "height": 1376
+        }
+      }
+    },
+    {
+      "path": "images/ONjORqk.png",
+      "type": "image_topic",
+      "sizeBytes": 193579,
+      "sha256": "f8baa030832f403c4b4a9d91c7b8c404b02a8e0e5c3aa4078d141c0f4ce58ace",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/ONjORqk.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1290,
+          "height": 494
+        }
+      }
+    },
+    {
+      "path": "images/OfVllex.png",
+      "type": "image_topic",
+      "sizeBytes": 170685,
+      "sha256": "5ab30ea6f0265eafbcc16b5863d65ad79792328c61682fcc9f3ad10bcc51ef9b",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/OfVllex.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1128,
+          "height": 906
+        }
+      }
+    },
+    {
+      "path": "images/Q6z24La.png",
+      "type": "image_topic",
+      "sizeBytes": 45525,
+      "sha256": "c35d7c17f875b8045f12ee1f2b64db192d2a23e1c25fd53a5582473a3e277219",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/Q6z24La.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1032,
+          "height": 596
+        }
+      }
+    },
+    {
+      "path": "images/TcUo2fw.png",
+      "type": "image_topic",
+      "sizeBytes": 493992,
+      "sha256": "687fb2dc2a94cd167ff2fa327ff2bfd9942499f0585b6eb24ccd7c426e2e2286",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/TcUo2fw.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1475,
+          "height": 1101
+        }
+      }
+    },
+    {
+      "path": "images/U3qV33e.png",
+      "type": "image_topic",
+      "sizeBytes": 255079,
+      "sha256": "19b6a7aa257fcffb784601ec0e7b6c2f7b3c5219f42af2ee4e86e80914ee4e26",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/U3qV33e.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 594,
+          "height": 768
+        }
+      }
+    },
+    {
+      "path": "images/V5q57vU.png",
+      "type": "image_topic",
+      "sizeBytes": 296637,
+      "sha256": "a17f30f093921f143d53115fdce50ecf18c6c7888ed7614b110b0b8536521ed3",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/V5q57vU.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1308,
+          "height": 1332
+        }
+      }
+    },
+    {
+      "path": "images/Xkm5CXz.png",
+      "type": "image_topic",
+      "sizeBytes": 1883180,
+      "sha256": "f40c78739f67aa3b4c8d22443a5f80a88f3c110d5c811da293c3c458173b4fdb",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/Xkm5CXz.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 2184,
+          "height": 1276
+        }
+      }
+    },
+    {
+      "path": "images/b4YtAEN.png",
+      "type": "image_topic",
+      "sizeBytes": 556323,
+      "sha256": "823f173ce3a3312a71cf1007febb9df318872529b6ad8a9450a274acb7aea66f",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md. (Banner referencing Donne Martin's sister repo interactive-coding-challenges.)",
+      "destination": "public/source-images/images/b4YtAEN.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 2926,
+          "height": 2560
+        }
+      }
+    },
+    {
+      "path": "images/bWxPtQA.png",
+      "type": "image_topic",
+      "sizeBytes": 198105,
+      "sha256": "e7cf3121a4e1da52df5d78cca8ef75a0f6d95d23fef8b3bc9faf90b6d8886c4a",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/bWxPtQA.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1078,
+          "height": 1304
+        }
+      }
+    },
+    {
+      "path": "images/bgLMI2u.png",
+      "type": "image_topic",
+      "sizeBytes": 37358,
+      "sha256": "6e2f3dbae2f0a3ccef4c10ac61de24337cefa111a7f7ca481e0b4aaf75e39bfa",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/bgLMI2u.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 500,
+          "height": 303
+        }
+      }
+    },
+    {
+      "path": "images/cdCv5g7.png",
+      "type": "image_topic",
+      "sizeBytes": 130386,
+      "sha256": "3ddaad49d0e6f990a85005d48d1bac2f7f3a0b669398fe6730f2831310def2eb",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/cdCv5g7.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 774,
+          "height": 1042
+        }
+      }
+    },
+    {
+      "path": "images/fNcl65g.png",
+      "type": "image_topic",
+      "sizeBytes": 164341,
+      "sha256": "a7e3445cb70756d849a845c044aea3bff030b748082386331018427cb87a31e8",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/fNcl65g.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 616,
+          "height": 436
+        }
+      }
+    },
+    {
+      "path": "images/h81n9iK.png",
+      "type": "image_topic",
+      "sizeBytes": 41959,
+      "sha256": "6d9d7104fcf2f1a673133040203d84f9a4bf81295d2f46964262b20bf5a6fe8e",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/h81n9iK.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1019,
+          "height": 681
+        }
+      }
+    },
+    {
+      "path": "images/h9TAuGI.jpg",
+      "type": "image_topic",
+      "sizeBytes": 63663,
+      "sha256": "cdfefab29aa6779051209ac1cb1696b6b2ce5634fd9f09e7f76a5cac34c0cd20",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/h9TAuGI.jpg",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "JPEG",
+          "width": 1000,
+          "height": 555
+        }
+      }
+    },
+    {
+      "path": "images/iF4Mkb5.png",
+      "type": "image_topic",
+      "sizeBytes": 107611,
+      "sha256": "ec17fdedbc6778b36b4b6115b90b5cd2161f6ea0958bb34065ae6a9906e9c511",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/iF4Mkb5.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 762,
+          "height": 294
+        }
+      }
+    },
+    {
+      "path": "images/jj3A5N8.png",
+      "type": "image_topic",
+      "sizeBytes": 322689,
+      "sha256": "963c16b9d49f788d04bbe0ed2d74de50e438a47426e37fe9393a416121970686",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/jj3A5N8.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1234,
+          "height": 1666
+        }
+      }
+    },
+    {
+      "path": "images/jrUBAF7.png",
+      "type": "image_topic",
+      "sizeBytes": 342123,
+      "sha256": "c3a14a67452816f4eebb9f506324b3977810887900948a37558d8dac047db287",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/jrUBAF7.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1348,
+          "height": 1390
+        }
+      }
+    },
+    {
+      "path": "images/krAHLGg.png",
+      "type": "image_topic",
+      "sizeBytes": 183931,
+      "sha256": "58667ada7347b168cdec7b0f1a384dcd9a3dc31b4640f5d4e8ae1604eb6010f3",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/krAHLGg.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1028,
+          "height": 610
+        }
+      }
+    },
+    {
+      "path": "images/kxtjqgE.png",
+      "type": "image_topic",
+      "sizeBytes": 113844,
+      "sha256": "920751970586291bddd8db82ffb37f40447fd7fd81e4a1b54d1e37e10b14b1c9",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/kxtjqgE.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1290,
+          "height": 296
+        }
+      }
+    },
+    {
+      "path": "images/n16iOGk.png",
+      "type": "image_topic",
+      "sizeBytes": 22528,
+      "sha256": "8fa7530e6fa08b12dd1ca13e84fcec1c10db4453aae225231b54eaf57a574de0",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/n16iOGk.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 581,
+          "height": 231
+        }
+      }
+    },
+    {
+      "path": "images/n41Azff.png",
+      "type": "image_topic",
+      "sizeBytes": 18456,
+      "sha256": "ad98e630b154f666cbf52d731e230bfa1c9d4f7450b8e572a9eb164466272523",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/n41Azff.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 421,
+          "height": 161
+        }
+      }
+    },
+    {
+      "path": "images/rgSrvjG.png",
+      "type": "image_topic",
+      "sizeBytes": 142491,
+      "sha256": "af90c715a18871045382df81e6fa9c012e415aa5355c728f17eee259d4571dd4",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/rgSrvjG.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 786,
+          "height": 728
+        }
+      }
+    },
+    {
+      "path": "images/wU8x5Id.png",
+      "type": "image_topic",
+      "sizeBytes": 148666,
+      "sha256": "a16bc2d5f5fdcc72b887e8d48e1915abfcbd53c2ad2c48d34f6db3012185cd9d",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/wU8x5Id.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 642,
+          "height": 728
+        }
+      }
+    },
+    {
+      "path": "images/wXGqG5f.png",
+      "type": "image_topic",
+      "sizeBytes": 59143,
+      "sha256": "41fedb1ed08709f189616a75c900157a101b78ad9ffb4cad316f235abb3a9a30",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/wXGqG5f.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 553,
+          "height": 316
+        }
+      }
+    },
+    {
+      "path": "images/yB5SYwm.png",
+      "type": "image_topic",
+      "sizeBytes": 150899,
+      "sha256": "7ad1157d587eeb590e7a7935df3d29d5ac34b28ccc6e1f344b8b359c0abb7515",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/yB5SYwm.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1000,
+          "height": 300
+        }
+      }
+    },
+    {
+      "path": "images/yzDrJtA.jpg",
+      "type": "image_topic",
+      "sizeBytes": 20669,
+      "sha256": "b424404dc63dfde3481e297f114739af5f60d2123fa41f3e474079ed10952e03",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md.",
+      "destination": "public/source-images/images/yzDrJtA.jpg",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "JPEG",
+          "width": 495,
+          "height": 173
+        }
+      }
+    },
+    {
+      "path": "images/zdCAkB3.png",
+      "type": "image_topic",
+      "sizeBytes": 1397556,
+      "sha256": "4f33f4578d9f4b7dbe874ea17790fa8911b108c5f70e2f20fa429c6728465762",
+      "decision": "include",
+      "reason": "Local raster diagram referenced directly in README.md. (Screenshot illustrating the Anki flashcard decks in README.md.)",
+      "destination": "public/source-images/images/zdCAkB3.png",
+      "conversionStatus": "extracted",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 2880,
+          "height": 2560
+        }
+      }
+    },
+    {
+      "path": "resources/flash_cards/OO Design.apkg",
+      "type": "anki_deck",
+      "sizeBytes": 18501,
+      "sha256": "b3eefdd3169038660e07c2744b07d4690a0fcb8c21408d91bef447756f5c7cfc",
+      "decision": "include",
+      "reason": "Anki flashcard deck (.apkg zip containing SQLite collection.anki2) in English scope.",
+      "destination": "src/content/cards/oo-design.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "anki": {
+          "noteCount": 6,
+          "cardCount": 6,
+          "embeddedMediaCount": 0,
+          "decks": [
+            "OO Design"
+          ]
+        }
+      }
+    },
+    {
+      "path": "resources/flash_cards/System Design Exercises.apkg",
+      "type": "anki_deck",
+      "sizeBytes": 64943,
+      "sha256": "1c5c1f34f2aa9d740d95499e18a323f7f918947120ac117c242c76f3b2364de0",
+      "decision": "include",
+      "reason": "Anki flashcard deck (.apkg zip containing SQLite collection.anki2) in English scope.",
+      "destination": "src/content/cards/system-design-exercises.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "anki": {
+          "noteCount": 8,
+          "cardCount": 8,
+          "embeddedMediaCount": 0,
+          "decks": [
+            "System Design Exercises"
+          ]
+        }
+      }
+    },
+    {
+      "path": "resources/flash_cards/System Design.apkg",
+      "type": "anki_deck",
+      "sizeBytes": 46227,
+      "sha256": "bb98767862cbd92f62c4f60f42d49d17d82b84a5f74d4301a2ea8940dc9badf8",
+      "decision": "include",
+      "reason": "Anki flashcard deck (.apkg zip containing SQLite collection.anki2) in English scope.",
+      "destination": "src/content/cards/system-design.json",
+      "conversionStatus": "extracted_with_missing_asset",
+      "details": {
+        "anki": {
+          "noteCount": 42,
+          "cardCount": 42,
+          "embeddedMediaCount": 0,
+          "decks": [
+            "System Design"
+          ]
+        }
+      }
+    },
+    {
+      "path": "resources/study_guide.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 4329,
+      "sha256": "e97adb8ffcdb2b6d0269b9a9ecfdb703b4243a38245d55103a674c74eb33ed8e",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "resources/study_guide.png",
+      "type": "image_resource",
+      "sizeBytes": 171187,
+      "sha256": "5a54895640fd009af80a8bdc8e35160c3a0209a65d05a0193a6cf57e73480609",
+      "decision": "include",
+      "reason": "Local study guide diagram export (same dimensions 1128x906 as images/OfVllex.png; verify visually in Milestone 1A).",
+      "destination": "public/source-images/resources/study_guide.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1128,
+          "height": 906
+        }
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/call_center/__init__.py",
+      "type": "python_package_init",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decision": "exclude",
+      "reason": "Empty 0-byte Python package marker file with no code or comments.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {
+        "lineCount": 0
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/call_center/call_center.ipynb",
+      "type": "jupyter_notebook",
+      "sizeBytes": 6474,
+      "sha256": "63868054cca6d3327b77c743720f29ad45f927b5d1c870d98336dee7dd59a437",
+      "decision": "include",
+      "reason": "English OOD Jupyter notebook containing markdown explanations, Python code, and saved cell outputs.",
+      "destination": "src/content/ood/call_center/notebook.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "notebook": {
+          "cellCount": 5,
+          "markdownCells": 4,
+          "codeCells": 1,
+          "codeCellsWithOutputs": 1,
+          "totalOutputs": 1,
+          "outputTypes": [
+            "stream"
+          ],
+          "attachmentCount": 0
+        }
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/call_center/call_center.py",
+      "type": "python_ood_code",
+      "sizeBytes": 3263,
+      "sha256": "81baac120cb524175a49283d7935481baa6f24be8e7d83727772386353434b1d",
+      "decision": "include",
+      "reason": "Companion Python source file for OOD problem.",
+      "destination": "src/content/ood/call_center/code/call_center.py",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 122
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/deck_of_cards/__init__.py",
+      "type": "python_package_init",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decision": "exclude",
+      "reason": "Empty 0-byte Python package marker file with no code or comments.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {
+        "lineCount": 0
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb",
+      "type": "jupyter_notebook",
+      "sizeBytes": 5247,
+      "sha256": "7811560f5be0fee28e6dc65cd74934b65e8ebc72968e4f01ffbccabdf43718db",
+      "decision": "include",
+      "reason": "English OOD Jupyter notebook containing markdown explanations, Python code, and saved cell outputs.",
+      "destination": "src/content/ood/deck_of_cards/notebook.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "notebook": {
+          "cellCount": 5,
+          "markdownCells": 4,
+          "codeCells": 1,
+          "codeCellsWithOutputs": 1,
+          "totalOutputs": 1,
+          "outputTypes": [
+            "stream"
+          ],
+          "attachmentCount": 0
+        }
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/deck_of_cards/deck_of_cards.py",
+      "type": "python_ood_code",
+      "sizeBytes": 2547,
+      "sha256": "15973af2b0e24555f77dbb7f36366e1713faf64fb6a4170a774ae1a39b80f447",
+      "decision": "include",
+      "reason": "Companion Python source file for OOD problem.",
+      "destination": "src/content/ood/deck_of_cards/code/deck_of_cards.py",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 117
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/hash_table/__init__.py",
+      "type": "python_package_init",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decision": "exclude",
+      "reason": "Empty 0-byte Python package marker file with no code or comments.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {
+        "lineCount": 0
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/hash_table/hash_map.ipynb",
+      "type": "jupyter_notebook",
+      "sizeBytes": 3123,
+      "sha256": "f0940496c720b3489c307aac6a8d0f044e73b94915e35acee287183b3c8be8d7",
+      "decision": "include",
+      "reason": "English OOD Jupyter notebook containing markdown explanations, Python code, and saved cell outputs.",
+      "destination": "src/content/ood/hash_table/notebook.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "notebook": {
+          "cellCount": 5,
+          "markdownCells": 4,
+          "codeCells": 1,
+          "codeCellsWithOutputs": 1,
+          "totalOutputs": 1,
+          "outputTypes": [
+            "stream"
+          ],
+          "attachmentCount": 0
+        }
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/hash_table/hash_map.py",
+      "type": "python_ood_code",
+      "sizeBytes": 1079,
+      "sha256": "a350d12244c536b337e19f373512bba17963ba627baa14bea2ac70ba9cefc60b",
+      "decision": "include",
+      "reason": "Companion Python source file for OOD problem.",
+      "destination": "src/content/ood/hash_table/code/hash_map.py",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 38
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/lru_cache/__init__.py",
+      "type": "python_package_init",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decision": "exclude",
+      "reason": "Empty 0-byte Python package marker file with no code or comments.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {
+        "lineCount": 0
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/lru_cache/lru_cache.ipynb",
+      "type": "jupyter_notebook",
+      "sizeBytes": 4096,
+      "sha256": "2b0b2f76ebdc7cfcb5e48e522db6627daacb556ffe39566978cb6caa3f08a5a8",
+      "decision": "include",
+      "reason": "English OOD Jupyter notebook containing markdown explanations, Python code, and saved cell outputs.",
+      "destination": "src/content/ood/lru_cache/notebook.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "notebook": {
+          "cellCount": 5,
+          "markdownCells": 4,
+          "codeCells": 1,
+          "codeCellsWithOutputs": 1,
+          "totalOutputs": 1,
+          "outputTypes": [
+            "stream"
+          ],
+          "attachmentCount": 0
+        }
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/lru_cache/lru_cache.py",
+      "type": "python_ood_code",
+      "sizeBytes": 1931,
+      "sha256": "7909c9fbc32a8a995aae542ed296af11e76b377bc467dcde6250c416e105be25",
+      "decision": "include",
+      "reason": "Companion Python source file for OOD problem.",
+      "destination": "src/content/ood/lru_cache/code/lru_cache.py",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 66
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/online_chat/__init__.py",
+      "type": "python_package_init",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decision": "exclude",
+      "reason": "Empty 0-byte Python package marker file with no code or comments.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {
+        "lineCount": 0
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/online_chat/online_chat.ipynb",
+      "type": "jupyter_notebook",
+      "sizeBytes": 5154,
+      "sha256": "498497ff64e00bb22117e4e468ef13df13da5fb8bd215447bb73a0f0bffd894f",
+      "decision": "include",
+      "reason": "English OOD Jupyter notebook containing markdown explanations, Python code, and saved cell outputs.",
+      "destination": "src/content/ood/online_chat/notebook.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "notebook": {
+          "cellCount": 5,
+          "markdownCells": 4,
+          "codeCells": 1,
+          "codeCellsWithOutputs": 1,
+          "totalOutputs": 1,
+          "outputTypes": [
+            "stream"
+          ],
+          "attachmentCount": 0
+        }
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/online_chat/online_chat.py",
+      "type": "python_ood_code",
+      "sizeBytes": 2443,
+      "sha256": "ffe44fe6fe84e00e70897623b14476d2d76059e8aa15223d5445f82e7347d0ba",
+      "decision": "include",
+      "reason": "Companion Python source file for OOD problem.",
+      "destination": "src/content/ood/online_chat/code/online_chat.py",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 104
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/parking_lot/__init__.py",
+      "type": "python_package_init",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decision": "exclude",
+      "reason": "Empty 0-byte Python package marker file with no code or comments.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {
+        "lineCount": 0
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/parking_lot/parking_lot.ipynb",
+      "type": "jupyter_notebook",
+      "sizeBytes": 5913,
+      "sha256": "f8a38f493fa001b2d36d212f6e6913e6c9fff401d75a8e44549604cde4ca8bd9",
+      "decision": "include",
+      "reason": "English OOD Jupyter notebook containing markdown explanations, Python code, and saved cell outputs.",
+      "destination": "src/content/ood/parking_lot/notebook.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "notebook": {
+          "cellCount": 5,
+          "markdownCells": 4,
+          "codeCells": 1,
+          "codeCellsWithOutputs": 1,
+          "totalOutputs": 1,
+          "outputTypes": [
+            "stream"
+          ],
+          "attachmentCount": 0
+        }
+      }
+    },
+    {
+      "path": "solutions/object_oriented_design/parking_lot/parking_lot.py",
+      "type": "python_ood_code",
+      "sizeBytes": 3070,
+      "sha256": "8b89fad0940b7255bbfb785b4c4859c4e57e3e261c2f6909b38090c072a70700",
+      "decision": "include",
+      "reason": "Companion Python source file for OOD problem.",
+      "destination": "src/content/ood/parking_lot/code/parking_lot.py",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 125
+      }
+    },
+    {
+      "path": "solutions/system_design/mint/README-zh-Hans.md",
+      "type": "markdown_translation",
+      "sizeBytes": 20225,
+      "sha256": "f796f4f092bd1ec0f548350244777748645e3fd1948868683648decffdb3b9fd",
+      "decision": "exclude",
+      "reason": "Non-English translation; scope is English source content only.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/mint/README.md",
+      "type": "markdown_solution",
+      "sizeBytes": 20615,
+      "sha256": "c3a9267dd059f72e13eb0f11c1fdfa53ca6bc95d4ba3d2c72dec34f683b82768",
+      "decision": "include",
+      "reason": "English system design worked solution walkthrough (contains hotlinked imgur URLs to map in M1A).",
+      "destination": "src/content/designs/mint/solution.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 441,
+        "wordCount": 2274,
+        "codeBlockCount": 10,
+        "tableRowCount": 0,
+        "localImageRefCount": 0,
+        "remoteImageRefCount": 2
+      }
+    },
+    {
+      "path": "solutions/system_design/mint/__init__.py",
+      "type": "python_package_init",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decision": "exclude",
+      "reason": "Empty 0-byte Python package marker file with no code or comments.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {
+        "lineCount": 0
+      }
+    },
+    {
+      "path": "solutions/system_design/mint/mint.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 5902,
+      "sha256": "4e472219f638d351089f7a772081b50d820e2fc26e4ffdb42b7c87af31f5b195",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/mint/mint.png",
+      "type": "image_solution",
+      "sizeBytes": 297118,
+      "sha256": "c3a29ae97ecac87c107f1dc37c99c178ba6306df87c8ebd48f9cf48717daf814",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/mint/mint.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1308,
+          "height": 1332
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/mint/mint_basic.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 3551,
+      "sha256": "9aced0b495dea9ce16866999aec6d1155200bdf78629a55ed85d27174374570e",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/mint/mint_basic.png",
+      "type": "image_solution",
+      "sizeBytes": 121534,
+      "sha256": "3803cb41accdc6d8881fc315847dfa9192541552d52d221736960bff7796f160",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/mint/mint_basic.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 978,
+          "height": 912
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/mint/mint_mapreduce.py",
+      "type": "python_solution_code",
+      "sizeBytes": 1475,
+      "sha256": "1e464dfd414e4ce28d2a6a0fb46dff24ed30a95ee456b2d494d0e22368ac2f2f",
+      "decision": "include",
+      "reason": "Companion Python snippet/MapReduce code for system design solution.",
+      "destination": "src/content/designs/mint/code/mint_mapreduce.py",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 57
+      }
+    },
+    {
+      "path": "solutions/system_design/mint/mint_snippets.py",
+      "type": "python_solution_code",
+      "sizeBytes": 1413,
+      "sha256": "3abcf1c557a8bb10b9896d62f2a02679b7ed1da5bee920c2541f244aa4bfd45e",
+      "decision": "include",
+      "reason": "Companion Python snippet/MapReduce code for system design solution.",
+      "destination": "src/content/designs/mint/code/mint_snippets.py",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 50
+      }
+    },
+    {
+      "path": "solutions/system_design/pastebin/README-zh-Hans.md",
+      "type": "markdown_translation",
+      "sizeBytes": 16490,
+      "sha256": "a4ee8b59739415482deeec4404ba31577c0d2d36a5ebb86fc14afa079537b0d0",
+      "decision": "exclude",
+      "reason": "Non-English translation; scope is English source content only.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/pastebin/README.md",
+      "type": "markdown_solution",
+      "sizeBytes": 15782,
+      "sha256": "9e77c7997300cc009fb175c5a178bc4cae771046ac4591be5cc8298fc5c34372",
+      "decision": "include",
+      "reason": "English system design worked solution walkthrough (contains hotlinked imgur URLs to map in M1A).",
+      "destination": "src/content/designs/pastebin/solution.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 332,
+        "wordCount": 1796,
+        "codeBlockCount": 8,
+        "tableRowCount": 0,
+        "localImageRefCount": 0,
+        "remoteImageRefCount": 2
+      }
+    },
+    {
+      "path": "solutions/system_design/pastebin/__init__.py",
+      "type": "python_package_init",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decision": "exclude",
+      "reason": "Empty 0-byte Python package marker file with no code or comments.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {
+        "lineCount": 0
+      }
+    },
+    {
+      "path": "solutions/system_design/pastebin/pastebin.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 4996,
+      "sha256": "1d2110a6f7f933d081fc73f71f4378682303647582a8cdf594360c86053e0a86",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/pastebin/pastebin.png",
+      "type": "image_solution",
+      "sizeBytes": 215794,
+      "sha256": "a8c2e6031b7619bf3c25c06e9d79cbb9a4d9b0380ab44b21b658d4978ccc5561",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/pastebin/pastebin.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 936,
+          "height": 1360
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/pastebin/pastebin.py",
+      "type": "python_solution_code",
+      "sizeBytes": 1055,
+      "sha256": "ba52aea153d2d2ba3ecea520dbeead02139f68c1cd6c33ff45983b0a4b5ff0f8",
+      "decision": "include",
+      "reason": "Companion Python snippet/MapReduce code for system design solution.",
+      "destination": "src/content/designs/pastebin/code/pastebin.py",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 46
+      }
+    },
+    {
+      "path": "solutions/system_design/pastebin/pastebin_basic.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 3163,
+      "sha256": "204eac72b7ff230e1007d57065bdb4c73d34e53fcd945d3f7a05e32e6f06893b",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/pastebin/pastebin_basic.png",
+      "type": "image_solution",
+      "sizeBytes": 84925,
+      "sha256": "54c2e34b0f9e3e0049c68c6ce741c90bd5f3bc014ac4981fe8e2a7f284c90fcd",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/pastebin/pastebin_basic.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 790,
+          "height": 888
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/query_cache/README-zh-Hans.md",
+      "type": "markdown_translation",
+      "sizeBytes": 15060,
+      "sha256": "4a3560b5440319a06c0e9db34c61bb4522518cbf0e57333df10c3afe275743c2",
+      "decision": "exclude",
+      "reason": "Non-English translation; scope is English source content only.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/query_cache/README.md",
+      "type": "markdown_solution",
+      "sizeBytes": 14053,
+      "sha256": "1424db62039cc01361e272270e7f5645b7ed733f219b050797bb042f632bc48f",
+      "decision": "include",
+      "reason": "English system design worked solution walkthrough (contains hotlinked imgur URLs to map in M1A).",
+      "destination": "src/content/designs/query_cache/solution.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 306,
+        "wordCount": 1539,
+        "codeBlockCount": 4,
+        "tableRowCount": 0,
+        "localImageRefCount": 0,
+        "remoteImageRefCount": 2
+      }
+    },
+    {
+      "path": "solutions/system_design/query_cache/__init__.py",
+      "type": "python_package_init",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decision": "exclude",
+      "reason": "Empty 0-byte Python package marker file with no code or comments.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {
+        "lineCount": 0
+      }
+    },
+    {
+      "path": "solutions/system_design/query_cache/query_cache.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 4053,
+      "sha256": "96425b5aa3c4c6fb30789019b93f1d474a244ff278afe4ca66b4287490877bc7",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/query_cache/query_cache.png",
+      "type": "image_solution",
+      "sizeBytes": 111048,
+      "sha256": "f7cb83c6065f1324700a58910b3677a91e0fa0158d846ae26fa98e6c60686b7e",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/query_cache/query_cache.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 542,
+          "height": 1096
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/query_cache/query_cache_basic.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 3055,
+      "sha256": "4ba180c757bb0a79588eb4466b68ac86051914d0ad601fa9f5bed9d9420888dd",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/query_cache/query_cache_basic.png",
+      "type": "image_solution",
+      "sizeBytes": 60915,
+      "sha256": "4089a79a5b2e340f23b26ae517db754e0d35a7b2ae26d909532ffbbe6eee9a1c",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/query_cache/query_cache_basic.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 490,
+          "height": 812
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/query_cache/query_cache_snippets.py",
+      "type": "python_solution_code",
+      "sizeBytes": 2610,
+      "sha256": "3b6248248276e3c1cf63a25c7c88fbdb4484aab904981a9d5d80e931934260e7",
+      "decision": "include",
+      "reason": "Companion Python snippet/MapReduce code for system design solution.",
+      "destination": "src/content/designs/query_cache/code/query_cache_snippets.py",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 90
+      }
+    },
+    {
+      "path": "solutions/system_design/sales_rank/README-zh-Hans.md",
+      "type": "markdown_translation",
+      "sizeBytes": 15832,
+      "sha256": "ffd2611b33fd68eb8b978771b7209caec66c721a7738b20c368ce1e440811779",
+      "decision": "exclude",
+      "reason": "Non-English translation; scope is English source content only.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/sales_rank/README.md",
+      "type": "markdown_solution",
+      "sizeBytes": 14885,
+      "sha256": "cc0ba10c65f81d39c37478a5a1f9c5837cb81861c58122cc54a8a52bbbec1827",
+      "decision": "include",
+      "reason": "English system design worked solution walkthrough (contains hotlinked imgur URLs to map in M1A).",
+      "destination": "src/content/designs/sales_rank/solution.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 338,
+        "wordCount": 1564,
+        "codeBlockCount": 6,
+        "tableRowCount": 0,
+        "localImageRefCount": 0,
+        "remoteImageRefCount": 2
+      }
+    },
+    {
+      "path": "solutions/system_design/sales_rank/__init__.py",
+      "type": "python_package_init",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decision": "exclude",
+      "reason": "Empty 0-byte Python package marker file with no code or comments.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {
+        "lineCount": 0
+      }
+    },
+    {
+      "path": "solutions/system_design/sales_rank/sales_rank.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 4970,
+      "sha256": "7fb81ff17a7b532e1b77009aa48294df62cec21f805f9b68dd96a08d6de4599b",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/sales_rank/sales_rank.png",
+      "type": "image_solution",
+      "sizeBytes": 217898,
+      "sha256": "755924150cfefb02d5e3adfed301b35ccf4e72c7bcc5182c24bcfccebb1b5364",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/sales_rank/sales_rank.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 924,
+          "height": 1376
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/sales_rank/sales_rank_basic.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 3172,
+      "sha256": "ab42aea3c03cae1b43f8376e053bb93123933cf90d70ff15f63973bfceac3dee",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/sales_rank/sales_rank_basic.png",
+      "type": "image_solution",
+      "sizeBytes": 80084,
+      "sha256": "b91c6cbad188086c97bfea18cf7dda9d425b29062580e9bad7f4f65b337995b2",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/sales_rank/sales_rank_basic.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 692,
+          "height": 864
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/sales_rank/sales_rank_mapreduce.py",
+      "type": "python_solution_code",
+      "sizeBytes": 1921,
+      "sha256": "234bf0d80d41e11ae61c1c22ca5d19c40897aeaaac2cf9f6fc8ac29ba27f9c6d",
+      "decision": "include",
+      "reason": "Companion Python snippet/MapReduce code for system design solution.",
+      "destination": "src/content/designs/sales_rank/code/sales_rank_mapreduce.py",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 77
+      }
+    },
+    {
+      "path": "solutions/system_design/scaling_aws/README-zh-Hans.md",
+      "type": "markdown_translation",
+      "sizeBytes": 18248,
+      "sha256": "74c794fc021226a89ad5297a4e10a8297f44d476b2c952d366bc73779777295d",
+      "decision": "exclude",
+      "reason": "Non-English translation; scope is English source content only.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/scaling_aws/README.md",
+      "type": "markdown_solution",
+      "sizeBytes": 19841,
+      "sha256": "be202b534f45b93f7b829e192eeaee8f29e7bc6dc9574bdbd1c12d4dc07ecb4f",
+      "decision": "include",
+      "reason": "English system design worked solution walkthrough (contains hotlinked imgur URLs to map in M1A).",
+      "destination": "src/content/designs/scaling_aws/solution.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 403,
+        "wordCount": 2409,
+        "codeBlockCount": 0,
+        "tableRowCount": 0,
+        "localImageRefCount": 0,
+        "remoteImageRefCount": 6
+      }
+    },
+    {
+      "path": "solutions/system_design/scaling_aws/scaling_aws.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 15601,
+      "sha256": "265a3a83c7b3756568238e0d1f828d2866181eb57c885a4fea8e70038c98947a",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/scaling_aws/scaling_aws.png",
+      "type": "image_solution",
+      "sizeBytes": 286708,
+      "sha256": "1cd4315a016b9055f3cc90606d06b429341590039131af2f97f7a293028cb2dc",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/scaling_aws/scaling_aws.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1092,
+          "height": 1364
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/scaling_aws/scaling_aws_1.png",
+      "type": "image_solution",
+      "sizeBytes": 23604,
+      "sha256": "7c1d33e2b14e62ecd6ff88132b3afbb813faf5e1b1de2084fddbd27dde0f9078",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/scaling_aws/scaling_aws_1.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 494,
+          "height": 354
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/scaling_aws/scaling_aws_2.png",
+      "type": "image_solution",
+      "sizeBytes": 44368,
+      "sha256": "69c96e78a98b07877fbab73125057be1425fcc39a5718e94f33c32b22f358558",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/scaling_aws/scaling_aws_2.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 494,
+          "height": 524
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/scaling_aws/scaling_aws_3.png",
+      "type": "image_solution",
+      "sizeBytes": 119535,
+      "sha256": "7ecdd1d635af95097ea3887838738fd953763ccb6a3b75607eff1bab6a1f53da",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/scaling_aws/scaling_aws_3.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 488,
+          "height": 1098
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/scaling_aws/scaling_aws_4.png",
+      "type": "image_solution",
+      "sizeBytes": 177570,
+      "sha256": "a89efd74b29a02e4fcb6512c7fe16381f01e8eb8b329b551e20a6d4c80081680",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/scaling_aws/scaling_aws_4.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 636,
+          "height": 1322
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/scaling_aws/scaling_aws_5.png",
+      "type": "image_solution",
+      "sizeBytes": 184111,
+      "sha256": "1fd5ac252fc7dedfde0fa59e42240273533e798b3be10e5cf24e29c6059f6dfc",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/scaling_aws/scaling_aws_5.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 680,
+          "height": 1322
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/scaling_aws/scaling_aws_6.png",
+      "type": "image_solution",
+      "sizeBytes": 195648,
+      "sha256": "86efb272eaddee662703e64f90200299f2617dbb8ea356194da88c7924de60be",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/scaling_aws/scaling_aws_6.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1138,
+          "height": 1144
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/scaling_aws/scaling_aws_7.png",
+      "type": "image_solution",
+      "sizeBytes": 323170,
+      "sha256": "3be3b8bb7cb3b8923bb9ee1d4940d4a1d402303e8eb49e21b5471c27459991e9",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/scaling_aws/scaling_aws_7.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1234,
+          "height": 1666
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/social_graph/README-zh-Hans.md",
+      "type": "markdown_translation",
+      "sizeBytes": 14639,
+      "sha256": "95069696ef3d3d1eb4238a852d08f0c2585835bff208093c31ce15588ebd13ca",
+      "decision": "exclude",
+      "reason": "Non-English translation; scope is English source content only.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/social_graph/README.md",
+      "type": "markdown_solution",
+      "sizeBytes": 15894,
+      "sha256": "f07805ca9ffcdd1570e494148330e3e5e2f8d4c66d827b9238257d0d9dcf2fc8",
+      "decision": "include",
+      "reason": "English system design worked solution walkthrough (contains hotlinked imgur URLs to map in M1A).",
+      "destination": "src/content/designs/social_graph/solution.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 349,
+        "wordCount": 1618,
+        "codeBlockCount": 7,
+        "tableRowCount": 0,
+        "localImageRefCount": 0,
+        "remoteImageRefCount": 2
+      }
+    },
+    {
+      "path": "solutions/system_design/social_graph/__init__.py",
+      "type": "python_package_init",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decision": "exclude",
+      "reason": "Empty 0-byte Python package marker file with no code or comments.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {
+        "lineCount": 0
+      }
+    },
+    {
+      "path": "solutions/system_design/social_graph/social_graph.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 4209,
+      "sha256": "b241785545c80d36c9d5c0d8c9001aa20cb767de5fca71e317616f93e0f8f6d6",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/social_graph/social_graph.png",
+      "type": "image_solution",
+      "sizeBytes": 130867,
+      "sha256": "2bc6394eb53e699ba632e673bb0f02068294f4503043cb337b6a186e41822713",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/social_graph/social_graph.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 774,
+          "height": 1042
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/social_graph/social_graph_basic.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 2958,
+      "sha256": "3d63f00f410980ab7a5c561539c862f9d2ea98c3cacefb82306c9b13e38a0d98",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/social_graph/social_graph_basic.png",
+      "type": "image_solution",
+      "sizeBytes": 60670,
+      "sha256": "1fe26a9a8da74e685824663982ea72de4b68cad6b7b901b8e066b80c411fdd64",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/social_graph/social_graph_basic.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 734,
+          "height": 594
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/social_graph/social_graph_snippets.py",
+      "type": "python_solution_code",
+      "sizeBytes": 1750,
+      "sha256": "684f188c0aad748e273f8ab371c9fbe95d51409207ffa0aacc2078730846028a",
+      "decision": "include",
+      "reason": "Companion Python snippet/MapReduce code for system design solution.",
+      "destination": "src/content/designs/social_graph/code/social_graph_snippets.py",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 72
+      }
+    },
+    {
+      "path": "solutions/system_design/template/template.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 4922,
+      "sha256": "eb50c630b6824fbb7208c6e5e75074a235c5db70d108cfa0b8b58b2d258f2e37",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/twitter/README-zh-Hans.md",
+      "type": "markdown_translation",
+      "sizeBytes": 17135,
+      "sha256": "2a493571b8e45c4d016738feb7440d9e57187fdeaaf86cf6d59b8c0aa225e440",
+      "decision": "exclude",
+      "reason": "Non-English translation; scope is English source content only.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/twitter/README.md",
+      "type": "markdown_solution",
+      "sizeBytes": 16643,
+      "sha256": "ee03a433502b3501811fc49c23d5efc49ad3fbad8adc546e2cef575b337404e1",
+      "decision": "include",
+      "reason": "English system design worked solution walkthrough (contains hotlinked imgur URLs to map in M1A).",
+      "destination": "src/content/designs/twitter/solution.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 333,
+        "wordCount": 2015,
+        "codeBlockCount": 6,
+        "tableRowCount": 2,
+        "localImageRefCount": 0,
+        "remoteImageRefCount": 2
+      }
+    },
+    {
+      "path": "solutions/system_design/twitter/twitter.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 6340,
+      "sha256": "e7d1a18554889b3de7b26d0f0b71bf8ba01e23d630070bffc981fefa8dc9db1e",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/twitter/twitter.png",
+      "type": "image_solution",
+      "sizeBytes": 342625,
+      "sha256": "a317233a9ee9ae250261452635fec6e65307acfbf62fe33524f20e5b78808106",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/twitter/twitter.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1348,
+          "height": 1390
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/twitter/twitter_basic.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 4119,
+      "sha256": "cd3d4d9b37a3013dc1b542e4190c56c43eb289385a11855a96105dd30c79cebb",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/twitter/twitter_basic.png",
+      "type": "image_solution",
+      "sizeBytes": 189613,
+      "sha256": "de52699f64f998ea8dab312485d1ff2ac179d7b0bb7396e48734fc57ec9ffb48",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/twitter/twitter_basic.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1222,
+          "height": 1032
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/web_crawler/README-zh-Hans.md",
+      "type": "markdown_translation",
+      "sizeBytes": 18077,
+      "sha256": "87cb0a425ef0b94a3fa165fc9dcbfe8694cc93a0103d137e826ce36c92ff6326",
+      "decision": "exclude",
+      "reason": "Non-English translation; scope is English source content only.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/web_crawler/README.md",
+      "type": "markdown_solution",
+      "sizeBytes": 17048,
+      "sha256": "cdbc3c01be7027cac705ce6da3a232757de399d8d5126cfc7be457670480f96e",
+      "decision": "include",
+      "reason": "English system design worked solution walkthrough (contains hotlinked imgur URLs to map in M1A).",
+      "destination": "src/content/designs/web_crawler/solution.json",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 353,
+        "wordCount": 1888,
+        "codeBlockCount": 6,
+        "tableRowCount": 0,
+        "localImageRefCount": 0,
+        "remoteImageRefCount": 2
+      }
+    },
+    {
+      "path": "solutions/system_design/web_crawler/__init__.py",
+      "type": "python_package_init",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decision": "exclude",
+      "reason": "Empty 0-byte Python package marker file with no code or comments.",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {
+        "lineCount": 0
+      }
+    },
+    {
+      "path": "solutions/system_design/web_crawler/web_crawler.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 5149,
+      "sha256": "20b25ae834309f2c1c9eb7da28ba7b1337d09bbcab4b7c7d2ee6b70071683866",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/web_crawler/web_crawler.png",
+      "type": "image_solution",
+      "sizeBytes": 198607,
+      "sha256": "8f582ab014e7db4b9cdd67dfc6fe0a5fe7da8318bf332de85e4b6c15cada3f0e",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/web_crawler/web_crawler.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1078,
+          "height": 1304
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/web_crawler/web_crawler_basic.graffle",
+      "type": "omnigraffle_source",
+      "sizeBytes": 3830,
+      "sha256": "a97e5c6b91ed4a92b8ff40c50f520cd3d1c3b3202fad1fad42263f3f3e92264e",
+      "decision": "exclude",
+      "reason": "Gzipped proprietary OmniGraffle diagram source; rendered PNG exports are included instead (template.graffle is a blank diagram template).",
+      "destination": null,
+      "conversionStatus": "excluded",
+      "details": {}
+    },
+    {
+      "path": "solutions/system_design/web_crawler/web_crawler_basic.png",
+      "type": "image_solution",
+      "sizeBytes": 110131,
+      "sha256": "b03f590cddb5ff10f76da4ee3436554041926ebcdeb52d869bf1ce3357cfec71",
+      "decision": "include",
+      "reason": "Local diagram asset for system design solution; candidate match for hotlinked imgur URLs (verify visually in M1A).",
+      "destination": "public/source-images/solutions/web_crawler/web_crawler_basic.png",
+      "conversionStatus": "verified_local_match",
+      "details": {
+        "image": {
+          "format": "PNG",
+          "width": 1014,
+          "height": 912
+        }
+      }
+    },
+    {
+      "path": "solutions/system_design/web_crawler/web_crawler_mapreduce.py",
+      "type": "python_solution_code",
+      "sizeBytes": 494,
+      "sha256": "fb4d90b683035a4b1e615e2afe330ae6a831217a72d9269c317a9d5074bcf7c7",
+      "decision": "include",
+      "reason": "Companion Python snippet/MapReduce code for system design solution.",
+      "destination": "src/content/designs/web_crawler/code/web_crawler_mapreduce.py",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 25
+      }
+    },
+    {
+      "path": "solutions/system_design/web_crawler/web_crawler_snippets.py",
+      "type": "python_solution_code",
+      "sizeBytes": 2202,
+      "sha256": "85b9abee38037517c6b52541225d15306a0653d3b774459cdc922f4e243f21d8",
+      "decision": "include",
+      "reason": "Companion Python snippet/MapReduce code for system design solution.",
+      "destination": "src/content/designs/web_crawler/code/web_crawler_snippets.py",
+      "conversionStatus": "extracted",
+      "details": {
+        "lineCount": 73
+      }
+    }
+  ]
+}

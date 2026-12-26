@@ -1,0 +1,916 @@
+[
+  {
+    "filename": "0vBc0hN.png",
+    "decodedUrl": "http://i.imgur.com/0vBc0hN.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/56b870f4d199335ccdbc98b989ef6511ed14f0e2/687474703a2f2f692e696d6775722e636f6d2f3076426330684e2e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/0vBc0hN.png",
+    "publicUrl": "/source-images/images/0vBc0hN.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/0vBc0hN.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Write-through"
+      }
+    ]
+  },
+  {
+    "filename": "4edXG0T.png",
+    "decodedUrl": "http://i.imgur.com/4edXG0T.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/4aee2d26ebedc20e7fa07a2c30780e332fa29f2c/687474703a2f2f692e696d6775722e636f6d2f346564584730542e706e67",
+      "http://i.imgur.com/4edXG0T.png"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/4edXG0T.png",
+    "publicUrl": "/source-images/images/4edXG0T.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/4edXG0T.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design Pastebin.com (or Bit.ly)"
+      },
+      {
+        "sourceFile": "solutions/system_design/pastebin/README.md",
+        "context": "Line 238"
+      }
+    ]
+  },
+  {
+    "filename": "4j99mhe.png",
+    "decodedUrl": "http://i.imgur.com/4j99mhe.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/b6439861687b9a0fc62d0149a364082643ebaf86/687474703a2f2f692e696d6775722e636f6d2f346a39396d68652e706e67",
+      "http://i.imgur.com/4j99mhe.png"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/4j99mhe.png",
+    "publicUrl": "/source-images/images/4j99mhe.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/4j99mhe.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design a key-value cache to save the results of the most recent web server queries"
+      },
+      {
+        "sourceFile": "solutions/system_design/query_cache/README.md",
+        "context": "Line 215"
+      }
+    ]
+  },
+  {
+    "filename": "54GYsSx.png",
+    "decodedUrl": "http://i.imgur.com/54GYsSx.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/c01ec137453216bbc188e3a8f16da39ec9131234/687474703a2f2f692e696d6775722e636f6d2f353447597353782e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/54GYsSx.png",
+    "publicUrl": "/source-images/images/54GYsSx.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/54GYsSx.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Asynchronism"
+      }
+    ]
+  },
+  {
+    "filename": "5KeocQs.jpg",
+    "decodedUrl": "http://i.imgur.com/5KeocQs.jpg",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/1d761d5688d28ce1fb12a0f1c8191bca96eece4c/687474703a2f2f692e696d6775722e636f6d2f354b656f6351732e6a7067"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/5KeocQs.jpg",
+    "publicUrl": "/source-images/images/5KeocQs.jpg",
+    "method": "exact_filename",
+    "note": "Matched local file images/5KeocQs.jpg by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Communication"
+      }
+    ]
+  },
+  {
+    "filename": "C9ioGtn.png",
+    "decodedUrl": "http://i.imgur.com/C9ioGtn.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/6a097809b9690236258747d969b1d3e0d93bb8ca/687474703a2f2f692e696d6775722e636f6d2f4339696f47746e2e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/C9ioGtn.png",
+    "publicUrl": "/source-images/images/C9ioGtn.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/C9ioGtn.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Availability patterns"
+      }
+    ]
+  },
+  {
+    "filename": "IOyLj4i.jpg",
+    "decodedUrl": "http://i.imgur.com/IOyLj4i.jpg",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/fae27d1291ed38dd120595d692eacd2505cd3a9c/687474703a2f2f692e696d6775722e636f6d2f494f794c6a34692e6a7067"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/IOyLj4i.jpg",
+    "publicUrl": "/source-images/images/IOyLj4i.jpg",
+    "method": "exact_filename",
+    "note": "Matched local file images/IOyLj4i.jpg by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Domain name system"
+      }
+    ]
+  },
+  {
+    "filename": "JdAsdvG.jpg",
+    "decodedUrl": "http://i.imgur.com/JdAsdvG.jpg",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/821620cf6aa83566f4def561e754e5991480ca8d/687474703a2f2f692e696d6775722e636f6d2f4a6441736476472e6a7067"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/JdAsdvG.jpg",
+    "publicUrl": "/source-images/images/JdAsdvG.jpg",
+    "method": "exact_filename",
+    "note": "Matched local file images/JdAsdvG.jpg by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Transmission control protocol (TCP)"
+      }
+    ]
+  },
+  {
+    "filename": "MzExP06.png",
+    "decodedUrl": "http://i.imgur.com/MzExP06.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/a56f5600f7ae29dc0c2e436b8e4e4b55c44d6894/687474703a2f2f692e696d6775722e636f6d2f4d7a45785030362e706e67",
+      "http://i.imgur.com/MzExP06.png"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/MzExP06.png",
+    "publicUrl": "/source-images/images/MzExP06.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/MzExP06.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design Amazon's sales rank by category feature"
+      },
+      {
+        "sourceFile": "solutions/system_design/sales_rank/README.md",
+        "context": "Line 242"
+      }
+    ]
+  },
+  {
+    "filename": "ONjORqk.png",
+    "decodedUrl": "http://i.imgur.com/ONjORqk.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/7f5934e49a678b67f65e5ed53134bc258b007ebb/687474703a2f2f692e696d6775722e636f6d2f4f4e6a4f52716b2e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/ONjORqk.png",
+    "publicUrl": "/source-images/images/ONjORqk.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/ONjORqk.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Cache-aside"
+      }
+    ]
+  },
+  {
+    "filename": "Q6z24La.png",
+    "decodedUrl": "http://i.imgur.com/Q6z24La.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/7acedde6aa7853baf2eb4a53f88e2595ebe43756/687474703a2f2f692e696d6775722e636f6d2f51367a32344c612e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/Q6z24La.png",
+    "publicUrl": "/source-images/images/Q6z24La.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/Q6z24La.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Cache"
+      }
+    ]
+  },
+  {
+    "filename": "U3qV33e.png",
+    "decodedUrl": "http://i.imgur.com/U3qV33e.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/6eb6570a8b6b4e1d52e3d7cc07e7959ea5dac75f/687474703a2f2f692e696d6775722e636f6d2f553371563333652e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/U3qV33e.png",
+    "publicUrl": "/source-images/images/U3qV33e.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/U3qV33e.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Federation"
+      }
+    ]
+  },
+  {
+    "filename": "V5q57vU.png",
+    "decodedUrl": "http://i.imgur.com/V5q57vU.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/12fea5f9324f74189a9cd983b02239c68615b67e/687474703a2f2f692e696d6775722e636f6d2f563571353776552e706e67",
+      "http://i.imgur.com/V5q57vU.png"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/V5q57vU.png",
+    "publicUrl": "/source-images/images/V5q57vU.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/V5q57vU.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design Mint.com"
+      },
+      {
+        "sourceFile": "solutions/system_design/mint/README.md",
+        "context": "Line 330"
+      }
+    ]
+  },
+  {
+    "filename": "Xkm5CXz.png",
+    "decodedUrl": "http://i.imgur.com/Xkm5CXz.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/15a7553727e6da98d0de5e9ca3792f6d2b5e92d4/687474703a2f2f692e696d6775722e636f6d2f586b6d3543587a2e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/Xkm5CXz.png",
+    "publicUrl": "/source-images/images/Xkm5CXz.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/Xkm5CXz.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Database"
+      }
+    ]
+  },
+  {
+    "filename": "bWxPtQA.png",
+    "decodedUrl": "http://i.imgur.com/bWxPtQA.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/ba21a95852d1cf7bb64c8c4622a79d1d5a20d344/687474703a2f2f692e696d6775722e636f6d2f625778507451412e706e67",
+      "http://i.imgur.com/bWxPtQA.png"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/bWxPtQA.png",
+    "publicUrl": "/source-images/images/bWxPtQA.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/bWxPtQA.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design a web crawler"
+      },
+      {
+        "sourceFile": "solutions/system_design/web_crawler/README.md",
+        "context": "Line 259"
+      }
+    ]
+  },
+  {
+    "filename": "bgLMI2u.png",
+    "decodedUrl": "http://i.imgur.com/bgLMI2u.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/13719354da7dcd34cd79ff5f8b6306a67bc18261/687474703a2f2f692e696d6775722e636f6d2f62674c4d4932752e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/bgLMI2u.png",
+    "publicUrl": "/source-images/images/bgLMI2u.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/bgLMI2u.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Availability vs consistency"
+      }
+    ]
+  },
+  {
+    "filename": "cdCv5g7.png",
+    "decodedUrl": "http://i.imgur.com/cdCv5g7.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/16d78e51c2e2949e23122f4c26afe5886f82a96f/687474703a2f2f692e696d6775722e636f6d2f636443763567372e706e67",
+      "http://i.imgur.com/cdCv5g7.png"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/cdCv5g7.png",
+    "publicUrl": "/source-images/images/cdCv5g7.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/cdCv5g7.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design the data structures for a social network"
+      },
+      {
+        "sourceFile": "solutions/system_design/social_graph/README.md",
+        "context": "Line 253"
+      }
+    ]
+  },
+  {
+    "filename": "fNcl65g.png",
+    "decodedUrl": "http://i.imgur.com/fNcl65g.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/bf6508b65e98a7210d9861515833afa0d9434436/687474703a2f2f692e696d6775722e636f6d2f664e636c3635672e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/fNcl65g.png",
+    "publicUrl": "/source-images/images/fNcl65g.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/fNcl65g.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Graph database"
+      }
+    ]
+  },
+  {
+    "filename": "h81n9iK.png",
+    "decodedUrl": "http://i.imgur.com/h81n9iK.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/21caea3d7f67f451630012f657ae59a56709365c/687474703a2f2f692e696d6775722e636f6d2f6838316e39694b2e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/h81n9iK.png",
+    "publicUrl": "/source-images/images/h81n9iK.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/h81n9iK.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Load balancer"
+      }
+    ]
+  },
+  {
+    "filename": "h9TAuGI.jpg",
+    "decodedUrl": "http://i.imgur.com/h9TAuGI.jpg",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/853a8603651149c686bf3c504769fc594ff08849/687474703a2f2f692e696d6775722e636f6d2f683954417547492e6a7067"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/h9TAuGI.jpg",
+    "publicUrl": "/source-images/images/h9TAuGI.jpg",
+    "method": "exact_filename",
+    "note": "Matched local file images/h9TAuGI.jpg by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Content delivery network"
+      }
+    ]
+  },
+  {
+    "filename": "iF4Mkb5.png",
+    "decodedUrl": "http://i.imgur.com/iF4Mkb5.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/1a3d7771c0b0a7816d0533fffeb6eeeb442d9945/687474703a2f2f692e696d6775722e636f6d2f6946344d6b62352e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/iF4Mkb5.png",
+    "publicUrl": "/source-images/images/iF4Mkb5.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/iF4Mkb5.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Remote procedure call (RPC)"
+      }
+    ]
+  },
+  {
+    "filename": "jj3A5N8.png",
+    "decodedUrl": "http://i.imgur.com/jj3A5N8.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/e45e39c36eebcc4c66e1aecd4e4145112d8e88e3/687474703a2f2f692e696d6775722e636f6d2f6a6a3341354e382e706e67",
+      "http://i.imgur.com/jj3A5N8.png"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/jj3A5N8.png",
+    "publicUrl": "/source-images/images/jj3A5N8.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/jj3A5N8.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design a system that scales to millions of users on AWS"
+      },
+      {
+        "sourceFile": "solutions/system_design/scaling_aws/README.md",
+        "context": "Line 300"
+      }
+    ]
+  },
+  {
+    "filename": "jrUBAF7.png",
+    "decodedUrl": "http://i.imgur.com/jrUBAF7.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/14f76dab28dfbfa12ea6b02c6bd0ec726fc17306/687474703a2f2f692e696d6775722e636f6d2f6a7255424146372e706e67",
+      "http://i.imgur.com/jrUBAF7.png"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/jrUBAF7.png",
+    "publicUrl": "/source-images/images/jrUBAF7.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/jrUBAF7.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design the Twitter timeline and search"
+      },
+      {
+        "sourceFile": "solutions/system_design/twitter/README.md",
+        "context": "Line 226"
+      }
+    ]
+  },
+  {
+    "filename": "krAHLGg.png",
+    "decodedUrl": "http://i.imgur.com/krAHLGg.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/5862604b102ee97d85f86f89edda44bde85a5b7f/687474703a2f2f692e696d6775722e636f6d2f6b7241484c47672e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/krAHLGg.png",
+    "publicUrl": "/source-images/images/krAHLGg.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/krAHLGg.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Availability patterns"
+      }
+    ]
+  },
+  {
+    "filename": "kxtjqgE.png",
+    "decodedUrl": "http://i.imgur.com/kxtjqgE.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/49dcb54307763b4f56d61a4a1369826e2e7d52e4/687474703a2f2f692e696d6775722e636f6d2f6b78746a7167452e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/kxtjqgE.png",
+    "publicUrl": "/source-images/images/kxtjqgE.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/kxtjqgE.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Refresh-ahead"
+      }
+    ]
+  },
+  {
+    "filename": "n16iOGk.png",
+    "decodedUrl": "http://i.imgur.com/n16iOGk.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/823668b07b4bff50574e934273c9244e4e5017d6/687474703a2f2f692e696d6775722e636f6d2f6e3136694f476b2e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/n16iOGk.png",
+    "publicUrl": "/source-images/images/n16iOGk.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/n16iOGk.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Wide column store"
+      }
+    ]
+  },
+  {
+    "filename": "rgSrvjG.png",
+    "decodedUrl": "http://i.imgur.com/rgSrvjG.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/8aa9f1a2f050c1422898bb5e82f1f01773334e22/687474703a2f2f692e696d6775722e636f6d2f72675372766a472e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/rgSrvjG.png",
+    "publicUrl": "/source-images/images/rgSrvjG.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/rgSrvjG.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Write-behind (write-back)"
+      }
+    ]
+  },
+  {
+    "filename": "wU8x5Id.png",
+    "decodedUrl": "http://i.imgur.com/wU8x5Id.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/1df78be67b749171569a0e11a51aa76b3b678d4f/687474703a2f2f692e696d6775722e636f6d2f775538783549642e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/wU8x5Id.png",
+    "publicUrl": "/source-images/images/wU8x5Id.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/wU8x5Id.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Sharding"
+      }
+    ]
+  },
+  {
+    "filename": "wXGqG5f.png",
+    "decodedUrl": "http://i.imgur.com/wXGqG5f.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/a6e2e844765c9d5382d9c9b64ef7693977981646/687474703a2f2f692e696d6775722e636f6d2f775847714735662e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/wXGqG5f.png",
+    "publicUrl": "/source-images/images/wXGqG5f.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/wXGqG5f.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: SQL or NoSQL"
+      }
+    ]
+  },
+  {
+    "filename": "yB5SYwm.png",
+    "decodedUrl": "http://i.imgur.com/yB5SYwm.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/feeb549c5b6e94f65c613635f7166dc26e0c7de7/687474703a2f2f692e696d6775722e636f6d2f7942355359776d2e706e67"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/yB5SYwm.png",
+    "publicUrl": "/source-images/images/yB5SYwm.png",
+    "method": "exact_filename",
+    "note": "Matched local file images/yB5SYwm.png by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Application layer"
+      }
+    ]
+  },
+  {
+    "filename": "yzDrJtA.jpg",
+    "decodedUrl": "http://i.imgur.com/yzDrJtA.jpg",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/47eb14c0a2dff2166f8781a6ce8c7f33d4c33da8/687474703a2f2f692e696d6775722e636f6d2f797a44724a74412e6a7067"
+    ],
+    "status": "exact_name_match",
+    "localSourcePath": "images/yzDrJtA.jpg",
+    "publicUrl": "/source-images/images/yzDrJtA.jpg",
+    "method": "exact_filename",
+    "note": "Matched local file images/yzDrJtA.jpg by exact imgur ID filename.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: User datagram protocol (UDP)"
+      }
+    ]
+  },
+  {
+    "filename": "k0t1e.png",
+    "decodedUrl": "http://i.imgur.com/k0t1e.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/77f72259e1eb58596b564d1ad823af1853bc60a3/687474703a2f2f692e696d6775722e636f6d2f6b307431652e706e67"
+    ],
+    "status": "missing_locally",
+    "localSourcePath": null,
+    "publicUrl": null,
+    "method": "absent_from_source",
+    "note": "Latency numbers visualized diagram from README.md (line 1639, camo URL) and System Design.apkg. Not present anywhere in source/. Kept as explicit missing-asset notice.",
+    "references": [
+      {
+        "sourceFile": "README.md",
+        "context": "Line 1639"
+      },
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Latency numbers every programmer should know"
+      }
+    ]
+  },
+  {
+    "filename": "p7xHS4Z.png",
+    "decodedUrl": "http://i.imgur.com/p7xHS4Z.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/a66e9f885b04db69638825c6a98f42e5570a83f3/687474703a2f2f692e696d6775722e636f6d2f7037784853345a2e706e67"
+    ],
+    "status": "missing_locally",
+    "localSourcePath": null,
+    "publicUrl": null,
+    "method": "absent_from_source",
+    "note": "Reverse proxy diagram referenced only in System Design.apkg. Not present in source/. Note: README.md uses local images/n41Azff.png for the Reverse proxy topic.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design.apkg",
+        "context": "Anki card: Reverse proxy (web server)"
+      }
+    ]
+  },
+  {
+    "filename": "3X8nmdL.png",
+    "decodedUrl": "http://i.imgur.com/3X8nmdL.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/2b12de3a8a5c67a6bccadee0061bdb3d2c02c9d0/687474703a2f2f692e696d6775722e636f6d2f3358386e6d644c2e706e67",
+      "http://i.imgur.com/3X8nmdL.png"
+    ],
+    "status": "verified_local_match",
+    "localSourcePath": "solutions/system_design/scaling_aws/scaling_aws_5.png",
+    "publicUrl": "/source-images/solutions/system_design/scaling_aws/scaling_aws_5.png",
+    "method": "visual_verification",
+    "note": "Scaling AWS Users++++: adds dashed Autoscale groups around Web Server, Write API, Read API.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design a system that scales to millions of users on AWS"
+      },
+      {
+        "sourceFile": "solutions/system_design/scaling_aws/README.md",
+        "context": "Line 261"
+      }
+    ]
+  },
+  {
+    "filename": "48tEA2j.png",
+    "decodedUrl": "http://i.imgur.com/48tEA2j.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/f7f74718418c9b3d552d1f061cce920d2f50e81c/687474703a2f2f692e696d6775722e636f6d2f3438744541326a2e706e67",
+      "http://i.imgur.com/48tEA2j.png"
+    ],
+    "status": "verified_local_match",
+    "localSourcePath": "solutions/system_design/twitter/twitter_basic.png",
+    "publicUrl": "/source-images/solutions/system_design/twitter/twitter_basic.png",
+    "method": "visual_verification",
+    "note": "Twitter Step 2 basic design: Client -> Web Server -> Read/Write/Search API, single MySQL & Object Store (no LB/CDN).",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design the Twitter timeline and search"
+      },
+      {
+        "sourceFile": "solutions/system_design/twitter/README.md",
+        "context": "Line 96"
+      }
+    ]
+  },
+  {
+    "filename": "B8LDKD7.png",
+    "decodedUrl": "http://i.imgur.com/B8LDKD7.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/19e81d65d7ced13c58952f72fe1002e0f8c5798c/687474703a2f2f692e696d6775722e636f6d2f42384c444b44372e706e67",
+      "http://i.imgur.com/B8LDKD7.png"
+    ],
+    "status": "verified_local_match",
+    "localSourcePath": "solutions/system_design/scaling_aws/scaling_aws_1.png",
+    "publicUrl": "/source-images/solutions/system_design/scaling_aws/scaling_aws_1.png",
+    "method": "visual_verification",
+    "note": "Scaling AWS Step 2: Client -> DNS and single Web Server box.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design a system that scales to millions of users on AWS"
+      },
+      {
+        "sourceFile": "solutions/system_design/scaling_aws/README.md",
+        "context": "Line 67"
+      }
+    ]
+  },
+  {
+    "filename": "BKsBnmG.png",
+    "decodedUrl": "http://i.imgur.com/BKsBnmG.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/2e0371e591b8311e36f5f5fa6ae18711f252b1f8/687474703a2f2f692e696d6775722e636f6d2f424b73426e6d472e706e67",
+      "http://i.imgur.com/BKsBnmG.png"
+    ],
+    "status": "verified_local_match",
+    "localSourcePath": "solutions/system_design/pastebin/pastebin_basic.png",
+    "publicUrl": "/source-images/solutions/system_design/pastebin/pastebin_basic.png",
+    "method": "visual_verification",
+    "note": "Pastebin Step 2 basic design: Client -> Web Server -> Write/Read API + Analytics -> SQL/Object Store (no LB/CDN/Cache).",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design Pastebin.com (or Bit.ly)"
+      },
+      {
+        "sourceFile": "solutions/system_design/pastebin/README.md",
+        "context": "Line 82"
+      }
+    ]
+  },
+  {
+    "filename": "E8klrBh.png",
+    "decodedUrl": "http://i.imgur.com/E8klrBh.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/a1129136225c67ce2a92f4b15a7a27653b6257b1/687474703a2f2f692e696d6775722e636f6d2f45386b6c7242682e706e67",
+      "http://i.imgur.com/E8klrBh.png"
+    ],
+    "status": "verified_local_match",
+    "localSourcePath": "solutions/system_design/mint/mint_basic.png",
+    "publicUrl": "/source-images/solutions/system_design/mint/mint_basic.png",
+    "method": "visual_verification",
+    "note": "Mint Step 2 basic design: Client -> Web Server -> Accounts API -> Queue -> Transaction Extraction -> SQL/Object Store (no LB/CDN/Cache).",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design Mint.com"
+      },
+      {
+        "sourceFile": "solutions/system_design/mint/README.md",
+        "context": "Line 83"
+      }
+    ]
+  },
+  {
+    "filename": "KqZ3dSx.png",
+    "decodedUrl": "http://i.imgur.com/KqZ3dSx.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/57223dafbceaf008d0fcec518ff40932f504b985/687474703a2f2f692e696d6775722e636f6d2f4b715a336453782e706e67",
+      "http://i.imgur.com/KqZ3dSx.png"
+    ],
+    "status": "verified_local_match",
+    "localSourcePath": "solutions/system_design/query_cache/query_cache_basic.png",
+    "publicUrl": "/source-images/solutions/system_design/query_cache/query_cache_basic.png",
+    "method": "visual_verification",
+    "note": "Query Cache Step 2 basic design: Client -> Web Server -> Query API -> Reverse Index / Document Service / Memory Cache (single instances).",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design a key-value cache to save the results of the most recent web server queries"
+      },
+      {
+        "sourceFile": "solutions/system_design/query_cache/README.md",
+        "context": "Line 61"
+      }
+    ]
+  },
+  {
+    "filename": "OZCxJr0.png",
+    "decodedUrl": "http://i.imgur.com/OZCxJr0.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/45ccce17b66f6089bc014a2c9ed538753df69ed9/687474703a2f2f692e696d6775722e636f6d2f4f5a43784a72302e706e67",
+      "http://i.imgur.com/OZCxJr0.png"
+    ],
+    "status": "verified_local_match",
+    "localSourcePath": "solutions/system_design/scaling_aws/scaling_aws_4.png",
+    "publicUrl": "/source-images/solutions/system_design/scaling_aws/scaling_aws_4.png",
+    "method": "visual_verification",
+    "note": "Scaling AWS Users+++: adds Memory Cache and SQL Read Replicas.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design a system that scales to millions of users on AWS"
+      },
+      {
+        "sourceFile": "solutions/system_design/scaling_aws/README.md",
+        "context": "Line 223"
+      }
+    ]
+  },
+  {
+    "filename": "raoFTXM.png",
+    "decodedUrl": "http://i.imgur.com/raoFTXM.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/0a8044552aafe305f21804e136aa3d69e08e958a/687474703a2f2f692e696d6775722e636f6d2f72616f4654584d2e706e67",
+      "http://i.imgur.com/raoFTXM.png"
+    ],
+    "status": "verified_local_match",
+    "localSourcePath": "solutions/system_design/scaling_aws/scaling_aws_3.png",
+    "publicUrl": "/source-images/solutions/system_design/scaling_aws/scaling_aws_3.png",
+    "method": "visual_verification",
+    "note": "Scaling AWS Users++: adds CDN, Load Balancer, Write/Read APIs, SQL Master-Slave.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design a system that scales to millions of users on AWS"
+      },
+      {
+        "sourceFile": "solutions/system_design/scaling_aws/README.md",
+        "context": "Line 194"
+      }
+    ]
+  },
+  {
+    "filename": "rrfjMXB.png",
+    "decodedUrl": "http://i.imgur.com/rrfjMXB.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/91df3093298a51bf3b70a2e24622f37d5ee19d0f/687474703a2f2f692e696d6775722e636f6d2f7272666a4d58422e706e67",
+      "http://i.imgur.com/rrfjMXB.png"
+    ],
+    "status": "verified_local_match",
+    "localSourcePath": "solutions/system_design/scaling_aws/scaling_aws_2.png",
+    "publicUrl": "/source-images/solutions/system_design/scaling_aws/scaling_aws_2.png",
+    "method": "visual_verification",
+    "note": "Scaling AWS Users+: separates SQL and Object Store from Web Server.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design a system that scales to millions of users on AWS"
+      },
+      {
+        "sourceFile": "solutions/system_design/scaling_aws/README.md",
+        "context": "Line 142"
+      }
+    ]
+  },
+  {
+    "filename": "vwMa1Qu.png",
+    "decodedUrl": "http://i.imgur.com/vwMa1Qu.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/4dde26cbd75416ff93313d00ac6d7c1e4200064a/687474703a2f2f692e696d6775722e636f6d2f76774d613151752e706e67",
+      "http://i.imgur.com/vwMa1Qu.png"
+    ],
+    "status": "verified_local_match",
+    "localSourcePath": "solutions/system_design/sales_rank/sales_rank_basic.png",
+    "publicUrl": "/source-images/solutions/system_design/sales_rank/sales_rank_basic.png",
+    "method": "visual_verification",
+    "note": "Sales Rank Step 2 basic design: Client -> Web Server -> Sales/Read API + Sales Rank Service -> SQL/Object Store (single instances).",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design Amazon's sales rank by category feature"
+      },
+      {
+        "sourceFile": "solutions/system_design/sales_rank/README.md",
+        "context": "Line 73"
+      }
+    ]
+  },
+  {
+    "filename": "wxXyq2J.png",
+    "decodedUrl": "http://i.imgur.com/wxXyq2J.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/75bd95a4871663004787cfb1737704918886121b/687474703a2f2f692e696d6775722e636f6d2f7778587971324a2e706e67",
+      "http://i.imgur.com/wxXyq2J.png"
+    ],
+    "status": "verified_local_match",
+    "localSourcePath": "solutions/system_design/social_graph/social_graph_basic.png",
+    "publicUrl": "/source-images/solutions/system_design/social_graph/social_graph_basic.png",
+    "method": "visual_verification",
+    "note": "Social Graph Step 2 basic design: Client -> Web Server -> Search API -> User Graph Service -> Lookup/Person Server.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design the data structures for a social network"
+      },
+      {
+        "sourceFile": "solutions/system_design/social_graph/README.md",
+        "context": "Line 53"
+      }
+    ]
+  },
+  {
+    "filename": "xjdAAUv.png",
+    "decodedUrl": "http://i.imgur.com/xjdAAUv.png",
+    "originalUrls": [
+      "https://camo.githubusercontent.com/379e7661ccfd4303985ca8b90f1ce7e9e664d3ab/687474703a2f2f692e696d6775722e636f6d2f786a64414155762e706e67",
+      "http://i.imgur.com/xjdAAUv.png"
+    ],
+    "status": "verified_local_match",
+    "localSourcePath": "solutions/system_design/web_crawler/web_crawler_basic.png",
+    "publicUrl": "/source-images/solutions/system_design/web_crawler/web_crawler_basic.png",
+    "method": "visual_verification",
+    "note": "Web Crawler Step 2 basic design: single-instance Query API, Reverse Index/Document Service, Queues, Crawler Service, NoSQL.",
+    "references": [
+      {
+        "sourceFile": "resources/flash_cards/System Design Exercises.apkg",
+        "context": "Anki card: Design a web crawler"
+      },
+      {
+        "sourceFile": "solutions/system_design/web_crawler/README.md",
+        "context": "Line 72"
+      }
+    ]
+  }
+]
