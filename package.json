@@ -9,6 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "preview:ipad": "vite preview --host 0.0.0.0 --port 4173 --strictPort",
+    "ios:sync": "npm run build && npx cap sync ios",
+    "ios:open": "npx cap open ios",
     "typecheck": "tsc --noEmit",
     "audit": "python3 scripts/audit_source.py",
     "extract": "python3 scripts/extract_content.py",
@@ -17,6 +19,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
     "@xyflow/react": "^13.1.0",
     "dompurify": "^3.5.2",
     "react": "^19.0.0",
@@ -27,6 +31,7 @@
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
     "@types/dompurify": "^3.0.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

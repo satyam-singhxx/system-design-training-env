@@ -28,7 +28,23 @@ npm run build
 npm run preview
 ```
 
-## Run on iPad with Apple Pencil
+## Native iPadOS App (Offline via Xcode + Capacitor)
+
+A native iPadOS Xcode project lives in `ios/App/App.xcodeproj` (built with Capacitor Swift Package Manager). All content, images, simulator engine, and Apple Pencil sketch pad bundle directly inside the app — no Mac server or internet needed after installing.
+
+```bash
+# Build web bundle and sync into the native iOS project
+npm run ios:sync
+
+# Open in Xcode
+npm run ios:open
+```
+
+1. Plug your iPad into your Mac with USB-C (and enable **Settings → Privacy & Security → Developer Mode** on the iPad if prompted).
+2. In Xcode, select the **App** target → **Signing & Capabilities** → choose your **Team** (a free Apple ID works for personal device installs).
+3. Select your iPad from the device dropdown and click **Run (▶)**.
+
+## Run on iPad via Safari (Optional, Wi-Fi)
 
 ```bash
 # Expose dev server on your local Wi-Fi network
