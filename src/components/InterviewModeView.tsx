@@ -8,6 +8,7 @@ import {
   type InterviewScenario,
 } from '../lib/interviewScenarios';
 import type { SavedInterviewAttempt } from '../lib/interviewStore';
+import { loadInterviewsDraft, saveInterviewsDraft } from '../lib/viewDrafts';
 
 interface InterviewModeViewProps {
   attempts: SavedInterviewAttempt[];
@@ -27,8 +28,14 @@ export function InterviewModeView({
   onSaveAttempt,
   onOpenWeakTopics,
 }: InterviewModeViewProps) {
-  const [levelFilter, setLevelFilter] = useState<'all' | InterviewLevel>('all');
-  const [selectedId, setSelectedId] = useState<string>(INTERVIEW_SCENARIOS[0]!.id);
+  const initialDraft = useMemo(() => loadInterviewsDraft(), []);
+  const initialLevel = initialDraft?.levelFilter ?? 'all';
+  const initialSelectedId =
+    initialDraft && INTERVIEW_SCENARIOS.some((s) => s.id === initialDraft.selectedId)
+      ? initialDraft.selectedId
+      : INTERVIEW_SCENARIOS[0]!.id;
+  const [levelFilter, setLevelFilter] = useState<'all' | InterviewLevel>(initialLevel);
+  const [selectedId, setSelectedId] = useState<string>(initialSelectedId);
 
   const visibleScenarios = useMemo(
     () =>
@@ -46,37 +53,77 @@ export function InterviewModeView({
     [selectedId, visibleScenarios]
   );
 
-  const [stepIdx, setStepIdx] = useState(0); // 0..steps.length (steps.length = rubric summary)
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [choices, setChoices] = useState<Record<string, string>>({});
-  const [components, setComponents] = useState<string[]>(scenario.defaultComponents);
-  const [customDiagram, setCustomDiagram] = useState('');
-  const [rubricChecks, setRubricChecks] = useState<boolean[]>(
-    () => scenario.rubric.map(() => false)
+  const initialEntry = initialDraft?.byScenario[scenario.id];
+  const [stepIdx, setStepIdx] = useState(() =>
+    initialEntry ? Math.min(initialEntry.stepIdx, scenario.steps.length) : 0
+  ); // 0..steps.length (steps.length = rubric summary)
+  const [answers, setAnswers] = useState<Record<string, string>>(
+    () => initialEntry?.answers ?? {}
+  );
+  const [choices, setChoices] = useState<Record<string, string>>(
+    () => initialEntry?.choices ?? {}
+  );
+  const [components, setComponents] = useState<string[]>(
+    () => initialEntry?.components ?? scenario.defaultComponents
+  );
+  const [customDiagram, setCustomDiagram] = useState(() => initialEntry?.customDiagram ?? '');
+  const [rubricChecks, setRubricChecks] = useState<boolean[]>(() =>
+    initialEntry && initialEntry.rubricChecks.length === scenario.rubric.length
+      ? initialEntry.rubricChecks
+      : scenario.rubric.map(() => false)
   );
   const [showGuidance, setShowGuidance] = useState(false);
   const [copiedMsg, setCopiedMsg] = useState<string | null>(null);
   const [showPromptPreview, setShowPromptPreview] = useState(false);
 
   // Timer (counts down when timed, counts up when untimed)
-  const [elapsedSec, setElapsedSec] = useState(0);
+  const [elapsedSec, setElapsedSec] = useState(() => initialEntry?.elapsedSec ?? 0);
   const [running, setRunning] = useState(false);
   const lastTickRef = useRef<number | null>(null);
 
+  const loadedScenarioIdRef = useRef<string>(scenario.id);
   useEffect(() => {
-    setStepIdx(0);
-    setAnswers({});
-    setChoices({});
-    setComponents(scenario.defaultComponents);
-    setCustomDiagram('');
-    setRubricChecks(scenario.rubric.map(() => false));
+    if (loadedScenarioIdRef.current === scenario.id) return;
+    loadedScenarioIdRef.current = scenario.id;
+    const saved = loadInterviewsDraft()?.byScenario[scenario.id];
+    setStepIdx(saved ? Math.min(saved.stepIdx, scenario.steps.length) : 0);
+    setAnswers(saved?.answers ?? {});
+    setChoices(saved?.choices ?? {});
+    setComponents(saved?.components ?? scenario.defaultComponents);
+    setCustomDiagram(saved?.customDiagram ?? '');
+    setRubricChecks(
+      saved && saved.rubricChecks.length === scenario.rubric.length
+        ? saved.rubricChecks
+        : scenario.rubric.map(() => false)
+    );
     setShowGuidance(false);
     setCopiedMsg(null);
     setShowPromptPreview(false);
-    setElapsedSec(0);
+    setElapsedSec(saved?.elapsedSec ?? 0);
     setRunning(false);
     lastTickRef.current = null;
   }, [scenario]);
+
+  const elapsedWholeSec = Math.floor(elapsedSec);
+  useEffect(() => {
+    const existing = loadInterviewsDraft()?.byScenario ?? {};
+    saveInterviewsDraft({
+      levelFilter,
+      selectedId: scenario.id,
+      byScenario: {
+        ...existing,
+        [scenario.id]: {
+          stepIdx,
+          answers,
+          choices,
+          components,
+          customDiagram,
+          rubricChecks,
+          elapsedSec: elapsedWholeSec,
+        },
+      },
+    });
+  }, [levelFilter, scenario.id, stepIdx, answers, choices, components, customDiagram, rubricChecks, elapsedWholeSec]);
 
   useEffect(() => {
     if (!running) {

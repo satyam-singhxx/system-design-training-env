@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ankiDecks,
   buildSearchIndex,
@@ -14,15 +14,19 @@ import {
 } from './lib/courseData';
 import {
   createEmptyProgress,
-  loadProgressFromStorage,
+  loadProgressWithWarning,
+  PROGRESS_STORAGE_KEY,
   saveProgressToStorage,
   THEME_STORAGE_KEY,
   toggleCompletion,
+  validateProgressImport,
+  type PrimerTab,
   type ProgressStateV3,
   type QuizTopicResult,
   type SavedDesignPractice,
   type ThemeMode,
 } from './lib/progress';
+import { clearAllDrafts } from './lib/viewDrafts';
 import { LEARNING_GUIDE_BY_TOPIC, LEARNING_GUIDES } from './lib/learning';
 import { isCardDue, reviewSm2Card, type Sm2Quality } from './lib/sm2';
 import type { SearchDocument } from './lib/search';
@@ -85,14 +89,76 @@ function formatStatusLabel(status: string): string {
   }
 }
 
+function resolveRestoredLocation(lastVisited: ProgressStateV3['lastVisited']): {
+  view: CourseView;
+  id: string;
+  deckSlug: string;
+  tab: PrimerTab;
+} {
+  const defaultId = primerSections[0]?.id ?? '';
+  const defaultDeckSlug = ankiDecks[0]?.slug ?? '';
+  if (!lastVisited) {
+    return { view: 'overview', id: defaultId, deckSlug: defaultDeckSlug, tab: 'source' };
+  }
+  const view = lastVisited.view;
+  if (view === 'primer') {
+    const valid = primerSections.some((s) => s.id === lastVisited.id);
+    const tab: PrimerTab =
+      lastVisited.tab === 'explain' || lastVisited.tab === 'quiz' ? lastVisited.tab : 'source';
+    return {
+      view,
+      id: valid && lastVisited.id ? lastVisited.id : defaultId,
+      deckSlug: defaultDeckSlug,
+      tab,
+    };
+  }
+  if (view === 'design') {
+    const valid = designs.some((d) => d.slug === lastVisited.id);
+    return {
+      view,
+      id: valid && lastVisited.id ? lastVisited.id : (designs[0]?.slug ?? defaultId),
+      deckSlug: defaultDeckSlug,
+      tab: 'source',
+    };
+  }
+  if (view === 'ood') {
+    const valid = oodNotebooks.some((n) => n.slug === lastVisited.id);
+    return {
+      view,
+      id: valid && lastVisited.id ? lastVisited.id : (oodNotebooks[0]?.slug ?? defaultId),
+      deckSlug: defaultDeckSlug,
+      tab: 'source',
+    };
+  }
+  if (view === 'cards') {
+    const deck = ankiDecks.find((d) => d.slug === lastVisited.deckSlug) ?? ankiDecks[0];
+    const cardValid = deck?.cards.some((c) => c.noteId === lastVisited.id);
+    return {
+      view,
+      id: cardValid && lastVisited.id ? lastVisited.id : (deck?.cards[0]?.noteId ?? defaultId),
+      deckSlug: deck?.slug ?? defaultDeckSlug,
+      tab: 'source',
+    };
+  }
+  return { view, id: defaultId, deckSlug: defaultDeckSlug, tab: 'source' };
+}
+
 export default function App() {
-  const [progress, setProgress] = useState<ProgressStateV3>(() =>
-    loadProgressFromStorage(validCourseIds, detectFallbackTheme())
+  const initialLoad = useMemo(
+    () => loadProgressWithWarning(validCourseIds, detectFallbackTheme()),
+    []
   );
-  const [activeView, setActiveView] = useState<CourseView>('overview');
-  const [activeId, setActiveId] = useState<string>(primerSections[0]?.id ?? '');
-  const [activeDeckSlug, setActiveDeckSlug] = useState<string>(ankiDecks[0]?.slug ?? '');
-  const [primerTab, setPrimerTab] = useState<'source' | 'explain' | 'quiz'>('source');
+  const initialLocation = useMemo(
+    () => resolveRestoredLocation(initialLoad.state.lastVisited),
+    [initialLoad.state.lastVisited]
+  );
+  const [progress, setProgress] = useState<ProgressStateV3>(initialLoad.state);
+  const [storageWarning, setStorageWarning] = useState<string | null>(initialLoad.warning);
+  const skipNextSaveRef = useRef<boolean>(initialLoad.skipInitialSave);
+  const [activeView, setActiveView] = useState<CourseView>(initialLocation.view);
+  const [activeId, setActiveId] = useState<string>(initialLocation.id);
+  const [activeDeckSlug, setActiveDeckSlug] = useState<string>(initialLocation.deckSlug);
+  const [primerTab, setPrimerTab] = useState<PrimerTab>(initialLocation.tab);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [showLicense, setShowLicense] = useState(false);
@@ -105,10 +171,44 @@ export default function App() {
 
   const searchDocs = useMemo(() => buildSearchIndex(), []);
 
+  const latestProgressRef = useRef<ProgressStateV3>(progress);
+  latestProgressRef.current = progress;
+
   useEffect(() => {
     document.documentElement.dataset['theme'] = progress.theme;
+    if (skipNextSaveRef.current) {
+      skipNextSaveRef.current = false;
+      return;
+    }
     saveProgressToStorage(progress);
   }, [progress]);
+
+  useEffect(() => {
+    const flush = () => {
+      if (!skipNextSaveRef.current) {
+        saveProgressToStorage(latestProgressRef.current);
+      }
+    };
+    window.addEventListener('beforeunload', flush);
+    window.addEventListener('pagehide', flush);
+    return () => {
+      window.removeEventListener('beforeunload', flush);
+      window.removeEventListener('pagehide', flush);
+    };
+  }, []);
+
+  // Keep multiple open tabs on the same origin in sync instead of letting a stale tab overwrite progress.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== PROGRESS_STORAGE_KEY || !e.newValue) return;
+      const check = validateProgressImport(e.newValue, validCourseIds);
+      if (check.ok && check.data) {
+        setProgress(check.data);
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -125,24 +225,47 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [showLicense, mobileMenuOpen, selectedFilePath, searchOpen]);
 
-  const navigate = useCallback((view: CourseView, id?: string, deckSlug?: string) => {
-    setActiveView(view);
-    if (view === 'primer' && id !== undefined) setPrimerTab('source');
-    if (id !== undefined) setActiveId(id);
-    if (deckSlug !== undefined) setActiveDeckSlug(deckSlug);
+  const navigate = useCallback(
+    (view: CourseView, id?: string, deckSlug?: string, tab?: PrimerTab) => {
+      setActiveView(view);
+      const nextTab: PrimerTab = tab ?? 'source';
+      if (view === 'primer') setPrimerTab(nextTab);
+      if (id !== undefined) setActiveId(id);
+      if (deckSlug !== undefined) setActiveDeckSlug(deckSlug);
 
-    if (view !== 'overview') {
       const lv: NonNullable<ProgressStateV3['lastVisited']> = { view };
       if (id !== undefined) lv.id = id;
       if (deckSlug !== undefined) lv.deckSlug = deckSlug;
+      if (view === 'primer') lv.tab = nextTab;
       setProgress((prev) => ({
         ...prev,
         updatedAt: new Date().toISOString(),
         lastVisited: lv,
       }));
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    []
+  );
+
+  const handleSelectPrimerTab = useCallback(
+    (tab: PrimerTab) => {
+      setPrimerTab(tab);
+      const next: ProgressStateV3 = {
+        ...latestProgressRef.current,
+        updatedAt: new Date().toISOString(),
+        lastVisited: {
+          view: 'primer',
+          id: activeId,
+          tab,
+        },
+      };
+      latestProgressRef.current = next;
+      skipNextSaveRef.current = false;
+      saveProgressToStorage(next);
+      setProgress(next);
+    },
+    [activeId]
+  );
 
   const handleSearchSelect = useCallback(
     (doc: SearchDocument) => {
@@ -480,6 +603,14 @@ export default function App() {
         />
 
         <main className="course-main">
+          {storageWarning && (
+            <div className="inline-notice warn" role="alert" style={{ marginBottom: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
+              <span>{storageWarning}</span>
+              <button type="button" className="btn" onClick={() => setStorageWarning(null)}>
+                Dismiss
+              </button>
+            </div>
+          )}
           {activeView === 'overview' && (
             <OverviewView
               totals={{
@@ -501,7 +632,8 @@ export default function App() {
                   navigate(
                     progress.lastVisited.view,
                     progress.lastVisited.id,
-                    progress.lastVisited.deckSlug
+                    progress.lastVisited.deckSlug,
+                    progress.lastVisited.tab
                   );
                 } else if (dest !== 'resume') {
                   navigate(dest);
@@ -538,8 +670,7 @@ export default function App() {
               passedMissionIds={progress.missionsPassed}
               interviewAttempts={progress.interviews}
               onOpenPrimerQuiz={(topicId) => {
-                navigate('primer', topicId);
-                setPrimerTab('quiz');
+                navigate('primer', topicId, undefined, 'quiz');
               }}
               onOpenReview={() => navigate('review')}
               onOpenInterviews={() => navigate('interview')}
@@ -572,8 +703,15 @@ export default function App() {
             <BackupPanel
               state={progress}
               validIds={validCourseIds}
-              onImportApply={(next) => setProgress(next)}
-              onReset={() => setProgress(createEmptyProgress(progress.theme))}
+              onImportApply={(next) => {
+                setProgress(next);
+                setStorageWarning(null);
+              }}
+              onReset={() => {
+                clearAllDrafts();
+                setProgress(createEmptyProgress(progress.theme));
+                setStorageWarning(null);
+              }}
             />
           )}
 
@@ -615,7 +753,7 @@ export default function App() {
                       role="tab"
                       aria-selected={primerTab === 'source'}
                       className={`layer-tab${primerTab === 'source' ? ' active' : ''}`}
-                      onClick={() => setPrimerTab('source')}
+                      onClick={() => handleSelectPrimerTab('source')}
                     >
                       <span className="layer-chip source">Original Repo Text</span>
                     </button>
@@ -624,7 +762,7 @@ export default function App() {
                       role="tab"
                       aria-selected={primerTab === 'explain'}
                       className={`layer-tab${primerTab === 'explain' ? ' active' : ''}`}
-                      onClick={() => setPrimerTab('explain')}
+                      onClick={() => handleSelectPrimerTab('explain')}
                     >
                       <span className="layer-chip explain">My Explanations</span>
                       <span className="muted-inline">Guide &amp; Phrasing</span>
@@ -634,7 +772,7 @@ export default function App() {
                       role="tab"
                       aria-selected={primerTab === 'quiz'}
                       className={`layer-tab${primerTab === 'quiz' ? ' active' : ''}`}
-                      onClick={() => setPrimerTab('quiz')}
+                      onClick={() => handleSelectPrimerTab('quiz')}
                     >
                       <span className="layer-chip exercise">Exercises</span>
                       <span className="muted-inline">

@@ -9,9 +9,13 @@ import {
 } from '../courseData';
 import {
   buildExportJson,
+  CORRUPT_BACKUP_KEY,
   createEmptyProgress,
+  loadProgressWithWarning,
   MAX_IMPORT_BYTES,
   migrateLegacyLocalStorageData,
+  PROGRESS_STORAGE_KEY,
+  saveProgressToStorage,
   toggleCompletion,
   validateProgressImport,
 } from '../progress';
@@ -265,6 +269,85 @@ describe('versioned progress export/import validation', () => {
     expect(check.warnings).toHaveLength(2);
     expect(check.data?.completed.primer).toEqual(['database']);
     expect(check.data?.missionsPassed).toEqual([1]);
+  });
+
+  it('round-trips lastVisited including primer tab and rejects invalid tab values', () => {
+    const state = createEmptyProgress('light');
+    state.lastVisited = { view: 'primer', id: 'cache', tab: 'explain' };
+    const check = validateProgressImport(buildExportJson(state), validCourseIds);
+    expect(check.ok).toBe(true);
+    expect(check.data?.lastVisited).toEqual({ view: 'primer', id: 'cache', tab: 'explain' });
+
+    const bad = validateProgressImport(
+      JSON.stringify({
+        schemaVersion: 3,
+        updatedAt: '2026-01-01T00:00:00.000Z',
+        theme: 'light',
+        completed: { primer: [], designs: [], ood: [], cards: [] },
+        lastVisited: { view: 'primer', id: 'cache', tab: 'bogus' },
+      }),
+      validCourseIds
+    );
+    expect(bad.ok).toBe(false);
+    expect(bad.errors.some((e) => e.includes('lastVisited.tab'))).toBe(true);
+  });
+
+  it('salvages valid fields and backs up raw data instead of wiping localStorage on partial corruption', () => {
+    const map = new Map<string, string>();
+    const prevWindow = (globalThis as { window?: unknown }).window;
+    (globalThis as { window?: unknown }).window = {
+      localStorage: {
+        getItem: (k: string) => map.get(k) ?? null,
+        setItem: (k: string, v: string) => {
+          map.set(k, v);
+        },
+        removeItem: (k: string) => {
+          map.delete(k);
+        },
+      },
+    };
+    try {
+      const corruptRaw = JSON.stringify({
+        schemaVersion: 3,
+        updatedAt: '2026-01-02T00:00:00.000Z',
+        theme: 'dark',
+        completed: { primer: ['cache', 42], designs: ['pastebin'], ood: [], cards: [] },
+        missionsPassed: [1, 3],
+        interviews: [{ bad: true }],
+        lastVisited: { view: 'primer', id: 'cache', tab: 'quiz' },
+      });
+      map.set(PROGRESS_STORAGE_KEY, corruptRaw);
+
+      const loaded = loadProgressWithWarning(validCourseIds, 'light');
+      expect(loaded.warning).toBeTruthy();
+      expect(loaded.skipInitialSave).toBe(false);
+      expect(map.get(CORRUPT_BACKUP_KEY)).toBe(corruptRaw);
+      expect(loaded.state.theme).toBe('dark');
+      expect(loaded.state.completed.primer).toEqual(['cache']);
+      expect(loaded.state.completed.designs).toEqual(['pastebin']);
+      expect(loaded.state.missionsPassed).toEqual([1, 3]);
+      expect(loaded.state.lastVisited).toEqual({ view: 'primer', id: 'cache', tab: 'quiz' });
+
+      // Completely unparseable JSON must not overwrite sdt-progress-v1 on mount
+      map.set(PROGRESS_STORAGE_KEY, '{corrupt-json');
+      const unparseable = loadProgressWithWarning(validCourseIds, 'light');
+      expect(unparseable.skipInitialSave).toBe(true);
+      expect(unparseable.warning).toBeTruthy();
+      expect(map.get(CORRUPT_BACKUP_KEY)).toBe('{corrupt-json');
+
+      // Full round-trip save + load preserves everything
+      saveProgressToStorage(loaded.state);
+      const reloaded = loadProgressWithWarning(validCourseIds, 'light');
+      expect(reloaded.warning).toBeNull();
+      expect(reloaded.state.lastVisited).toEqual({ view: 'primer', id: 'cache', tab: 'quiz' });
+      expect(reloaded.state.completed.designs).toEqual(['pastebin']);
+    } finally {
+      if (prevWindow === undefined) {
+        delete (globalThis as { window?: unknown }).window;
+      } else {
+        (globalThis as { window?: unknown }).window = prevWindow;
+      }
+    }
   });
 });
 

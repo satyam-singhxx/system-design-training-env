@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   evaluateMission,
   MISSIONS,
@@ -8,6 +8,7 @@ import {
   type MissionTopology,
 } from '../simulation/missions';
 import { COMPONENT_SPECS } from '../simulation/types';
+import { loadMissionsDraft, saveMissionsDraft } from '../lib/viewDrafts';
 
 const MISSION_SHORT_TITLES: Record<MissionId, string> = {
   1: 'Read Scale',
@@ -39,27 +40,54 @@ export function MissionsView({
   onPassMission,
   onOpenPlayground,
 }: MissionsViewProps) {
-  const [selectedId, setSelectedId] = useState<MissionId>(1);
+  const initialDraft = useMemo(() => loadMissionsDraft(), []);
+  const initialSelectedId: MissionId =
+    initialDraft && MISSIONS.some((m) => m.id === initialDraft.selectedId)
+      ? initialDraft.selectedId
+      : 1;
+  const [selectedId, setSelectedId] = useState<MissionId>(initialSelectedId);
   const mission = useMemo(
     () => MISSIONS.find((m) => m.id === selectedId) ?? MISSIONS[0]!,
     [selectedId]
   );
 
-  const [topology, setTopology] = useState<MissionTopology>(mission.starterTopology);
-  const [prediction, setPrediction] = useState<string>('');
-  const [predictionNote, setPredictionNote] = useState('');
+  const initialMissionDraft = initialDraft?.byMission[initialSelectedId];
+  const [topology, setTopology] = useState<MissionTopology>(
+    () => initialMissionDraft?.topology ?? mission.starterTopology
+  );
+  const [prediction, setPrediction] = useState<string>(
+    () => initialMissionDraft?.prediction ?? ''
+  );
+  const [predictionNote, setPredictionNote] = useState<string>(
+    () => initialMissionDraft?.predictionNote ?? ''
+  );
   const [hintsShown, setHintsShown] = useState(0);
   const [result, setResult] = useState<MissionResult | null>(null);
   const [showSolutionPrompt, setShowSolutionPrompt] = useState(false);
 
+  const loadedIdRef = useRef<MissionId>(initialSelectedId);
   useEffect(() => {
-    setTopology(mission.starterTopology);
-    setPrediction('');
-    setPredictionNote('');
+    if (loadedIdRef.current === mission.id) return;
+    loadedIdRef.current = mission.id;
+    const saved = loadMissionsDraft()?.byMission[mission.id];
+    setTopology(saved?.topology ?? mission.starterTopology);
+    setPrediction(saved?.prediction ?? '');
+    setPredictionNote(saved?.predictionNote ?? '');
     setHintsShown(0);
     setResult(null);
     setShowSolutionPrompt(false);
   }, [mission]);
+
+  useEffect(() => {
+    const existing = loadMissionsDraft()?.byMission ?? {};
+    saveMissionsDraft({
+      selectedId: mission.id,
+      byMission: {
+        ...existing,
+        [mission.id]: { topology, prediction, predictionNote },
+      },
+    });
+  }, [mission.id, topology, prediction, predictionNote]);
 
   const monthlyCost = topologyMonthlyCost(topology);
 

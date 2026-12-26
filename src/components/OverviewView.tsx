@@ -156,7 +156,7 @@ export function OverviewView({
           </button>
           <button type="button" className="tool-card" onClick={() => onNavigate('backup')}>
             <strong>Export / Import Backup</strong>
-            <span>Versioned JSON (schema v2, migrates v1) validated strictly on import.</span>
+            <span>Versioned JSON (schema v3, migrates v1 &amp; v2) validated strictly on import.</span>
           </button>
           <button type="button" className="tool-card" onClick={() => onNavigate('images')}>
             <strong>Image Verification Audit</strong>

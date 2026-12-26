@@ -4,10 +4,16 @@ import remarkGfm from 'remark-gfm';
 import { parseDesignSolution } from '../lib/designParser';
 import { DESIGN_PRACTICE_META } from '../lib/designPracticeMeta';
 import type { SavedDesignPractice } from '../lib/progress';
+import {
+  clearDesignDraft,
+  loadDesignDraft,
+  saveDesignDraft,
+  type DesignPracticeStep,
+} from '../lib/viewDrafts';
 import type { DesignSolutionContent } from '../types/content';
 import { MarkdownView, type InternalLinkTarget } from './MarkdownView';
 
-type PracticeStep = 'requirements' | 'estimates' | 'architecture' | 'deepDives' | 'failures' | 'rubric';
+type PracticeStep = DesignPracticeStep;
 
 const STEPS: Array<{ id: PracticeStep; label: string; short: string }> = [
   { id: 'requirements', label: '1. Requirements', short: 'Reqs' },
@@ -71,12 +77,17 @@ export function DesignPracticeView({
     [design.markdown, design.title]
   );
 
-  // Practice mode keeps solution hidden by default!
-  const [mode, setMode] = useState<'practice' | 'full'>('practice');
-  const [fullConfirmed, setFullConfirmed] = useState(false);
-  const [step, setStep] = useState<PracticeStep>('requirements');
-  const [revealedSteps, setRevealedSteps] = useState<Record<string, boolean>>({});
-  const [hintsShown, setHintsShown] = useState<Record<string, number>>({});
+  // Practice mode keeps solution hidden by default, restoring any saved draft for this problem
+  const initialDraft = useMemo(() => loadDesignDraft(design.slug), [design.slug]);
+  const [mode, setMode] = useState<'practice' | 'full'>(() => initialDraft?.mode ?? 'practice');
+  const [fullConfirmed, setFullConfirmed] = useState<boolean>(() => initialDraft?.fullConfirmed ?? false);
+  const [step, setStep] = useState<PracticeStep>(() => initialDraft?.step ?? 'requirements');
+  const [revealedSteps, setRevealedSteps] = useState<Record<string, boolean>>(
+    () => initialDraft?.revealedSteps ?? {}
+  );
+  const [hintsShown, setHintsShown] = useState<Record<string, number>>(
+    () => initialDraft?.hintsShown ?? {}
+  );
   const [confirmResetPractice, setConfirmResetPractice] = useState(false);
 
   const rubricLen = meta?.rubric.length ?? 0;
@@ -94,18 +105,32 @@ export function DesignPracticeView({
   const [running, setRunning] = useState(false);
   const endTimeRef = useRef<number | null>(null);
 
-  // Reset ephemeral reveal/timer state when switching problems
+  // Restore per-problem draft state and reset timer when switching problems
+  const loadedSlugRef = useRef(design.slug);
   useEffect(() => {
-    setMode('practice');
-    setFullConfirmed(false);
-    setStep('requirements');
-    setRevealedSteps({});
-    setHintsShown({});
+    if (loadedSlugRef.current === design.slug) return;
+    loadedSlugRef.current = design.slug;
+    const d = loadDesignDraft(design.slug);
+    setMode(d?.mode ?? 'practice');
+    setFullConfirmed(d?.fullConfirmed ?? false);
+    setStep(d?.step ?? 'requirements');
+    setRevealedSteps(d?.revealedSteps ?? {});
+    setHintsShown(d?.hintsShown ?? {});
     setConfirmResetPractice(false);
     setRunning(false);
     endTimeRef.current = null;
     setRemainingSec(FORTY_MIN_SECONDS);
   }, [design.slug]);
+
+  useEffect(() => {
+    saveDesignDraft(design.slug, {
+      mode,
+      fullConfirmed,
+      step,
+      revealedSteps,
+      hintsShown,
+    });
+  }, [design.slug, mode, fullConfirmed, step, revealedSteps, hintsShown]);
 
   useEffect(() => {
     if (!running) {
@@ -159,8 +184,11 @@ export function DesignPracticeView({
 
   const handleResetPractice = () => {
     onPracticeChange(design.slug, makeEmptyPractice(rubricLen));
+    clearDesignDraft(design.slug);
     setRevealedSteps({});
     setHintsShown({});
+    setFullConfirmed(false);
+    setStep('requirements');
     setRunning(false);
     setRemainingSec(FORTY_MIN_SECONDS);
     setConfirmResetPractice(false);

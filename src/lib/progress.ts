@@ -43,10 +43,13 @@ export type AppView =
   | 'manifest'
   | 'backup';
 
+export type PrimerTab = 'source' | 'explain' | 'quiz';
+
 export interface LastVisited {
   view: AppView;
   id?: string;
   deckSlug?: string;
+  tab?: PrimerTab;
 }
 
 export interface ProgressStateV3 {
@@ -83,10 +86,13 @@ export interface ImportValidationResult {
 
 export const PROGRESS_STORAGE_KEY = 'sdt-progress-v1';
 export const THEME_STORAGE_KEY = 'sdt-theme';
+export const CORRUPT_BACKUP_KEY = 'sdt-progress-corrupt-backup';
 export const LEGACY_PRACTICE_KEY = 'sdt-practice-v1';
 export const LEGACY_MISSIONS_KEY = 'sdt-missions-v1';
 export const LEGACY_INTERVIEWS_KEY = 'sdt-interviews-v1';
 export const MAX_IMPORT_BYTES = 2 * 1024 * 1024; // 2 MB
+
+const VALID_PRIMER_TABS = new Set<string>(['source', 'explain', 'quiz']);
 
 const VALID_VIEWS = new Set<string>([
   'overview',
@@ -498,6 +504,13 @@ export function validateProgressImport(
             nextLv.deckSlug = lv['deckSlug'];
           }
         }
+        if (lv['tab'] !== undefined) {
+          if (typeof lv['tab'] !== 'string' || !VALID_PRIMER_TABS.has(lv['tab'])) {
+            errors.push(`Field "lastVisited.tab" is invalid: ${JSON.stringify(lv['tab'])}.`);
+          } else {
+            nextLv.tab = lv['tab'] as PrimerTab;
+          }
+        }
         sanitizedLastVisited = nextLv;
       }
     }
@@ -623,40 +636,231 @@ export function migrateLegacyLocalStorageData(
   };
 }
 
-export function loadProgressFromStorage(
+function safeGetItem(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeSetItem(key: string, value: string): boolean {
+  try {
+    window.localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function safeRemoveItem(key: string): void {
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // Ignore storage removal errors
+  }
+}
+
+function salvageCompleted(
+  raw: unknown,
+  validIds: ValidCourseIds
+): CompletedSets {
+  const out: CompletedSets = { primer: [], designs: [], ood: [], cards: [] };
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return out;
+  const obj = raw as Record<string, unknown>;
+  for (const bucket of ['primer', 'designs', 'ood', 'cards'] as const) {
+    const arr = obj[bucket];
+    if (!Array.isArray(arr)) continue;
+    out[bucket] = dedupeSorted(
+      arr.filter((x): x is string => typeof x === 'string' && validIds[bucket].has(x))
+    );
+  }
+  return out;
+}
+
+function salvageQuizResults(
+  raw: unknown,
+  validPrimer: Set<string>
+): Record<string, QuizTopicResult> {
+  const out: Record<string, QuizTopicResult> = {};
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return out;
+  for (const [topicId, rawVal] of Object.entries(raw as Record<string, unknown>)) {
+    if (!validPrimer.has(topicId) || typeof rawVal !== 'object' || rawVal === null || Array.isArray(rawVal)) continue;
+    const q = rawVal as Record<string, unknown>;
+    if (
+      Array.isArray(q['answers']) &&
+      q['answers'].every((n) => typeof n === 'number' && Number.isInteger(n)) &&
+      typeof q['score'] === 'number' &&
+      typeof q['total'] === 'number' &&
+      typeof q['completedAt'] === 'string' &&
+      !Number.isNaN(Date.parse(q['completedAt']))
+    ) {
+      out[topicId] = {
+        answers: q['answers'] as number[],
+        score: q['score'],
+        total: q['total'],
+        completedAt: q['completedAt'],
+      };
+    }
+  }
+  return out;
+}
+
+function salvageSm2(
+  raw: unknown,
+  validCards: Set<string>
+): Record<string, Sm2CardState> {
+  const out: Record<string, Sm2CardState> = {};
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return out;
+  for (const [noteId, rawVal] of Object.entries(raw as Record<string, unknown>)) {
+    if (!validCards.has(noteId) || typeof rawVal !== 'object' || rawVal === null || Array.isArray(rawVal)) continue;
+    const s = rawVal as Record<string, unknown>;
+    if (
+      typeof s['repetitions'] === 'number' &&
+      s['repetitions'] >= 0 &&
+      typeof s['intervalDays'] === 'number' &&
+      s['intervalDays'] >= 0 &&
+      typeof s['easeFactor'] === 'number' &&
+      s['easeFactor'] >= 1.3 &&
+      typeof s['dueAt'] === 'string' &&
+      !Number.isNaN(Date.parse(s['dueAt'])) &&
+      typeof s['lastReviewedAt'] === 'string' &&
+      !Number.isNaN(Date.parse(s['lastReviewedAt'])) &&
+      typeof s['lastQuality'] === 'number' &&
+      VALID_QUALITIES.has(s['lastQuality'])
+    ) {
+      out[noteId] = {
+        repetitions: s['repetitions'],
+        intervalDays: s['intervalDays'],
+        easeFactor: s['easeFactor'],
+        dueAt: s['dueAt'],
+        lastReviewedAt: s['lastReviewedAt'],
+        lastQuality: s['lastQuality'] as Sm2Quality,
+      };
+    }
+  }
+  return out;
+}
+
+function salvageLastVisited(raw: unknown): LastVisited | null {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return null;
+  const lv = raw as Record<string, unknown>;
+  if (typeof lv['view'] !== 'string' || !VALID_VIEWS.has(lv['view'])) return null;
+  const out: LastVisited = { view: lv['view'] as AppView };
+  if (typeof lv['id'] === 'string') out.id = lv['id'];
+  if (typeof lv['deckSlug'] === 'string') out.deckSlug = lv['deckSlug'];
+  if (typeof lv['tab'] === 'string' && VALID_PRIMER_TABS.has(lv['tab'])) {
+    out.tab = lv['tab'] as PrimerTab;
+  }
+  return out;
+}
+
+export interface ProgressLoadResult {
+  state: ProgressStateV3;
+  warning: string | null;
+  /** True when localStorage contained unparseable JSON; avoid overwriting on mount. */
+  skipInitialSave: boolean;
+}
+
+/**
+ * Loads progress from localStorage without ever silently wiping saved data.
+ * If validation fails on a damaged field, the raw value is copied to
+ * CORRUPT_BACKUP_KEY and every valid field is salvaged independently.
+ */
+export function loadProgressWithWarning(
   validIds: ValidCourseIds,
   fallbackTheme: ThemeMode
-): ProgressStateV3 {
-  if (typeof window === 'undefined') return createEmptyProgress(fallbackTheme);
-  const raw = window.localStorage.getItem(PROGRESS_STORAGE_KEY);
+): ProgressLoadResult {
+  if (typeof window === 'undefined') {
+    return { state: createEmptyProgress(fallbackTheme), warning: null, skipInitialSave: false };
+  }
+  const raw = safeGetItem(PROGRESS_STORAGE_KEY);
   let base: ProgressStateV3;
+  let warning: string | null = null;
+  let skipInitialSave = false;
+
   if (!raw) {
     base = createEmptyProgress(fallbackTheme);
   } else {
     const check = validateProgressImport(raw, validIds);
-    base = check.ok && check.data ? check.data : createEmptyProgress(fallbackTheme);
+    if (check.ok && check.data) {
+      base = check.data;
+    } else {
+      safeSetItem(CORRUPT_BACKUP_KEY, raw);
+      let parsed: unknown = null;
+      try {
+        parsed = JSON.parse(raw);
+      } catch {
+        parsed = null;
+      }
+      if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
+        const obj = parsed as Record<string, unknown>;
+        const errs: string[] = [];
+        const warns: string[] = [];
+        const theme: ThemeMode =
+          obj['theme'] === 'light' || obj['theme'] === 'dark' ? obj['theme'] : fallbackTheme;
+        const updatedAt =
+          typeof obj['updatedAt'] === 'string' && !Number.isNaN(Date.parse(obj['updatedAt']))
+            ? obj['updatedAt']
+            : new Date().toISOString();
+        const missionsRaw = Array.isArray(obj['missionsPassed'])
+          ? obj['missionsPassed'].filter(
+              (n): n is number => typeof n === 'number' && Number.isInteger(n) && VALID_MISSION_IDS.has(n)
+            )
+          : [];
+        base = {
+          schemaVersion: 3,
+          updatedAt,
+          theme,
+          completed: salvageCompleted(obj['completed'], validIds),
+          quizResults: salvageQuizResults(obj['quizResults'], validIds.primer),
+          sm2: salvageSm2(obj['sm2'], validIds.cards),
+          practice: sanitizePracticeMap(obj['practice'], validIds.designs, errs, warns),
+          missionsPassed: dedupeSortedNumbers(missionsRaw),
+          interviews: sanitizeInterviews(obj['interviews'], errs),
+          lastVisited: salvageLastVisited(obj['lastVisited']),
+        };
+        warning =
+          'Some saved progress fields were damaged and skipped. Valid progress was preserved and the raw copy was backed up to localStorage ("sdt-progress-corrupt-backup").';
+      } else {
+        base = createEmptyProgress(fallbackTheme);
+        skipInitialSave = true;
+        warning =
+          'Saved progress JSON could not be parsed. The original value was preserved in localStorage ("sdt-progress-corrupt-backup").';
+      }
+    }
   }
+
   const { state, migrated } = migrateLegacyLocalStorageData(
     base,
     {
-      practice: window.localStorage.getItem(LEGACY_PRACTICE_KEY),
-      missions: window.localStorage.getItem(LEGACY_MISSIONS_KEY),
-      interviews: window.localStorage.getItem(LEGACY_INTERVIEWS_KEY),
+      practice: safeGetItem(LEGACY_PRACTICE_KEY),
+      missions: safeGetItem(LEGACY_MISSIONS_KEY),
+      interviews: safeGetItem(LEGACY_INTERVIEWS_KEY),
     },
     validIds
   );
-  if (migrated) {
-    saveProgressToStorage(state);
-    // Remove legacy keys only after v3 save succeeded (lossless migration)
-    window.localStorage.removeItem(LEGACY_PRACTICE_KEY);
-    window.localStorage.removeItem(LEGACY_MISSIONS_KEY);
-    window.localStorage.removeItem(LEGACY_INTERVIEWS_KEY);
+  if (migrated && !skipInitialSave) {
+    if (saveProgressToStorage(state)) {
+      // Remove legacy keys only after v3 save succeeded (lossless migration)
+      safeRemoveItem(LEGACY_PRACTICE_KEY);
+      safeRemoveItem(LEGACY_MISSIONS_KEY);
+      safeRemoveItem(LEGACY_INTERVIEWS_KEY);
+    }
   }
-  return state;
+  return { state, warning, skipInitialSave };
 }
 
-export function saveProgressToStorage(state: ProgressStateV3): void {
-  if (typeof window === 'undefined') return;
-  window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(state));
-  window.localStorage.setItem(THEME_STORAGE_KEY, state.theme);
+export function loadProgressFromStorage(
+  validIds: ValidCourseIds,
+  fallbackTheme: ThemeMode
+): ProgressStateV3 {
+  return loadProgressWithWarning(validIds, fallbackTheme).state;
+}
+
+export function saveProgressToStorage(state: ProgressStateV3): boolean {
+  if (typeof window === 'undefined') return false;
+  const ok = safeSetItem(PROGRESS_STORAGE_KEY, JSON.stringify(state));
+  safeSetItem(THEME_STORAGE_KEY, state.theme);
+  return ok;
 }

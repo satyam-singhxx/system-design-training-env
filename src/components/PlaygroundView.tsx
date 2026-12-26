@@ -31,6 +31,11 @@ import {
   type SimState,
 } from '../simulation/types';
 import { SimNodeCard, type SimFlowNode } from './SimNodeCard';
+import {
+  clearPlaygroundDraft,
+  loadPlaygroundDraft,
+  savePlaygroundDraft,
+} from '../lib/viewDrafts';
 
 const NODE_TYPES = { simNode: SimNodeCard };
 
@@ -40,16 +45,43 @@ interface PlaygroundInnerProps {
 
 function PlaygroundInner({ theme }: PlaygroundInnerProps) {
   const { fitView } = useReactFlow();
-  const initial = useMemo(() => createStarterPreset(), []);
-  const [simState, setSimState] = useState<SimState>(initial.state);
-  const [positions, setPositions] = useState<Record<string, LayoutPosition>>(initial.positions);
-  const [config, setConfig] = useState<SimConfig>(DEFAULT_SIM_CONFIG);
-  const [paused, setPaused] = useState(false);
+  const initial = useMemo(() => loadPlaygroundDraft() ?? null, []);
+  const starter = useMemo(() => createStarterPreset(), []);
+  const [simState, setSimState] = useState<SimState>(() => initial?.simState ?? starter.state);
+  const [positions, setPositions] = useState<Record<string, LayoutPosition>>(
+    () => initial?.positions ?? starter.positions
+  );
+  const [config, setConfig] = useState<SimConfig>(() => initial?.config ?? DEFAULT_SIM_CONFIG);
+  const [paused, setPaused] = useState<boolean>(() => initial?.paused ?? false);
   const [connectMode, setConnectMode] = useState(false);
   const [connectSourceId, setConnectSourceId] = useState<string | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
-  const nextCounterRef = useRef(20);
+  const nextCounterRef = useRef(initial?.nextCounter ?? 20);
+
+  // Persist playground layout & simulation state safely across hard refreshes.
+  const latestPlaygroundRef = useRef({ simState, positions, config, paused });
+  latestPlaygroundRef.current = { simState, positions, config, paused };
+  const persistPlaygroundNow = useCallback(() => {
+    savePlaygroundDraft({
+      ...latestPlaygroundRef.current,
+      nextCounter: nextCounterRef.current,
+    });
+  }, []);
+  useEffect(() => {
+    const id = window.setInterval(persistPlaygroundNow, 500);
+    window.addEventListener('beforeunload', persistPlaygroundNow);
+    window.addEventListener('pagehide', persistPlaygroundNow);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener('beforeunload', persistPlaygroundNow);
+      window.removeEventListener('pagehide', persistPlaygroundNow);
+      persistPlaygroundNow();
+    };
+  }, [persistPlaygroundNow]);
+  useEffect(() => {
+    persistPlaygroundNow();
+  }, [config, paused, positions, simState.nodes, simState.edges, persistPlaygroundNow]);
 
   // Run one initial tick synchronously for live metrics on first paint
   const latestTick = useMemo(() => stepSimulation(simState, config), [simState, config]);
@@ -244,6 +276,7 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
   }, [selectedNodeId, selectedEdgeId, deleteNode, deleteEdge]);
 
   const handleReset = useCallback(() => {
+    clearPlaygroundDraft();
     const preset = createStarterPreset();
     setSimState(preset.state);
     setPositions(preset.positions);
@@ -363,7 +396,18 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
               type="button"
               className={`btn${paused ? ' primary' : ''}`}
               aria-pressed={paused}
-              onClick={() => setPaused((p) => !p)}
+              onClick={() => {
+                const nextPaused = !paused;
+                latestPlaygroundRef.current = {
+                  ...latestPlaygroundRef.current,
+                  paused: nextPaused,
+                };
+                savePlaygroundDraft({
+                  ...latestPlaygroundRef.current,
+                  nextCounter: nextCounterRef.current,
+                });
+                setPaused(nextPaused);
+              }}
             >
               {paused ? 'Resume' : 'Pause'}
             </button>
