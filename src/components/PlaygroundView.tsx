@@ -39,6 +39,7 @@ import {
   type SimState,
 } from '../simulation/types';
 import { SimNodeCard, type SimFlowNode } from './SimNodeCard';
+import { PencilSketchCanvas } from './PencilSketchOverlay';
 import {
   clearPlaygroundDraft,
   loadPlaygroundDraft,
@@ -68,6 +69,7 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
   const [clipboardNode, setClipboardNode] = useState<SimNode | null>(null);
   const [pasteNotice, setPasteNotice] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [drawMode, setDrawMode] = useState(false);
   const nextCounterRef = useRef(initial?.nextCounter ?? 20);
 
   // Persist playground layout & simulation state safely across hard refreshes.
@@ -717,6 +719,22 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
             </button>
             <button
               type="button"
+              className={`btn${drawMode ? ' primary' : ''}`}
+              aria-pressed={drawMode}
+              style={{ height: 30, fontSize: 12 }}
+              onClick={() => {
+                setDrawMode((d) => !d);
+                if (!drawMode) {
+                  setConnectMode(false);
+                  setConnectSourceId(null);
+                }
+              }}
+              title="Draw annotations over your diagram with Apple Pencil, finger, or mouse"
+            >
+              {drawMode ? 'Exit Pencil' : 'Pencil Draw'}
+            </button>
+            <button
+              type="button"
               className={`btn${expanded ? ' primary' : ''}`}
               aria-pressed={expanded}
               style={{ height: 30, fontSize: 12 }}
@@ -767,7 +785,7 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
             expanded ? ' expanded' : ''
           }`}
         >
-          <div className="pg-canvas" data-color-mode={theme}>
+          <div className="pg-canvas" data-color-mode={theme} style={{ position: 'relative' }}>
             <ReactFlow
               nodes={flowNodes}
               edges={flowEdges}
@@ -785,6 +803,8 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
               fitView
               fitViewOptions={{ padding: 0.14 }}
               zoomOnPinch
+              panOnDrag={!drawMode}
+              nodesDraggable={!drawMode}
               minZoom={0.2}
               maxZoom={2.2}
             >
@@ -800,6 +820,13 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
               />
               <Controls showInteractive={false} />
             </ReactFlow>
+            <PencilSketchCanvas
+              sketchId="playground"
+              theme={theme}
+              active={drawMode}
+              variant="overlay"
+              onClose={() => setDrawMode(false)}
+            />
           </div>
 
           {(selectedNode || selectedEdge) && (

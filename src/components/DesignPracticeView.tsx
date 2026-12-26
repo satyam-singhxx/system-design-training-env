@@ -12,6 +12,7 @@ import {
 } from '../lib/viewDrafts';
 import type { DesignSolutionContent } from '../types/content';
 import { MarkdownView, type InternalLinkTarget } from './MarkdownView';
+import { PencilSketchCanvas } from './PencilSketchOverlay';
 
 type PracticeStep = DesignPracticeStep;
 
@@ -57,6 +58,7 @@ interface DesignPracticeViewProps {
   isCompleted: boolean;
   onToggleComplete: () => void;
   onInternalLink: (target: InternalLinkTarget) => void;
+  theme?: 'light' | 'dark';
   prevButton: React.ReactNode;
   nextButton: React.ReactNode;
 }
@@ -68,6 +70,7 @@ export function DesignPracticeView({
   isCompleted,
   onToggleComplete,
   onInternalLink,
+  theme = 'light',
   prevButton,
   nextButton,
 }: DesignPracticeViewProps) {
@@ -427,6 +430,20 @@ export function DesignPracticeView({
                       }))
                     }
                   />
+                )}
+
+                {step === 'architecture' && (
+                  <div style={{ marginTop: 12 }}>
+                    <div className="detail-item-label" style={{ marginBottom: 6 }}>
+                      Apple Pencil / Touch Architecture Whiteboard
+                    </div>
+                    <PencilSketchCanvas
+                      sketchId={`design:${design.slug}`}
+                      theme={theme}
+                      active
+                      variant="board"
+                    />
+                  </div>
                 )}
 
                 {step === 'failures' && meta.failureDrills.length > 0 && (

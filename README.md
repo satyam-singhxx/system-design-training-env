@@ -28,6 +28,17 @@ npm run build
 npm run preview
 ```
 
+## Run on iPad with Apple Pencil
+
+```bash
+# Expose dev server on your local Wi-Fi network
+npm run dev:ipad
+```
+
+1. On your iPad (same Wi-Fi as your Mac), open `http://<YOUR_MAC_IP>:5173/` in Safari.
+2. Tap **Share → Add to Home Screen** to install it as a fullscreen standalone iPad app (`SD Trainer`).
+3. Use **Pencil Draw** in **Playground** (annotations over your live diagram) or the **Architecture Whiteboard** inside **Design Solutions → 3. Architecture** (supports Apple Pencil pressure sensitivity, Highlighter, Eraser, Undo, and **Pencil only** palm rejection; sketches persist locally).
+
 ## Verification & Content Pipeline
 
 ```bash

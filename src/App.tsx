@@ -856,6 +856,7 @@ export default function App() {
                 setProgress((prev) => toggleCompletion(prev, 'designs', currentDesign.slug))
               }
               onInternalLink={handleInternalLink}
+              theme={progress.theme}
               prevButton={
                 <button
                   type="button"
