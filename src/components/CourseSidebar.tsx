@@ -21,6 +21,8 @@ interface CourseSidebarProps {
   decks: AnkiDeckContent[];
   missingImagesCount: number;
   isOpenMobile: boolean;
+  isCollapsedDesktop?: boolean;
+  onToggleCollapseDesktop?: () => void;
   onCloseMobile: () => void;
   onNavigate: (view: CourseView, id?: string, deckSlug?: string) => void;
   onOpenSearch: () => void;
@@ -39,6 +41,8 @@ export function CourseSidebar({
   decks,
   missingImagesCount,
   isOpenMobile,
+  isCollapsedDesktop = false,
+  onToggleCollapseDesktop,
   onCloseMobile,
   onNavigate,
   onOpenSearch,
@@ -58,8 +62,11 @@ export function CourseSidebar({
         />
       )}
       <aside
-        className={`course-sidebar${isOpenMobile ? ' open' : ''}`}
+        className={`course-sidebar${isOpenMobile ? ' open' : ''}${
+          isCollapsedDesktop ? ' collapsed' : ''
+        }`}
         aria-label="Course navigation"
+        aria-hidden={isCollapsedDesktop && !isOpenMobile ? true : undefined}
       >
         <div className="course-sidebar-top">
           <button
@@ -73,6 +80,17 @@ export function CourseSidebar({
             <span className="nowrap">Search course…</span>
             <kbd className="kbd">⌘K</kbd>
           </button>
+          {onToggleCollapseDesktop && (
+            <button
+              type="button"
+              className="btn sidebar-collapse-desktop"
+              onClick={onToggleCollapseDesktop}
+              aria-label="Collapse sidebar"
+              title="Collapse sidebar"
+            >
+              «
+            </button>
+          )}
           <button
             type="button"
             className="btn sidebar-close-mobile"

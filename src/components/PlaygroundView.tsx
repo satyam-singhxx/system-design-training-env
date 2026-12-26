@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Background,
+  ConnectionMode,
   Controls,
+  MiniMap,
   ReactFlow,
   ReactFlowProvider,
   useReactFlow,
@@ -15,13 +17,19 @@ import '@xyflow/react/dist/style.css';
 import {
   crashPrimary,
   getEffectiveBaseLatency,
-  getEffectiveCapacity,
   getNodeMonthlyCost,
+  getNodeReplicas,
+  getPerInstanceCapacity,
   stepSimulation,
 } from '../simulation/engine';
-import { createStarterPreset, type LayoutPosition } from '../simulation/presets';
 import {
-  COMPONENT_ORDER,
+  createCloudK8sPreset,
+  createStarterPreset,
+  type LayoutPosition,
+  type StarterPreset,
+} from '../simulation/presets';
+import {
+  COMPONENT_GROUPS,
   COMPONENT_SPECS,
   DEFAULT_SIM_CONFIG,
   type ComponentKind,
@@ -57,6 +65,9 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
   const [connectSourceId, setConnectSourceId] = useState<string | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
+  const [clipboardNode, setClipboardNode] = useState<SimNode | null>(null);
+  const [pasteNotice, setPasteNotice] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
   const nextCounterRef = useRef(initial?.nextCounter ?? 20);
 
   // Persist playground layout & simulation state safely across hard refreshes.
@@ -134,18 +145,73 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
         label: `${spec.shortLabel} ${existingOfKind + 1}`,
         status: 'healthy',
         slowFactor: 1,
+        ...(spec.scalable ? { replicas: 1, minReplicas: 1, maxReplicas: 8 } : {}),
       };
-      const offset = (simState.nodes.length % 5) * 32;
+      const offset = (simState.nodes.length % 6) * 34;
       setSimState((prev) => ({ ...prev, nodes: [...prev.nodes, newNode] }));
       setPositions((prev) => ({
         ...prev,
-        [id]: { x: 260 + offset, y: 380 + (offset % 64) },
+        [id]: { x: 260 + offset, y: 260 + (offset % 102) },
       }));
       setSelectedNodeId(id);
       setSelectedEdgeId(null);
+      window.setTimeout(() => fitView({ padding: 0.16, duration: 180 }), 40);
     },
-    [simState.nodes]
+    [simState.nodes, fitView]
   );
+
+  const flashNotice = useCallback((msg: string) => {
+    setPasteNotice(msg);
+    window.setTimeout(() => {
+      setPasteNotice((cur) => (cur === msg ? null : cur));
+    }, 1800);
+  }, []);
+
+  const copySelectedNode = useCallback(() => {
+    if (!selectedNodeId) return;
+    const node = simState.nodes.find((n) => n.id === selectedNodeId);
+    if (!node) return;
+    setClipboardNode({ ...node });
+    flashNotice(`Copied "${node.label}"`);
+  }, [selectedNodeId, simState.nodes, flashNotice]);
+
+  const cloneNodeOntoCanvas = useCallback(
+    (source: SimNode, offsetX: number, offsetY: number) => {
+      nextCounterRef.current += 1;
+      const newId = `${source.kind}-${nextCounterRef.current}`;
+      const basePos = positions[source.id] ?? { x: 300, y: 220 };
+      const count = simState.nodes.filter((n) => n.kind === source.kind).length;
+      const copy: SimNode = {
+        ...source,
+        id: newId,
+        label: `${source.label.replace(/\s+\d+$/, '')} ${count + 1}`,
+        status: 'healthy',
+      };
+      delete copy.promotedFromReplica;
+      delete copy.lastScaleAtSec;
+      setSimState((prev) => ({ ...prev, nodes: [...prev.nodes, copy] }));
+      setPositions((prev) => ({
+        ...prev,
+        [newId]: { x: basePos.x + offsetX, y: basePos.y + offsetY },
+      }));
+      setSelectedNodeId(newId);
+      setSelectedEdgeId(null);
+      flashNotice(`Added "${copy.label}"`);
+    },
+    [positions, simState.nodes, flashNotice]
+  );
+
+  const pasteClipboardNode = useCallback(() => {
+    if (!clipboardNode) return;
+    cloneNodeOntoCanvas(clipboardNode, 48, 48);
+  }, [clipboardNode, cloneNodeOntoCanvas]);
+
+  const duplicateSelectedNode = useCallback(() => {
+    if (!selectedNodeId) return;
+    const node = simState.nodes.find((n) => n.id === selectedNodeId);
+    if (!node) return;
+    cloneNodeOntoCanvas(node, 44, 44);
+  }, [selectedNodeId, simState.nodes, cloneNodeOntoCanvas]);
 
   const addEdgeBetween = useCallback((source: string, target: string) => {
     if (source === target) return;
@@ -249,7 +315,7 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
     }));
   }, []);
 
-  // Keyboard shortcuts: Delete/Backspace removes selected node/edge when not typing
+  // Keyboard shortcuts: Delete/Backspace removes selected, Ctrl/Cmd+C/V/D copy/paste/duplicate
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -258,9 +324,20 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
         target?.tagName === 'TEXTAREA' ||
         target?.tagName === 'SELECT';
       if (typing) return;
+      const mod = e.metaKey || e.ctrlKey;
+      const key = e.key.toLowerCase();
       if (e.key === 'Escape') {
         setConnectMode(false);
         setConnectSourceId(null);
+      } else if (mod && key === 'c' && selectedNodeId) {
+        e.preventDefault();
+        copySelectedNode();
+      } else if (mod && key === 'v' && clipboardNode) {
+        e.preventDefault();
+        pasteClipboardNode();
+      } else if (mod && key === 'd' && selectedNodeId) {
+        e.preventDefault();
+        duplicateSelectedNode();
       } else if (e.key === 'Delete' || e.key === 'Backspace') {
         if (selectedNodeId) {
           e.preventDefault();
@@ -273,21 +350,45 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedNodeId, selectedEdgeId, deleteNode, deleteEdge]);
+  }, [
+    selectedNodeId,
+    selectedEdgeId,
+    clipboardNode,
+    copySelectedNode,
+    pasteClipboardNode,
+    duplicateSelectedNode,
+    deleteNode,
+    deleteEdge,
+  ]);
+
+  const applyPreset = useCallback(
+    (preset: StarterPreset, nextConfig: SimConfig = DEFAULT_SIM_CONFIG) => {
+      clearPlaygroundDraft();
+      setSimState(preset.state);
+      setPositions(preset.positions);
+      setConfig(nextConfig);
+      setPaused(false);
+      setConnectMode(false);
+      setConnectSourceId(null);
+      setSelectedNodeId(null);
+      setSelectedEdgeId(null);
+      window.setTimeout(() => fitView({ padding: 0.14, duration: 220 }), 50);
+    },
+    [fitView]
+  );
 
   const handleReset = useCallback(() => {
-    clearPlaygroundDraft();
-    const preset = createStarterPreset();
-    setSimState(preset.state);
-    setPositions(preset.positions);
-    setConfig(DEFAULT_SIM_CONFIG);
-    setPaused(false);
-    setConnectMode(false);
-    setConnectSourceId(null);
-    setSelectedNodeId(null);
-    setSelectedEdgeId(null);
-    window.setTimeout(() => fitView({ padding: 0.16 }), 40);
-  }, [fitView]);
+    applyPreset(createStarterPreset(), DEFAULT_SIM_CONFIG);
+  }, [applyPreset]);
+
+  const handleLoadCloudPreset = useCallback(() => {
+    applyPreset(createCloudK8sPreset(), {
+      ...DEFAULT_SIM_CONFIG,
+      trafficRps: 5000,
+      readRatio: 0.85,
+    });
+    flashNotice('Loaded Kubernetes + Docker + Cloud preset (5,000 req/s)');
+  }, [applyPreset, flashNotice]);
 
   const handleStepOnce = useCallback(() => {
     setSimState((prev) => stepSimulation(prev, config).state);
@@ -296,18 +397,21 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
   const flowNodes: SimFlowNode[] = useMemo(
     () =>
       simState.nodes.map((n) => {
+        const m = latestTick.metrics.perNode[n.id];
         const nodeData: SimFlowNode['data'] = {
           label: n.label,
           kind: n.kind,
           status: n.status,
           slowFactor: n.slowFactor,
           monthlyCost: getNodeMonthlyCost(n),
+          replicas: m?.replicas ?? getNodeReplicas(n),
+          autoscale: Boolean(m?.autoscaled ?? n.autoscale),
           isConnectSource: connectSourceId === n.id,
+          isConnectTargetHint: Boolean(connectMode && connectSourceId && connectSourceId !== n.id),
         };
         if (n.promotedFromReplica !== undefined) {
           nodeData.promotedFromReplica = n.promotedFromReplica;
         }
-        const m = latestTick.metrics.perNode[n.id];
         if (m !== undefined) {
           nodeData.metric = m;
         }
@@ -526,50 +630,149 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
 
       <section className="panel">
         <div className="pg-palette" role="toolbar" aria-label="Add infrastructure components">
-          <span className="detail-item-label" style={{ marginRight: 4 }}>
-            Add:
-          </span>
-          {COMPONENT_ORDER.map((kind) => {
-            const spec = COMPONENT_SPECS[kind];
-            return (
-              <button
-                key={kind}
-                type="button"
-                className="pg-add-btn"
-                onClick={() => handleAddNode(kind)}
-                title={`Add ${spec.label} (cap ${
-                  Number.isFinite(spec.capacityRps) ? `${spec.capacityRps}/s` : '∞'
-                }, base ${spec.baseLatencyMs}ms, $${spec.monthlyCost}/mo)`}
-              >
-                <span className="pg-swatch" style={{ background: spec.color }} aria-hidden="true" />
-                {spec.shortLabel}
-              </button>
-            );
-          })}
-          <button
-            type="button"
-            className={`btn${connectMode ? ' primary' : ''}`}
-            aria-pressed={connectMode}
-            style={{ marginLeft: 'auto', height: 30, fontSize: 12 }}
-            onClick={() => {
-              setConnectMode((m) => !m);
-              setConnectSourceId(null);
-            }}
-          >
-            {connectMode
-              ? connectSourceId
-                ? 'Tap target node…'
-                : 'Tap source node…'
-              : 'Connect Mode'}
-          </button>
+          {COMPONENT_GROUPS.map((group) => (
+            <div key={group.id} className="pg-palette-row">
+              <span className="pg-palette-group-label">{group.label}</span>
+              {group.kinds.map((kind) => {
+                const spec = COMPONENT_SPECS[kind];
+                return (
+                  <button
+                    key={kind}
+                    type="button"
+                    className="pg-add-btn"
+                    onClick={() => handleAddNode(kind)}
+                    title={`Add ${spec.label} (cap ${
+                      Number.isFinite(spec.capacityRps) ? `${spec.capacityRps.toLocaleString()}/s` : '∞'
+                    }, base ${spec.baseLatencyMs}ms, $${spec.monthlyCost}/mo${
+                      spec.scalable ? ', scalable/HPA' : ''
+                    })`}
+                  >
+                    <span className="pg-swatch" style={{ background: spec.color }} aria-hidden="true" />
+                    {spec.shortLabel}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+
+          <div className="pg-palette-actions">
+            <button
+              type="button"
+              className={`btn${connectMode ? ' primary' : ''}`}
+              aria-pressed={connectMode}
+              style={{ height: 30, fontSize: 12 }}
+              onClick={() => {
+                setConnectMode((m) => !m);
+                setConnectSourceId(null);
+              }}
+            >
+              {connectMode ? 'Exit Connect Mode' : 'Connect Mode'}
+            </button>
+            <button
+              type="button"
+              className="btn"
+              style={{ height: 30, fontSize: 12 }}
+              disabled={!selectedNodeId}
+              onClick={copySelectedNode}
+              title="Copy selected component (Ctrl/Cmd+C)"
+            >
+              Copy
+            </button>
+            <button
+              type="button"
+              className="btn"
+              style={{ height: 30, fontSize: 12 }}
+              disabled={!clipboardNode}
+              onClick={pasteClipboardNode}
+              title="Paste copied component (Ctrl/Cmd+V)"
+            >
+              Paste{clipboardNode ? ` (${COMPONENT_SPECS[clipboardNode.kind].shortLabel})` : ''}
+            </button>
+            <button
+              type="button"
+              className="btn"
+              style={{ height: 30, fontSize: 12 }}
+              disabled={!selectedNodeId}
+              onClick={duplicateSelectedNode}
+              title="Duplicate selected component (Ctrl/Cmd+D)"
+            >
+              Duplicate
+            </button>
+            <button
+              type="button"
+              className="btn"
+              style={{ height: 30, fontSize: 12 }}
+              onClick={() => fitView({ padding: 0.14, duration: 220 })}
+            >
+              Fit View
+            </button>
+            <button
+              type="button"
+              className="btn"
+              style={{ height: 30, fontSize: 12 }}
+              onClick={handleLoadCloudPreset}
+              title="Load sample WAF -> API GW -> CDN/S3 + K8s Ingress -> Pods (HPA) + Docker preset"
+            >
+              K8s + Cloud Preset
+            </button>
+            <button
+              type="button"
+              className={`btn${expanded ? ' primary' : ''}`}
+              aria-pressed={expanded}
+              style={{ height: 30, fontSize: 12 }}
+              onClick={() => {
+                setExpanded((x) => !x);
+                window.setTimeout(() => fitView({ padding: 0.14, duration: 180 }), 80);
+              }}
+            >
+              {expanded ? 'Exit Full Height' : 'Expand Canvas'}
+            </button>
+            {pasteNotice ? (
+              <span className="badge ok" style={{ marginLeft: 'auto' }}>
+                {pasteNotice}
+              </span>
+            ) : (
+              <span className="pg-hint-bar">
+                Shortcuts: Ctrl/Cmd+C copy · V paste · D duplicate · Del remove
+              </span>
+            )}
+          </div>
         </div>
 
-        <div className={`pg-stage${selectedNode || selectedEdge ? ' has-inspector' : ''}`}>
+        {connectMode && (
+          <div className="pg-connect-banner" role="status">
+            <span>
+              {connectSourceId
+                ? `Connecting from "${
+                    simState.nodes.find((n) => n.id === connectSourceId)?.label ?? connectSourceId
+                  }" — click any target component to link them.`
+                : 'Connect Mode active — click a source component first, then click the target component.'}
+            </span>
+            <button
+              type="button"
+              className="btn"
+              style={{ height: 28, fontSize: 12 }}
+              onClick={() => {
+                setConnectMode(false);
+                setConnectSourceId(null);
+              }}
+            >
+              Cancel (Esc)
+            </button>
+          </div>
+        )}
+
+        <div
+          className={`pg-stage${selectedNode || selectedEdge ? ' has-inspector' : ''}${
+            expanded ? ' expanded' : ''
+          }`}
+        >
           <div className="pg-canvas" data-color-mode={theme}>
             <ReactFlow
               nodes={flowNodes}
               edges={flowEdges}
               nodeTypes={NODE_TYPES}
+              connectionMode={ConnectionMode.Loose}
               onNodesChange={handleNodesChange}
               onConnect={handleConnect}
               onNodeClick={handleNodeClick}
@@ -580,12 +783,21 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
                 if (connectMode) setConnectSourceId(null);
               }}
               fitView
-              fitViewOptions={{ padding: 0.16 }}
+              fitViewOptions={{ padding: 0.14 }}
               zoomOnPinch
-              minZoom={0.25}
-              maxZoom={2}
+              minZoom={0.2}
+              maxZoom={2.2}
             >
-              <Background gap={18} size={1} />
+              <Background gap={20} size={1} />
+              <MiniMap
+                pannable
+                zoomable
+                nodeColor={(node) => {
+                  const k = (node.data as SimFlowNode['data'] | undefined)?.kind ?? 'app';
+                  return COMPONENT_SPECS[k].color;
+                }}
+                maskColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.65)' : 'rgba(241, 245, 249, 0.65)'}
+              />
               <Controls showInteractive={false} />
             </ReactFlow>
           </div>
@@ -628,6 +840,23 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
                   <div className="btn-row" style={{ marginTop: 10 }}>
                     <button
                       type="button"
+                      className="btn primary"
+                      onClick={() => {
+                        setConnectMode(true);
+                        setConnectSourceId(selectedNode.id);
+                      }}
+                    >
+                      Connect from here
+                    </button>
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={duplicateSelectedNode}
+                    >
+                      Duplicate
+                    </button>
+                    <button
+                      type="button"
                       className={`btn${selectedNode.status === 'dead' ? ' primary' : ' danger'}`}
                       onClick={() => {
                         if (selectedNode.status === 'healthy' && selectedNode.kind === 'primary') {
@@ -668,6 +897,93 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
                     </button>
                   </div>
 
+                  {COMPONENT_SPECS[selectedNode.kind].scalable && (
+                    <div className="pg-replica-box">
+                      <div className="detail-item-label">
+                        Horizontal Scaling / Kubernetes HPA
+                      </div>
+                      <div className="tier-controls">
+                        <button
+                          type="button"
+                          className="btn tier-btn"
+                          aria-label="Remove replica"
+                          disabled={getNodeReplicas(selectedNode) <= 1}
+                          onClick={() =>
+                            updateNode(selectedNode.id, {
+                              replicas: Math.max(1, getNodeReplicas(selectedNode) - 1),
+                            })
+                          }
+                        >
+                          −
+                        </button>
+                        <span className="tier-count mono">
+                          {getNodeReplicas(selectedNode)} replica{getNodeReplicas(selectedNode) === 1 ? '' : 's'}
+                        </span>
+                        <button
+                          type="button"
+                          className="btn tier-btn"
+                          aria-label="Add replica"
+                          onClick={() =>
+                            updateNode(selectedNode.id, {
+                              replicas: getNodeReplicas(selectedNode) + 1,
+                              maxReplicas: Math.max(
+                                selectedNode.maxReplicas ?? 10,
+                                getNodeReplicas(selectedNode) + 1
+                              ),
+                            })
+                          }
+                        >
+                          +
+                        </button>
+                      </div>
+                      <label className="toggle-row">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(selectedNode.autoscale)}
+                          onChange={(e) =>
+                            updateNode(selectedNode.id, {
+                              autoscale: e.target.checked,
+                              minReplicas: selectedNode.minReplicas ?? 1,
+                              maxReplicas: selectedNode.maxReplicas ?? 10,
+                            })
+                          }
+                        />
+                        <span>Autoscale (HPA: +1 &gt;70% util, −1 &lt;30%)</span>
+                      </label>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+                        <label className="field-block">
+                          <span className="detail-item-label">Min Replicas</span>
+                          <input
+                            type="number"
+                            min={1}
+                            className="input"
+                            style={{ minWidth: 0, width: '100%' }}
+                            value={selectedNode.minReplicas ?? 1}
+                            onChange={(e) => {
+                              const v = Math.max(1, Math.floor(Number(e.target.value) || 1));
+                              updateNode(selectedNode.id, { minReplicas: v });
+                            }}
+                          />
+                        </label>
+                        <label className="field-block">
+                          <span className="detail-item-label">Max Replicas</span>
+                          <input
+                            type="number"
+                            min={1}
+                            className="input"
+                            style={{ minWidth: 0, width: '100%' }}
+                            value={selectedNode.maxReplicas ?? 10}
+                            onChange={(e) => {
+                              const minR = selectedNode.minReplicas ?? 1;
+                              const v = Math.max(minR, Math.floor(Number(e.target.value) || minR));
+                              updateNode(selectedNode.id, { maxReplicas: v });
+                            }}
+                          />
+                        </label>
+                      </div>
+                    </div>
+                  )}
+
                   <div className="pg-ins-fields">
                     <label className="field-block">
                       <span className="detail-item-label">Label</span>
@@ -679,16 +995,18 @@ function PlaygroundInner({ theme }: PlaygroundInnerProps) {
                         onChange={(e) => updateNode(selectedNode.id, { label: e.target.value })}
                       />
                     </label>
-                    {selectedNode.kind !== 'client' && selectedNode.kind !== 'dns' && (
+                    {selectedNode.kind !== 'client' &&
+                      selectedNode.kind !== 'dns' &&
+                      selectedNode.kind !== 'hpa' && (
                       <>
                         <label className="field-block">
-                          <span className="detail-item-label">Capacity (req/s)</span>
+                          <span className="detail-item-label">Per-Instance Capacity (req/s)</span>
                           <input
                             type="number"
                             min={1}
                             className="input"
                             style={{ minWidth: 0, width: '100%' }}
-                            value={getEffectiveCapacity(selectedNode)}
+                            value={getPerInstanceCapacity(selectedNode)}
                             onChange={(e) => {
                               const v = Number(e.target.value);
                               if (Number.isFinite(v) && v > 0) {

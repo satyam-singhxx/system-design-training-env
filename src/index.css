@@ -1066,11 +1066,21 @@ tr.clickable-row.selected {
 /* --- Milestone 1B Course Shell Additions --- */
 .course-shell {
   display: grid;
-  grid-template-columns: 290px minmax(0, 1fr);
+  grid-template-columns: 270px minmax(0, 1fr);
   flex: 1;
   max-width: 1520px;
   width: 100%;
   margin: 0 auto;
+  transition: grid-template-columns 0.18s ease;
+}
+
+.course-shell.sidebar-collapsed {
+  grid-template-columns: 0px minmax(0, 1fr);
+  max-width: 100%;
+}
+
+.course-shell.playground-wide {
+  max-width: 100%;
 }
 
 .course-main {
@@ -1080,6 +1090,24 @@ tr.clickable-row.selected {
 
 .mobile-menu-btn {
   display: none;
+}
+
+.desktop-sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sidebar-collapse-desktop {
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 36px;
+  width: 34px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
 }
 
 .sidebar-close-mobile {
@@ -1099,6 +1127,13 @@ tr.clickable-row.selected {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  transition: opacity 0.15s ease;
+}
+
+.course-sidebar.collapsed {
+  border-right: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .course-sidebar-top {
@@ -1632,12 +1667,24 @@ mark {
 }
 
 @media (max-width: 980px) {
-  .course-shell {
+  .course-shell,
+  .course-shell.sidebar-collapsed {
     grid-template-columns: 1fr;
   }
 
   .mobile-menu-btn {
     display: inline-flex;
+  }
+
+  .desktop-sidebar-toggle,
+  .sidebar-collapse-desktop {
+    display: none;
+  }
+
+  .course-sidebar.collapsed {
+    opacity: 1;
+    pointer-events: auto;
+    border-right: 1px solid var(--border);
   }
 
   .sidebar-close-mobile {
@@ -2182,9 +2229,45 @@ mark {
   border-bottom: 1px solid var(--border);
   background: var(--surface-muted);
   display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pg-palette-row {
+  display: flex;
   flex-wrap: wrap;
   gap: 6px;
   align-items: center;
+}
+
+.pg-palette-group-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  min-width: 86px;
+}
+
+.pg-palette-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.pg-connect-banner {
+  padding: 8px 14px;
+  background: rgba(22, 163, 74, 0.14);
+  color: var(--ok-ink);
+  border-bottom: 1px solid rgba(22, 163, 74, 0.35);
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .pg-add-btn {
@@ -2217,17 +2300,25 @@ mark {
 .pg-stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  min-height: 500px;
+  min-height: 640px;
+}
+
+.pg-stage.expanded {
+  min-height: calc(100vh - 180px);
 }
 
 .pg-stage.has-inspector {
-  grid-template-columns: minmax(0, 1fr) 290px;
+  grid-template-columns: minmax(0, 1fr) 310px;
 }
 
 .pg-canvas {
-  height: 500px;
+  height: 640px;
   width: 100%;
   background: var(--bg);
+}
+
+.pg-stage.expanded .pg-canvas {
+  height: calc(100vh - 180px);
 }
 
 .pg-inspector {
@@ -2238,7 +2329,11 @@ mark {
   flex-direction: column;
   gap: 10px;
   overflow-y: auto;
-  max-height: 500px;
+  max-height: 640px;
+}
+
+.pg-stage.expanded .pg-inspector {
+  max-height: calc(100vh - 180px);
 }
 
 .pg-ins-metrics {
@@ -2257,6 +2352,22 @@ mark {
   flex-direction: column;
   gap: 8px;
   margin-top: 4px;
+}
+
+.pg-replica-box {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pg-hint-bar {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-left: auto;
 }
 
 /* Custom React Flow node card */
@@ -2368,10 +2479,23 @@ mark {
 }
 
 .sim-handle {
-  width: 10px !important;
-  height: 10px !important;
+  width: 14px !important;
+  height: 14px !important;
   background: var(--accent) !important;
   border: 2px solid var(--surface) !important;
+  cursor: crosshair !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.sim-handle:hover {
+  transform: scale(1.28);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.sim-node.connect-target-hint:hover {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.25);
+  cursor: crosshair;
 }
 
 [data-theme='dark'] .react-flow__controls-button {
@@ -2383,6 +2507,13 @@ mark {
 
 [data-theme='dark'] .react-flow__controls-button:hover {
   background: var(--surface-muted);
+}
+
+.react-flow__minimap {
+  background: var(--surface) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
 }
 
 @media (max-width: 900px) {

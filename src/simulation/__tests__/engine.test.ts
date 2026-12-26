@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { computeStageLatencyMs, stepSimulation } from '../engine';
-import { createStarterPreset } from '../presets';
+import { createCloudK8sPreset, createStarterPreset } from '../presets';
 import { COMPONENT_SPECS, DEFAULT_SIM_CONFIG, type SimConfig, type SimState } from '../types';
 
 function runFor(state: SimState, config: SimConfig, seconds: number) {
@@ -209,5 +209,67 @@ describe('primary failover & determinism', () => {
     expect(runA.metrics.errorRate).toBe(runB.metrics.errorRate);
     expect(runA.metrics.queueBacklog).toBe(runB.metrics.queueBacklog);
     expect(runA.metrics.bottleneck).toBe(runB.metrics.bottleneck);
+  });
+});
+
+describe('cloud, container, Kubernetes & HPA autoscaling extensions', () => {
+  it('routes WAF -> API Gateway -> CDN/S3 -> K8s Ingress -> Pods + Docker cleanly', () => {
+    const preset = createCloudK8sPreset().state;
+    const cfg: SimConfig = { ...DEFAULT_SIM_CONFIG, trafficRps: 4000, readRatio: 0.85 };
+    const tick = stepSimulation(preset, cfg);
+    expect(tick.metrics.perNode['waf-1']!.offeredRps).toBeCloseTo(4000, 1);
+    expect(tick.metrics.perNode['s3-1']!.offeredRps).toBeGreaterThan(0);
+    expect(tick.metrics.perNode['gw-1']!.offeredRps).toBeGreaterThan(0);
+    expect(tick.metrics.perNode['ing-1']!.offeredRps).toBeGreaterThan(0);
+    expect(tick.metrics.perNode['pod-1']!.offeredRps).toBeGreaterThan(0);
+    expect(tick.metrics.perNode['docker-1']!.offeredRps).toBeGreaterThan(0);
+    expect(tick.metrics.perNode['hpa-1']!.connected).toBe(true);
+    expect(tick.metrics.errorRate).toBe(0);
+  });
+
+  it('autoscales K8s Pods up under >70% load and scales back down under <30% load deterministically', () => {
+    const state: SimState = {
+      simTimeSec: 0,
+      nodes: [
+        { id: 'c', kind: 'client', label: 'Client', status: 'healthy', slowFactor: 1 },
+        { id: 'ing', kind: 'ingress', label: 'Ingress', status: 'healthy', slowFactor: 1 },
+        {
+          id: 'pod',
+          kind: 'pod',
+          label: 'API Pod',
+          status: 'healthy',
+          slowFactor: 1,
+          replicas: 1,
+          minReplicas: 1,
+          maxReplicas: 5,
+        },
+        { id: 'hpa', kind: 'hpa', label: 'HPA', status: 'healthy', slowFactor: 1 },
+        { id: 'p', kind: 'primary', label: 'Primary', status: 'healthy', slowFactor: 1 },
+      ],
+      edges: [
+        { id: 'e1', source: 'c', target: 'ing' },
+        { id: 'e2', source: 'ing', target: 'pod' },
+        { id: 'e3', source: 'hpa', target: 'pod' },
+        { id: 'e4', source: 'pod', target: 'p' },
+      ],
+      queueBacklog: 0,
+      primaryDownSinceSec: null,
+      promotedNodeId: null,
+      lostWriteCount: 0,
+    };
+
+    // High load forces HPA to scale up beyond 1 replica
+    const highCfg: SimConfig = { ...DEFAULT_SIM_CONFIG, trafficRps: 2500, readRatio: 0.9 };
+    const afterHigh = runFor(state, highCfg, 6.0);
+    const podHigh = afterHigh.state.nodes.find((n) => n.id === 'pod')!;
+    expect(podHigh.replicas).toBeGreaterThanOrEqual(2);
+    expect(afterHigh.metrics.monthlyCost).toBeGreaterThan(state.nodes.length * 10);
+
+    // Low load forces HPA to scale back down toward minReplicas
+    const lowCfg: SimConfig = { ...DEFAULT_SIM_CONFIG, trafficRps: 200, readRatio: 0.9 };
+    const afterLow = runFor(afterHigh.state, lowCfg, 8.0);
+    const podLow = afterLow.state.nodes.find((n) => n.id === 'pod')!;
+    expect(podLow.replicas).toBeLessThan(podHigh.replicas!);
+    expect(podLow.replicas).toBeGreaterThanOrEqual(1);
   });
 });

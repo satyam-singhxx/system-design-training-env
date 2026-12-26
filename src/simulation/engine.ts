@@ -11,11 +11,24 @@ import {
   type SimTickResult,
 } from './types';
 
-export function getEffectiveCapacity(node: SimNode): number {
+export function getNodeReplicas(node: SimNode): number {
+  if (!COMPONENT_SPECS[node.kind].scalable) return 1;
+  const r = node.replicas;
+  if (r === undefined || !Number.isFinite(r) || r < 1) return 1;
+  return Math.floor(r);
+}
+
+export function getPerInstanceCapacity(node: SimNode): number {
   if (node.capacityOverride !== undefined && Number.isFinite(node.capacityOverride) && node.capacityOverride > 0) {
     return node.capacityOverride;
   }
   return COMPONENT_SPECS[node.kind].capacityRps;
+}
+
+export function getEffectiveCapacity(node: SimNode): number {
+  const perInst = getPerInstanceCapacity(node);
+  if (!Number.isFinite(perInst)) return perInst;
+  return perInst * getNodeReplicas(node);
 }
 
 export function getEffectiveBaseLatency(node: SimNode): number {
@@ -27,10 +40,11 @@ export function getEffectiveBaseLatency(node: SimNode): number {
 }
 
 export function getNodeMonthlyCost(node: SimNode): number {
-  if (node.costOverride !== undefined && Number.isFinite(node.costOverride) && node.costOverride >= 0) {
-    return node.costOverride;
-  }
-  return COMPONENT_SPECS[node.kind].monthlyCost;
+  const perInst =
+    node.costOverride !== undefined && Number.isFinite(node.costOverride) && node.costOverride >= 0
+      ? node.costOverride
+      : COMPONENT_SPECS[node.kind].monthlyCost;
+  return perInst * getNodeReplicas(node);
 }
 
 /**
@@ -288,6 +302,7 @@ export function stepSimulation(prev: SimState, config: SimConfig): SimTickResult
       stageLatencyMs: n.status === 'healthy' ? base : 0,
       effectiveCapacity: cap,
       effectiveBaseMs: base,
+      replicas: getNodeReplicas(n),
       connected: false,
     };
   }
@@ -370,8 +385,51 @@ export function stepSimulation(prev: SimState, config: SimConfig): SimTickResult
   }
 
   const reachableFromIngress = computeReachable(ingressIds, nodeMap, adj);
-  const reachableCdn = nodes.filter((n) => n.kind === 'cdn' && n.status === 'healthy' && reachableFromIngress.has(n.id));
-  const reachableLb = nodes.filter((n) => n.kind === 'lb' && n.status === 'healthy' && reachableFromIngress.has(n.id));
+  const paths: SimPathMetric[] = [];
+  let totalErrors = 0;
+
+  // Optional edge security / gateway layers (WAF -> API Gateway)
+  const reachableWaf = nodes.filter(
+    (n) => n.kind === 'waf' && n.status === 'healthy' && reachableFromIngress.has(n.id)
+  );
+  let wafPassRatio = 1;
+  let wafLatMs = 0;
+  let postEdgeIds = ingressIds;
+  if (reachableWaf.length > 0) {
+    const wafRes = applyPoolLoad(reachableWaf, totalOffered, perNode);
+    totalErrors += wafRes.rejectedTotal;
+    wafPassRatio = totalOffered > 0 ? wafRes.acceptedTotal / totalOffered : 0;
+    wafLatMs = wafRes.avgStageLatencyMs;
+    postEdgeIds = reachableWaf.map((w) => w.id);
+  }
+  const reachableAfterWaf = computeReachable(postEdgeIds, nodeMap, adj);
+
+  const reachableGateway = nodes.filter(
+    (n) => n.kind === 'gateway' && n.status === 'healthy' && reachableAfterWaf.has(n.id)
+  );
+  let gwPassRatio = 1;
+  let gwLatMs = 0;
+  if (reachableGateway.length > 0) {
+    const dynAndStaticViaGw = (dynamicReads + writesOffered) * wafPassRatio;
+    const gwRes = applyPoolLoad(reachableGateway, dynAndStaticViaGw, perNode);
+    totalErrors += gwRes.rejectedTotal;
+    gwPassRatio = dynAndStaticViaGw > 0 ? gwRes.acceptedTotal / dynAndStaticViaGw : 0;
+    gwLatMs = gwRes.avgStageLatencyMs;
+  }
+
+  const reachableCdn = nodes.filter(
+    (n) => n.kind === 'cdn' && n.status === 'healthy' && reachableFromIngress.has(n.id)
+  );
+  const reachableObjectStorage = nodes.filter(
+    (n) => n.kind === 'object_storage' && n.status === 'healthy' && reachableFromIngress.has(n.id)
+  );
+  const reachableIngressCtrls = nodes.filter(
+    (n) =>
+      (n.kind === 'lb' || n.kind === 'ingress') &&
+      n.status === 'healthy' &&
+      reachableAfterWaf.has(n.id)
+  );
+  const reachableLb = reachableIngressCtrls;
 
   // Track primary failover timer (10 s after primary dies, promote a connected healthy replica)
   const healthyConnectedPrimaries = nodes.filter(
@@ -409,50 +467,84 @@ export function stepSimulation(prev: SimState, config: SimConfig): SimTickResult
     primaryDownSinceSec = null;
   }
 
-  const paths: SimPathMetric[] = [];
-  let totalErrors = 0;
-
-  // 1. Static reads (30% of reads) -> CDN if connected, else route through App
+  // 1. Static reads (30% of reads) -> CDN (optional S3 origin) or S3 directly, else App
+  const edgeStaticReads = staticReads * wafPassRatio;
   let staticViaApp = 0;
   if (reachableCdn.length > 0) {
-    const res = applyPoolLoad(reachableCdn, staticReads, perNode);
+    const res = applyPoolLoad(reachableCdn, edgeStaticReads, perNode);
     totalErrors += res.rejectedTotal;
-    if (res.acceptedTotal > 0) {
-      paths.push({ label: 'Static (CDN)', acceptedRps: res.acceptedTotal, latencyMs: res.avgStageLatencyMs });
+    if (reachableObjectStorage.length > 0 && res.acceptedTotal > 0) {
+      // 20% cache miss origin fetch from CDN to Object Storage (S3)
+      const originFetch = res.acceptedTotal * 0.2;
+      const originRes = applyPoolLoad(reachableObjectStorage, originFetch, perNode);
+      totalErrors += originRes.rejectedTotal;
+      const hitReads = res.acceptedTotal - originFetch;
+      if (hitReads > 0) {
+        paths.push({
+          label: 'Static (CDN)',
+          acceptedRps: hitReads,
+          latencyMs: wafLatMs + res.avgStageLatencyMs,
+        });
+      }
+      if (originRes.acceptedTotal > 0) {
+        paths.push({
+          label: 'Static (CDN → S3)',
+          acceptedRps: originRes.acceptedTotal,
+          latencyMs: wafLatMs + res.avgStageLatencyMs + originRes.avgStageLatencyMs,
+        });
+      }
+    } else if (res.acceptedTotal > 0) {
+      paths.push({
+        label: 'Static (CDN)',
+        acceptedRps: res.acceptedTotal,
+        latencyMs: wafLatMs + res.avgStageLatencyMs,
+      });
+    }
+  } else if (reachableObjectStorage.length > 0) {
+    const s3Res = applyPoolLoad(reachableObjectStorage, edgeStaticReads, perNode);
+    totalErrors += s3Res.rejectedTotal;
+    if (s3Res.acceptedTotal > 0) {
+      paths.push({
+        label: 'Static (S3)',
+        acceptedRps: s3Res.acceptedTotal,
+        latencyMs: wafLatMs + s3Res.avgStageLatencyMs,
+      });
     }
   } else {
-    staticViaApp = staticReads;
+    staticViaApp = edgeStaticReads;
   }
 
-  // 2. LB -> App routing
-  const appOffered = dynamicReads + writesOffered + staticViaApp;
+  // 2. LB / K8s Ingress -> Compute pool (App Server + Docker Container + K8s Pod)
+  const isComputeKind = (k: ComponentKind): boolean =>
+    k === 'app' || k === 'container' || k === 'pod';
+  const appOffered = (dynamicReads + writesOffered) * wafPassRatio * gwPassRatio + staticViaApp;
   let lbPassRatio = 1;
-  let lbLatMs = 0;
+  let lbLatMs = wafLatMs + gwLatMs;
   let candidateApps: SimNode[] = [];
 
   if (reachableLb.length > 0) {
     const lbRes = applyPoolLoad(reachableLb, appOffered, perNode);
     totalErrors += lbRes.rejectedTotal;
     lbPassRatio = appOffered > 0 ? lbRes.acceptedTotal / appOffered : 0;
-    lbLatMs = lbRes.avgStageLatencyMs;
+    lbLatMs = wafLatMs + gwLatMs + lbRes.avgStageLatencyMs;
     const reachFromLb = computeReachable(
       reachableLb.map((l) => l.id),
       nodeMap,
       adj
     );
     candidateApps = nodes
-      .filter((n) => n.kind === 'app' && n.status === 'healthy' && reachFromLb.has(n.id))
+      .filter((n) => isComputeKind(n.kind) && n.status === 'healthy' && reachFromLb.has(n.id))
       .sort((a, b) => a.id.localeCompare(b.id));
   } else {
-    // No LB: only ONE app instance receives traffic (first healthy connected app)
+    // No LB / K8s Ingress: only ONE compute instance receives traffic
     const directApps = nodes
-      .filter((n) => n.kind === 'app' && n.status === 'healthy' && reachableFromIngress.has(n.id))
+      .filter((n) => isComputeKind(n.kind) && n.status === 'healthy' && reachableAfterWaf.has(n.id))
       .sort((a, b) => a.id.localeCompare(b.id));
     candidateApps = directApps.length > 0 ? [directApps[0]!] : [];
   }
 
   const allHealthyReachableApps = nodes.filter(
-    (n) => n.kind === 'app' && n.status === 'healthy' && reachableFromIngress.has(n.id)
+    (n) => isComputeKind(n.kind) && n.status === 'healthy' && reachableAfterWaf.has(n.id)
   );
   const bypassedAppCount =
     reachableLb.length === 0 && allHealthyReachableApps.length > 1
@@ -494,7 +586,7 @@ export function stepSimulation(prev: SimState, config: SimConfig): SimTickResult
   const activeWorkers = nodes.filter((n) => n.kind === 'worker' && n.status === 'healthy' && queueReach.has(n.id));
 
   // 3. Dynamic reads -> Cache (80% hit) -> Misses split evenly across primary + replicas
-  const dynAtApp = dynamicReads * lbPassRatio * appPassRatio;
+  const dynAtApp = dynamicReads * wafPassRatio * gwPassRatio * lbPassRatio * appPassRatio;
   let dbReadMisses = 0;
   let cacheLatMs = 0;
 
@@ -536,7 +628,7 @@ export function stepSimulation(prev: SimState, config: SimConfig): SimTickResult
   }
 
   // 4. Writes skip cache
-  const writesAtApp = writesOffered * lbPassRatio * appPassRatio;
+  const writesAtApp = writesOffered * wafPassRatio * gwPassRatio * lbPassRatio * appPassRatio;
   const syncPenaltyMs = config.syncReplication ? 10 : 0;
   let nextQueueBacklog = prev.queueBacklog;
   let nextLostWriteCount = prev.lostWriteCount;
@@ -623,6 +715,54 @@ export function stepSimulation(prev: SimState, config: SimConfig): SimTickResult
     const lagAtCrash = computeReplicaLagSec(prevReplicaMaxUtil, false);
     nextLostWriteCount += Math.max(1, Math.round(writesOffered * lagAtCrash));
   }
+
+  // 5. Kubernetes HPA / Autoscaling step (deterministic cooldown = 2.0s sim time)
+  // Any healthy HPA node activates autoscaling on nodes directly connected to/from it.
+  const hpaTargets = new Set<string>();
+  const healthyHpas = nodes.filter((n) => n.kind === 'hpa' && n.status === 'healthy');
+  for (const hpa of healthyHpas) {
+    let linkedCount = 0;
+    for (const e of prev.edges) {
+      if (e.disabled) continue;
+      if (e.source === hpa.id && COMPONENT_SPECS[nodeMap.get(e.target)?.kind ?? 'client'].scalable) {
+        hpaTargets.add(e.target);
+        linkedCount += 1;
+      } else if (e.target === hpa.id && COMPONENT_SPECS[nodeMap.get(e.source)?.kind ?? 'client'].scalable) {
+        hpaTargets.add(e.source);
+        linkedCount += 1;
+      }
+    }
+    if (perNode[hpa.id]) {
+      perNode[hpa.id]!.connected = linkedCount > 0;
+    }
+  }
+
+  const SCALE_COOLDOWN_SEC = 2.0;
+  nodes = nodes.map((n) => {
+    if (!COMPONENT_SPECS[n.kind].scalable || n.status !== 'healthy') return n;
+    const isAutoscaled = Boolean(n.autoscale || hpaTargets.has(n.id));
+    const m = perNode[n.id];
+    if (m) m.autoscaled = isAutoscaled;
+    if (!isAutoscaled || !m || !m.connected) return n;
+
+    const minR = Math.max(1, Math.floor(n.minReplicas ?? 1));
+    const maxR = Math.max(minR, Math.floor(n.maxReplicas ?? 10));
+    const curR = getNodeReplicas(n);
+    const lastScale = n.lastScaleAtSec ?? -SCALE_COOLDOWN_SEC;
+    if (nextTime - lastScale < SCALE_COOLDOWN_SEC - 1e-9) return n;
+
+    if (m.utilisation > 0.7 && curR < maxR) {
+      const nextR = curR + 1;
+      m.replicas = nextR;
+      return { ...n, replicas: nextR, lastScaleAtSec: nextTime };
+    }
+    if (m.utilisation < 0.3 && curR > minR) {
+      const nextR = curR - 1;
+      m.replicas = nextR;
+      return { ...n, replicas: nextR, lastScaleAtSec: nextTime };
+    }
+    return n;
+  });
 
   const totalAccepted = paths.reduce((sum, p) => sum + p.acceptedRps, 0);
   const weightedLatency =

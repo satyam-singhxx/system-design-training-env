@@ -25,6 +25,23 @@ The simulation engine lives in a pure, framework-free TypeScript module (e.g., `
 | `queue` | 20,000 | 5 | 100 | Durable write queue (acknowledges writes when connected) |
 | `worker` | 200 | 50 | 80 | Drains queue into primary |
 
+### Cloud, Container & Kubernetes Extensions (Playground)
+
+Added after Milestone 4 so the playground supports cloud-native topologies without altering the original 10 component specs or Missions 1–5 proofs:
+
+| Component | Capacity (`req/s`) | Base Latency (`ms`) | Monthly Cost (`$`) | Routing / Scaling Role |
+| --- | ---: | ---: | ---: | --- |
+| `waf` | 100,000 | 3 | 60 | Edge security/DDoS filter between Client/DNS and downstream tiers |
+| `gateway` | 40,000 | 4 | 90 | API Gateway (auth/TLS/rate-limit) before LB / K8s Ingress |
+| `object_storage` | 60,000 | 15 | 25 | S3-style blob store serving static reads (directly, or 20% origin fetch behind CDN) |
+| `ingress` | 50,000 | 2 | 40 | Kubernetes Ingress controller load-balancing compute pool (`app`/`container`/`pod`) |
+| `container` | 1,200 | 18 | 60 | Docker container workload (supports `replicas` & HPA autoscaling) |
+| `pod` | 1,500 | 15 | 70 | Kubernetes Pod workload (supports `replicas` & HPA autoscaling) |
+| `hpa` | Unlimited | 0 | 20 | Kubernetes Horizontal Pod Autoscaler targeting linked scalable nodes |
+
+- **Replica multiplier:** Scalable nodes (`app`, `container`, `pod`, `worker`) support `replicas` (default `1`). Effective capacity and monthly cost scale linearly as `perInstance × replicas`.
+- **Deterministic HPA autoscaling:** When `autoscale` is enabled directly on a node or a healthy `hpa` node is wired to it, each tick checks utilisation after a `2.0 s` simulated cooldown: scales **+1** replica when utilisation `> 70%` (up to `maxReplicas`) and **−1** replica when utilisation `< 30%` (down to `minReplicas`).
+
 ## Supported Graph & Fault Controls
 
 - **Graph editing:** add, connect, configure, delete components.

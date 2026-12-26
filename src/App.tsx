@@ -159,7 +159,26 @@ export default function App() {
   const [activeId, setActiveId] = useState<string>(initialLocation.id);
   const [activeDeckSlug, setActiveDeckSlug] = useState<string>(initialLocation.deckSlug);
   const [primerTab, setPrimerTab] = useState<PrimerTab>(initialLocation.tab);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('sdt-sidebar-collapsed') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const toggleSidebarCollapsed = useCallback(() => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem('sdt-sidebar-collapsed', String(next));
+      } catch {
+        // Ignore storage write errors
+      }
+      return next;
+    });
+  }, []);
   const [searchOpen, setSearchOpen] = useState(false);
   const [showLicense, setShowLicense] = useState(false);
 
@@ -526,6 +545,16 @@ export default function App() {
             >
               Menu
             </button>
+            <button
+              type="button"
+              className="theme-toggle desktop-sidebar-toggle"
+              aria-label={sidebarCollapsed ? 'Expand left sidebar' : 'Collapse left sidebar'}
+              aria-expanded={!sidebarCollapsed}
+              onClick={toggleSidebarCollapsed}
+              title={sidebarCollapsed ? 'Show left navigation menu' : 'Hide left navigation menu'}
+            >
+              {sidebarCollapsed ? '» Menu' : '« Menu'}
+            </button>
             <div>
               <p className="brand-eyebrow">Milestone 4 · Interview Mode</p>
               <h1 className="brand-title">System Design Interview Training Environment</h1>
@@ -583,7 +612,11 @@ export default function App() {
         </div>
       </div>
 
-      <div className="course-shell">
+      <div
+        className={`course-shell${sidebarCollapsed ? ' sidebar-collapsed' : ''}${
+          activeView === 'playground' ? ' playground-wide' : ''
+        }`}
+      >
         <CourseSidebar
           activeView={activeView}
           activeId={activeId}
@@ -597,6 +630,8 @@ export default function App() {
           decks={ankiDecks}
           missingImagesCount={missingImagesCount}
           isOpenMobile={mobileMenuOpen}
+          isCollapsedDesktop={sidebarCollapsed}
+          onToggleCollapseDesktop={toggleSidebarCollapsed}
           onCloseMobile={() => setMobileMenuOpen(false)}
           onNavigate={navigate}
           onOpenSearch={() => setSearchOpen(true)}
